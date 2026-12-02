@@ -2,10 +2,9 @@ import Link from "next/link";
 import type { Project } from "@/lib/projects";
 import { Img } from "@/components/img";
 
-/** One project's card on the projects page. The whole card opens its page. */
+/** One tool's card on the Learning Tools page. The whole card opens its page. */
 export function ProjectCard({ p }: { p: Project }) {
   const site = p.links[0];
-  const repo = p.links.find((l) => /github/i.test(l.label) || /github\.com/.test(l.href));
   return (
     <li id={`project-${p.slug}`} className="pcard reveal">
       <div className="pcard-img fade-img">
@@ -29,12 +28,6 @@ export function ProjectCard({ p }: { p: Project }) {
           {site && (
             <a className="btn btn-sm" href={site.href} target="_blank" rel="noopener noreferrer">
               {site.label}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          )}
-          {repo && repo !== site && (
-            <a className="tlink t-small" href={repo.href} target="_blank" rel="noopener noreferrer">
-              {repo.label}
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}

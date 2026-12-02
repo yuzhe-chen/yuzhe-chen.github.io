@@ -1461,28 +1461,6 @@ a {
   font-size: var(--t-small);
 }
 
-/* ---- footer ------------------------------------------------------------ */
-.foot {
-  background: var(--bg2);
-  color: var(--muted);
-  padding-block: var(--sp-4);
-  font-size: var(--t-cap);
-  border-top: 1px solid var(--rule);
-}
-.foot .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--sp-1) var(--sp-3);
-}
-.foot a {
-  color: var(--muted);
-  text-decoration: none;
-}
-.foot a:hover {
-  text-decoration: underline;
-}
-
 @media (max-width: 520px) {
   .wheel-ctl {
     flex-wrap: wrap;

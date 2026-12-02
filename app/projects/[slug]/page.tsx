@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { profile } from "@/lib/content";
 import { projectBySlug, projects } from "@/lib/projects";
 import { SiteNav } from "@/components/site-nav";
 import { LocalNav } from "@/components/local-nav";
-import { Footer } from "@/components/footer";
 import { Img } from "@/components/img";
 import { navFromElsewhere } from "@/lib/nav";
 
@@ -23,9 +21,15 @@ export async function generateMetadata({
   const p = projectBySlug((await params).slug);
   if (!p) return {};
   return {
-    title: `${p.title} - ${profile.shortName}`,
+    title: p.title,
     description: p.does,
     alternates: { canonical: `/projects/${p.slug}/` },
+    // No name on these pages, and kept out of search results for the name.
+    authors: null,
+    creator: null,
+    robots: { index: false, follow: true },
+    openGraph: { title: p.title, description: p.does, url: `/projects/${p.slug}/` },
+    twitter: { card: "summary", title: p.title, description: p.does },
   };
 }
 
@@ -48,13 +52,12 @@ export default async function ProjectPage({
   const prev = projects[(i - 1 + projects.length) % projects.length];
   const next = projects[(i + 1) % projects.length];
   const site = p.links[0];
-  const repo = p.links.find((l) => l !== site && /github\.com/.test(l.href));
   const shots = p.shots.length > 1 ? p.shots.slice(1) : p.shots;
 
   return (
     <>
       <div id="top" aria-hidden />
-      <SiteNav items={navFromElsewhere} name={profile.shortName} current="projects" />
+      <SiteNav items={navFromElsewhere} name="Home" current="projects" />
       <LocalNav
         title={p.title}
         anchors={[
@@ -82,12 +85,6 @@ export default async function ProjectPage({
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               )}
-              {repo && (
-                <a className="tlink" href={repo.href} target="_blank" rel="noopener noreferrer">
-                  {repo.label}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              )}
             </div>
             {p.stat && (
               <p className="reveal" style={{ ["--d" as string]: "320ms", marginTop: "var(--sp-3)" }}>
@@ -110,7 +107,7 @@ export default async function ProjectPage({
         <section id="overview" className="ch ch-b" aria-label="Overview">
           <div className="wrap" style={{ display: "grid", gap: "var(--chapter)" }}>
             <div className="split">
-              <h2 className="t-h2 reveal">Motivation</h2>
+              <h2 className="t-h2 reveal">Why</h2>
               <div className="big-p reveal">
                 {p.story.map((t) => (
                   <p key={t}>{t}</p>
@@ -118,17 +115,9 @@ export default async function ProjectPage({
               </div>
             </div>
             <div className="split">
-              <h2 className="t-h2 reveal">Features</h2>
+              <h2 className="t-h2 reveal">What it does</h2>
               <div className="reveal">
                 {p.features.map((t) => (
-                  <p key={t}>{t}</p>
-                ))}
-              </div>
-            </div>
-            <div className="split">
-              <h2 className="t-h2 reveal">Build</h2>
-              <div className="reveal">
-                {p.build.map((t) => (
                   <p key={t}>{t}</p>
                 ))}
               </div>
@@ -142,7 +131,7 @@ export default async function ProjectPage({
               History
             </h2>
           </div>
-          {p.timeline.length > 0 ? (
+          {p.timeline.length > 0 && (
             <div className="tl-wrap reveal">
               <ol className="tl" tabIndex={0} aria-label={`${p.title} history, scroll sideways`}>
                 {p.timeline.map((t) => (
@@ -152,12 +141,6 @@ export default async function ProjectPage({
                   </li>
                 ))}
               </ol>
-            </div>
-          ) : (
-            <div className="wrap">
-              <p className="muted reveal" style={{ marginTop: "var(--sp-3)", maxWidth: "52ch" }}>
-                The code for this project is private, so there is no public commit history to show here.
-              </p>
             </div>
           )}
         </section>
@@ -197,16 +180,16 @@ export default async function ProjectPage({
           </div>
         </section>
 
-        <section className="ch ch-b" style={{ paddingBlock: "var(--sp-6)" }} aria-label="More projects">
+        <section className="ch ch-b" style={{ paddingBlock: "var(--sp-6)" }} aria-label="More learning tools">
           <div className="wrap pager">
             <Link href={`/projects/${prev.slug}/`}>
-              <span className="t-cap muted">Previous project</span>
+              <span className="t-cap muted">Previous</span>
               <span className="t-h3" style={{ display: "block", marginTop: 4 }}>
                 {prev.title}
               </span>
             </Link>
             <Link href={`/projects/${next.slug}/`}>
-              <span className="t-cap muted">Next project</span>
+              <span className="t-cap muted">Next</span>
               <span className="t-h3" style={{ display: "block", marginTop: 4 }}>
                 {next.title}
               </span>
@@ -215,7 +198,6 @@ export default async function ProjectPage({
         </section>
       </main>
 
-      <Footer />
     </>
   );
 }

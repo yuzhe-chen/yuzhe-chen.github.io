@@ -7,7 +7,7 @@ const all: (NavItem & { show: boolean })[] = [
   { id: "activities", label: "Activities", show: activities.length > 0 },
   { id: "performances", label: "Performances", show: videos.length > 0 },
   { id: "honors", label: "Awards", show: awardRecord.length > 0 },
-  { id: "projects", label: "Projects", href: "/projects/", show: true },
+  { id: "projects", label: "Learning Tools", href: "/projects/", show: true },
   { id: "venues", label: "Venues", show: venues.length > 0 },
 ];
 

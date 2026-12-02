@@ -10,7 +10,6 @@ import {
   writing,
 } from "@/lib/content";
 import { SiteNav } from "@/components/site-nav";
-import { Footer } from "@/components/footer";
 import { VideoGrid } from "@/components/video-grid";
 import { Img } from "@/components/img";
 import { Etym } from "@/components/etym";
@@ -168,16 +167,16 @@ export default function Home() {
           <div className="wrap">
             <div className="ch-head center reveal">
               <h2 id="projects-h" className="t-h2">
-                Projects
+                Learning Tools
               </h2>
-              <p className="t-lead">Tools for learning languages, exploring history and making music.</p>
+              <p className="t-lead">For reading Latin, learning modern languages, exploring Roman history and writing music.</p>
             </div>
           </div>
           <ProjectGallery projects={projects} />
           <div className="wrap">
             <div className="cta-row" style={{ justifyContent: "center", marginTop: "var(--sp-4)" }}>
               <Link className="btn" href="/projects/">
-                View all projects
+                View all learning tools
               </Link>
             </div>
           </div>
@@ -244,7 +243,6 @@ export default function Home() {
         )}
       </main>
 
-      <Footer />
     </>
   );
 }

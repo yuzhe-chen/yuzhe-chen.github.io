@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { profile } from "@/lib/content";
 import { researchIdeas } from "@/lib/research";
 import { SiteNav } from "@/components/site-nav";
-import { Footer } from "@/components/footer";
 import { navFromElsewhere } from "@/lib/nav";
 
 // Hidden on purpose: not in the menu, the sitemap or any link. The site search
@@ -46,7 +45,6 @@ export default function ResearchPage() {
           </div>
         </section>
       </main>
-      <Footer />
     </>
   );
 }

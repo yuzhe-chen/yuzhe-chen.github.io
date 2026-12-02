@@ -80,7 +80,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
     <section
       className="wheel"
       aria-roledescription="carousel"
-      aria-label="Projects, use the left and right arrow keys"
+      aria-label="Learning tools, use the left and right arrow keys"
       tabIndex={0}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}

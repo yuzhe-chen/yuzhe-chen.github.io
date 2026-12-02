@@ -1,41 +1,44 @@
 import type { Metadata } from "next";
-import { profile } from "@/lib/content";
 import { projects } from "@/lib/projects";
 import { ProjectGallery } from "@/components/project-gallery";
 import { ProjectCard } from "@/components/project-parts";
 import { SiteNav } from "@/components/site-nav";
 import { LocalNav } from "@/components/local-nav";
-import { Footer } from "@/components/footer";
 import { navFromElsewhere } from "@/lib/nav";
 
 export const metadata: Metadata = {
-  title: `Projects - ${profile.shortName}`,
-  description: "Websites and apps built by Yuzhe Chen: language tools, games and a planner.",
+  title: "Learning Tools",
+  description: "Tools for learning Latin and modern languages, reading Roman history, writing music and planning a school week.",
   alternates: { canonical: "/projects/" },
+  // No name on these pages, and kept out of search results for the name.
+  authors: null,
+  creator: null,
+  robots: { index: false, follow: true },
+  openGraph: { title: "Learning Tools", description: "Tools for learning Latin and modern languages, reading Roman history, writing music and planning a school week.", url: "/projects/" },
+  twitter: { card: "summary", title: "Learning Tools" },
 };
 
 export default function ProjectsPage() {
   return (
     <>
       <div id="top" aria-hidden />
-      <SiteNav items={navFromElsewhere} name={profile.shortName} current="projects" />
+      <SiteNav items={navFromElsewhere} name="Home" current="projects" />
       <LocalNav
-        title="Projects"
+        title="Learning Tools"
         anchors={[
           { href: "#gallery", label: "Gallery" },
-          { href: "#all", label: "All projects" },
+          { href: "#all", label: "All tools" },
         ]}
       />
 
       <main>
         <section className="hero" aria-labelledby="projects-title" style={{ paddingBottom: "var(--sp-5)" }}>
           <div className="wrap">
-            <p className="eyebrow reveal">Websites and apps</p>
             <h1 id="projects-title" className="t-hero reveal" style={{ ["--d" as string]: "80ms" }}>
-              Projects
+              Learning Tools
             </h1>
             <p className="t-lead reveal" style={{ ["--d" as string]: "160ms" }}>
-              Projects for learning languages, exploring history, making music and bringing people together.
+              For reading Latin, learning six modern languages, exploring Roman history, writing music and getting through the school week.
             </p>
           </div>
         </section>
@@ -60,7 +63,6 @@ export default function ProjectsPage() {
         </section>
       </main>
 
-      <Footer />
     </>
   );
 }

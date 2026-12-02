@@ -79,19 +79,11 @@ export const researchIdeas: ResearchIdea[] = [
   },
   {
     title: "Tables or Flashcards for Verb Forms",
-    area: "Languages and ProfeGPT",
+    area: "Languages and Profe",
     question:
       "Do students remember verb forms better after studying a full conjugation table or after flashcards?",
     method:
       "Two small groups, one method each, and the same short quiz a week later.",
-  },
-  {
-    title: "Paper Money and Risk",
-    area: "Games and Stonks",
-    question:
-      "Does playing a paper trading game change how teenagers describe risk?",
-    method:
-      "Ask the same short questions before and after a few weeks of play, and compare them with players who did not play.",
   },
   {
     title: "What Makes a Score Easy to Read",
