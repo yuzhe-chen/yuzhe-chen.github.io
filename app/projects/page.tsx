@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { profile } from "@/lib/content";
 import { projects } from "@/lib/projects";
 import { ProjectGallery } from "@/components/project-gallery";
 import { ProjectCard } from "@/components/project-parts";
@@ -7,22 +8,16 @@ import { LocalNav } from "@/components/local-nav";
 import { navFromElsewhere } from "@/lib/nav";
 
 export const metadata: Metadata = {
-  title: "Learning Tools",
-  description: "Tools for learning Latin and modern languages, reading Roman history, writing music and planning a school week.",
+  title: `Learning Tools - ${profile.shortName}`,
+  description: "Tools by Yuzhe Chen for learning Latin and modern languages, reading Roman history, writing music and planning a school week.",
   alternates: { canonical: "/projects/" },
-  // No name on these pages, and kept out of search results for the name.
-  authors: null,
-  creator: null,
-  robots: { index: false, follow: true },
-  openGraph: { title: "Learning Tools", description: "Tools for learning Latin and modern languages, reading Roman history, writing music and planning a school week.", url: "/projects/" },
-  twitter: { card: "summary", title: "Learning Tools" },
 };
 
 export default function ProjectsPage() {
   return (
     <>
       <div id="top" aria-hidden />
-      <SiteNav items={navFromElsewhere} name="Home" current="projects" />
+      <SiteNav items={navFromElsewhere} name={profile.shortName} current="projects" />
       <LocalNav
         title="Learning Tools"
         anchors={[

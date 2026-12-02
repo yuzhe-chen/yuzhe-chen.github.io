@@ -137,11 +137,11 @@ export const projects: Project[] = [
     ],
     links: [{ label: "Open Profe", href: "https://profegpt.web.app" }],
     shots: [
-      shot("profegpt", 1, "The Profe home page with the language picker and a French word of the day"),
+      shot("profegpt", 1, "The Profe home page with the language picker and a Spanish word of the day"),
       shot("profegpt", 2, "The Profe language picker with a landmark for each language"),
       shot("profegpt", 3, "A Profe French dictionary entry for ordinateur with example sentences"),
       shot("profegpt", 4, "The Profe French conjugation page with the verb parler"),
-      shot("profegpt", 5, "The Profe French translator with English on the left"),
+      shot("profegpt", 5, "The Profe French front page"),
       shot("profegpt", 6, "The Profe tutor page with suggested questions about French"),
       shot("profegpt", 7, "A Profe German dictionary entry for Zahnfleisch with example sentences"),
     ],

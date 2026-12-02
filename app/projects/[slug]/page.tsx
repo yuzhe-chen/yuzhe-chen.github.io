@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { profile } from "@/lib/content";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projectBySlug, projects } from "@/lib/projects";
@@ -21,15 +22,9 @@ export async function generateMetadata({
   const p = projectBySlug((await params).slug);
   if (!p) return {};
   return {
-    title: p.title,
+    title: `${p.title} - ${profile.shortName}`,
     description: p.does,
     alternates: { canonical: `/projects/${p.slug}/` },
-    // No name on these pages, and kept out of search results for the name.
-    authors: null,
-    creator: null,
-    robots: { index: false, follow: true },
-    openGraph: { title: p.title, description: p.does, url: `/projects/${p.slug}/` },
-    twitter: { card: "summary", title: p.title, description: p.does },
   };
 }
 
@@ -57,7 +52,7 @@ export default async function ProjectPage({
   return (
     <>
       <div id="top" aria-hidden />
-      <SiteNav items={navFromElsewhere} name="Home" current="projects" />
+      <SiteNav items={navFromElsewhere} name={profile.shortName} current="projects" />
       <LocalNav
         title={p.title}
         anchors={[
