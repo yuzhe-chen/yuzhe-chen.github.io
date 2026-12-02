@@ -104,7 +104,7 @@ export const awardRecord = [
   {
     year: "2023-2024",
     items: [
-      { title: "Grand Prix, Age Category 2 (11-14), II International Competition of Pianists Named After Maria and Nataliya Yeshchenko", level: "International", kind: "music" },
+      { title: "Grand Prix across all six age categories (up to 10, 11-14, 15-17, 18-20, 21-24, and 25 and over), II International Competition of Pianists Named After Maria and Nataliya Yeshchenko", level: "International", kind: "music" },
       { title: "Winner, Maryland State, Music Teachers National Association Junior Piano Performance Competition", level: "State", kind: "music" },
       { title: "1st Place, Maryland State Music Teachers Association Doris Chase Sonata Competition", level: "Regional", kind: "music" },
       { title: "1st Place, Intermediate Group, Maryland State Music Teachers Association Gertrude S. Brown Memorial Piano Concerto Competition", level: "Regional", kind: "music" },
