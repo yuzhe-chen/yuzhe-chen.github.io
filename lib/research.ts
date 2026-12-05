@@ -71,7 +71,7 @@ export const researchIdeas: ResearchIdea[] = [
   },
   {
     title: "Word Order in Free Latin Translators",
-    area: "Latin and Interpres",
+    area: "Latin and Canere",
     question:
       "How often do free translators keep the meaning of a Latin sentence when the word order is changed?",
     method:
