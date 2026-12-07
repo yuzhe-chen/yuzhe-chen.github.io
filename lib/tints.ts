@@ -27,8 +27,8 @@ export function tintOf(src: string): Promise<Tint | null> {
 }
 
 /** Every project's tint by slug, for the cards and the gallery. */
-export async function tintsFor(list: { slug: string; shots: { src: string }[] }[]) {
-  const pairs = await Promise.all(list.map(async (p) => [p.slug, p.shots[0] ? await tintOf(p.shots[0].src) : null] as const));
+export async function tintsFor(list: { slug: string; tint?: string; shots: { src: string }[] }[]) {
+  const pairs = await Promise.all(list.map(async (p) => [p.slug, p.tint ? fromHex(p.tint) : p.shots[0] ? await tintOf(p.shots[0].src) : null] as const));
   return Object.fromEntries(pairs) as Record<string, Tint | null>;
 }
 
@@ -40,14 +40,25 @@ async function compute(src: string): Promise<Tint | null> {
     if (!width || !height) return null;
     const top = Math.round(height * FADE_FROM);
     const { channels } = await sharp(file).extract({ left: 0, top, width, height: height - top }).stats();
-    let rgb = channels.slice(0, 3).map((c) => c.mean);
-    const ink = luminance(rgb) > 0.32 ? "dark" : "light";
-    const toward = ink === "dark" ? [255, 255, 255] : [0, 0, 0];
-    for (let k = 0; k < 20 && contrast(rgb, [...INK[ink]]) < 7; k++) rgb = rgb.map((v, i) => v + (toward[i] - v) * 0.08);
-    return { bg: hex(rgb), ink };
+    return readable(channels.slice(0, 3).map((c) => c.mean));
   } catch {
     return null; // no image library or no file: the card keeps the plain card colour
   }
+}
+
+/** A colour given by the project itself (its own design token), with the ink that reads on it. */
+function fromHex(h: string): Tint {
+  const n = parseInt(h.replace("#", ""), 16);
+  return readable([(n >> 16) & 255, (n >> 8) & 255, n & 255]);
+}
+
+/** Dark or light ink for this ground, and the ground nudged only as far as the title needs to read at 7:1. */
+function readable(c: number[]): Tint {
+  let rgb = c;
+  const ink = luminance(rgb) > 0.32 ? "dark" : "light";
+  const toward = ink === "dark" ? [255, 255, 255] : [0, 0, 0];
+  for (let k = 0; k < 20 && contrast(rgb, [...INK[ink]]) < 7; k++) rgb = rgb.map((v, i) => v + (toward[i] - v) * 0.08);
+  return { bg: hex(rgb), ink };
 }
 
 function luminance([r, g, b]: number[]) {

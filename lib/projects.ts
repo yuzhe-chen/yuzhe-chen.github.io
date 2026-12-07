@@ -20,6 +20,11 @@ export type Project = {
   tagline: string;
   /** An optional fact shown in a small box, such as how many people use it. */
   stat?: string;
+  /**
+   * The card's colour, when the average of the screenshot (lib/tints.ts) is not
+   * the site's own colour: taken from the project's own design tokens.
+   */
+  tint?: string;
   /** Who it is for, in a sentence or two, for the card. */
   summary: string;
   /** What people do with it, in a sentence or two, for the card. */
@@ -47,6 +52,7 @@ export const projects: Project[] = [
     slug: "interpres",
     title: "Canere",
     status: "Live",
+    tint: "#e3f3f2", // Canere's --sea-wash; its opening screen ends in a fresco, whose average is beige
     tagline: "A Latin reference arranged the way a Latin class works.",
     summary: "Canere is for students of Latin. It follows the forms, principal parts and course stages a class works through.",
     does: "Students conjugate verbs, decline nouns and adjectives, look up words with their principal parts, read grammar sheets, translate Latin into English and review the vocabulary for each stage of the Cambridge Latin Course.",
