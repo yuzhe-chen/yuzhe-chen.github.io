@@ -245,7 +245,7 @@ export const projects: Project[] = [
       shot("planner", 3, "The Calendar page in month view with the two kinds of school day marked"),
       shot("planner", 4, "The Assignments page, sorted by due date"),
       shot("planner", 5, "The Resources page with a shelf for each class"),
-      shot("planner", 6, "The Tools page with the graphing calculator, GPA calculator, timer and clock"),
+      shot("planner", 6, "The Tools page with the table formatter, GPA calculator, Desmos and the clock and timer"),
     ],
     keywords: "planner school assignments calendar to-do homework study langley",
   },
