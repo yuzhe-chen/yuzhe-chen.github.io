@@ -1,10 +1,12 @@
 /**
- * The learning tools. One entry per site, used by the gallery wheel and the
- * boxes on /projects/ and by each tool's own page at /projects/<slug>/.
+ * The projects. One entry per site, used by the gallery wheel and the cards
+ * on /projects/ and by each project's own page at /projects/<slug>/.
  *
- * Every line describes what the tool does for a reader or learner, never how
- * it is built. Screenshots are of the public pages (or of a test account), and
- * show no other person's data.
+ * How these are written: plain statements of what the project is, who uses it
+ * and what they can do with it. No praise, no emphasis, no claims that are not
+ * in the project itself (counts are real counts). Never how it is built.
+ * Screenshots are of the public pages (or of a test account), and show no
+ * other person's data.
  */
 export type Shot = { src: string; alt: string };
 export type ProjectLink = { label: string; href: string };
@@ -12,20 +14,21 @@ export type ProjectLink = { label: string; href: string };
 export type Project = {
   slug: string;
   title: string;
+  /** Shown only when a project is not yet open to everyone. */
   status: "Live" | "In development";
-  /** One short line for the gallery. */
+  /** One line for the gallery and the top of the project's page. */
   tagline: string;
-  /** An optional small fact shown in a box, such as how many people use it. */
+  /** An optional fact shown in a small box, such as how many people use it. */
   stat?: string;
-  /** Who it is for and why, in a sentence or two, for the box. */
+  /** Who it is for, in a sentence or two, for the card. */
   summary: string;
-  /** What a learner can do with it, in a sentence or two, for the box. */
+  /** What people do with it, in a sentence or two, for the card. */
   does: string;
   /** Page sections: Why, What it does, Next. */
   story: string[];
   features: string[];
   next: string[];
-  /** Dated milestones for learners, oldest first. `date` is shown as written. */
+  /** Dated changes, oldest first. `date` is an ISO day. */
   timeline: { date: string; label: string }[];
   /** The live site. */
   links: ProjectLink[];
@@ -44,50 +47,50 @@ export const projects: Project[] = [
     slug: "interpres",
     title: "Canere",
     status: "Live",
-    tagline: "Latin, the way it is taught.",
-    summary: "People study Latin to read Roman history and literature in its own words. Canere gives students a reference arranged the way a Latin class works.",
-    does: "Any verb conjugated, any noun declined, any word looked up with its principal parts, grammar sheets, and the vocabulary for each stage of the Cambridge Latin Course.",
+    tagline: "A Latin reference arranged the way a Latin class works.",
+    summary: "Canere is for students of Latin. It follows the forms, principal parts and course stages a class works through.",
+    does: "Students conjugate verbs, decline nouns and adjectives, look up words with their principal parts, read grammar sheets, translate Latin into English and review the vocabulary for each stage of the Cambridge Latin Course.",
     story: [
-      "General reference sites treat Latin as an afterthought, yet it is where many students first learn how a language is put together, and how they come to hear Roman voices directly.",
-      "Canere is arranged around how Latin is studied: forms, principal parts and the stages of a course. A student can open it beside the day's lesson and find exactly what that lesson asks for.",
+      "Latin is often where students first see how a language is put together. General reference sites treat it as one language among many; Canere is organised around how it is taught.",
+      "A class can keep it open beside the day's lesson. The word lists follow the stages of the Cambridge Latin Course, from Caecilius in Pompeii onward.",
     ],
     features: [
-      "Students conjugate any verb, decline any noun or adjective, and look up any word with its principal parts. Grammar sheets cover cases, adjectives and participles.",
-      "Each stage of the Cambridge Latin Course has its own word list, so a class can review exactly the vocabulary it has met.",
+      "Conjugation and declension tables, a dictionary that gives each word's dictionary form and principal parts, and grammar sheets on cases, adjectives and participles.",
+      "A word list for each stage of the Cambridge Latin Course, and a translator from Latin into English.",
     ],
     next: [
-      "A translator that explains each step of building a Latin sentence.",
+      "Translations that show how each sentence is built.",
       "More grammar sheets.",
     ],
     timeline: [
-      { date: "2026-09-06", label: "A first Latin reference for classmates" },
+      { date: "2026-09-06", label: "A first Latin reference, made for classmates" },
       { date: "2026-10-22", label: "Interpres opens as its own site for Latin students" },
       { date: "2026-10-23", label: "Grammar sheets and a word list for each course stage" },
-      { date: "2026-12-05", label: "Renamed Canere, with each page a stop on the voyage of the Aeneid" },
+      { date: "2026-12-05", label: "Renamed Canere; each page is a stop on the voyage of the Aeneid" },
     ],
     links: [{ label: "Open Canere", href: "https://canere.web.app" }],
     shots: [
-      shot("canere", 1, "The Canere home page: look up a word, beside the walls of Troy"),
-      shot("canere", 2, "The Canere conjugation page with amo, beside the Strait of Messina"),
-      shot("canere", 3, "The Canere declension page with the cases of puella, beside Carthage"),
-      shot("canere", 4, "The Canere dictionary with a lookup of canem, beside the Sicilian coast"),
-      shot("canere", 5, "The Canere grammar page with its three sheets, beside the cave of the Sibyl at Cumae"),
+      shot("canere", 1, "The Canere home page with the word search, the Tiber at dusk and the word of the day"),
+      shot("canere", 2, "The Canere conjugation page with the verb amo, to love"),
+      shot("canere", 3, "The Canere declension page with the noun puella"),
+      shot("canere", 4, "The Canere dictionary reading canis as a form of cano, to sing"),
+      shot("canere", 5, "The Canere word lists for the stages of the Cambridge Latin Course"),
     ],
-    keywords: "latin dictionary conjugation declension grammar cambridge",
+    keywords: "latin dictionary conjugation declension grammar cambridge translator",
   },
   {
     slug: "trajans-column",
     title: "Trajan's Column",
     status: "Live",
-    tagline: "A hundred feet of carved story, brought down to eye level.",
-    summary: "One of Rome's great works of art tells the story of a war in carved stone, but from the street most of it cannot be seen. This site lets anyone read it, with the Latin explained along the way.",
-    does: "A walk up the column's carved story, then its inscription, Trajan's coins, a map of his conquests and what Roman writers said about him, with every piece of Latin explained.",
+    tagline: "The carvings on Trajan's Column, scene by scene, with the Latin explained.",
+    summary: "Trajan's Column in Rome tells the story of the Dacian Wars in carved stone, and most of it cannot be seen from the street. This site is for readers who want to follow it.",
+    does: "Readers climb the column scene by scene, read its inscription word by word, look at Trajan's coins, follow his conquests on a map and read what Roman writers said about him, in Latin and English.",
     story: [
-      "The column in Rome carries a story of the Dacian Wars around its full height, and from the ground most of it is out of sight.",
-      "The site brings the whole frieze to eye level and sets the Latin inscription beside an explanation, so history, art and language arrive together for a reader who has never been to Rome.",
+      "The frieze wraps around the full height of the column, so from the ground most of it is out of sight.",
+      "The site sets each scene at eye level and puts the Latin inscription beside an explanation, for readers who have not been to Rome.",
     ],
     features: [
-      "Readers climb the column with the whole frieze wrapped around it and stop at the major scenes. They read the inscription word by word, examine Trajan's coins up close, follow his conquests on a map of the empire and read what Roman writers said about him, in Latin and English.",
+      "A climb up the column with the frieze and its major scenes, the inscription read word by word, a gallery of Trajan's coins, a map of the empire in AD 117, and Roman writers on Trajan in Latin and English.",
     ],
     next: [
       "More scenes along the climb.",
@@ -95,7 +98,7 @@ export const projects: Project[] = [
     ],
     timeline: [
       { date: "2026-10-27", label: "The climb, the coins, the map and the inscription open to readers" },
-      { date: "2026-10-27", label: "A coin gallery and the inscription shown full screen" },
+      { date: "2026-10-27", label: "A coin gallery and a full-screen view of the inscription" },
       { date: "2026-11-13", label: "Plainer explanations throughout" },
     ],
     links: [{ label: "Open Trajan's Column", href: "https://trajans-column.web.app" }],
@@ -105,7 +108,7 @@ export const projects: Project[] = [
       shot("trajans", 3, "A silver denarius showing the column, front and back"),
       shot("trajans", 4, "The inscription at the base of the column read with a magnifying glass"),
       shot("trajans", 5, "The portrait of Trajan with his birth, reign and death"),
-      shot("trajans", 6, "The map of the empire at AD 117 with a timeline of his conquests"),
+      shot("trajans", 6, "The map of the empire in AD 117 with a timeline of his conquests"),
       shot("trajans", 7, "What the Romans said about Trajan, in Latin and English"),
     ],
     keywords: "rome roman history latin inscription coins map dacian wars",
@@ -114,16 +117,16 @@ export const projects: Project[] = [
     slug: "profe",
     title: "Profe",
     status: "Live",
-    tagline: "Six languages, and the reasons behind each word.",
-    summary: "Learning a language is learning how other people think and speak. Profe lets learners meet each word in sentences people have written, with a tutor that is honest about what it knows.",
-    does: "Helps people learn Spanish, French, Italian, German, Dutch and Portuguese: translations, every verb conjugated, a dictionary with example sentences from published writing, and a tutor that shows where each answer comes from.",
+    tagline: "A translator, conjugations, a dictionary and a tutor in six languages.",
+    summary: "Profe is for people learning Spanish, French, Italian, German, Dutch or Portuguese. It shows each word in sentences people have written, and its tutor says where each answer comes from.",
+    does: "Learners translate in both directions, look up conjugations, read dictionary entries with example sentences from published writing, and ask a tutor that answers from the dictionary.",
     story: [
-      "In Spanish class I kept switching between a translator, a conjugation chart, a dictionary and a chat window, and none of them showed how the language is used by the people who speak it.",
-      "Profe puts all of that in one place, and every answer shows its source. A learner can trust what they are being taught and see each word in the sentences where it lives.",
+      "A language class can mean switching between a translator, a conjugation chart, a dictionary and a chat window. Profe puts them in one place.",
+      "Each answer shows its source. Learners can report a translation that looks wrong or a question the tutor could not answer, and those reports go to the person who keeps it up to date.",
     ],
     features: [
-      "Each language has a two-way translator, conjugation tables for every verb, a dictionary and a tutor. The tutor answers from the dictionary and the example sentences, and says so when it does not know.",
-      "Spanish draws on the dictionary of the Real Academia Española. French, Italian, German, Dutch and Portuguese followed, each with the same tools.",
+      "Each language has a two-way translator, conjugation tables, a dictionary and a tutor. The tutor answers from the dictionary and the example sentences, and says so when it does not know.",
+      "Spanish uses the dictionary of the Real Academia Española. French, Italian, German, Dutch and Portuguese have the same tools.",
     ],
     next: [
       "Check the newer languages against more dictionaries.",
@@ -138,13 +141,12 @@ export const projects: Project[] = [
     ],
     links: [{ label: "Open Profe", href: "https://profegpt.web.app" }],
     shots: [
-      shot("profegpt", 1, "The Profe home page with the language picker and a Spanish word of the day"),
-      shot("profegpt", 2, "The Profe language picker with a landmark for each language"),
-      shot("profegpt", 3, "A Profe French dictionary entry for ordinateur with example sentences"),
-      shot("profegpt", 4, "The Profe French conjugation page with the verb parler"),
-      shot("profegpt", 5, "The Profe French front page"),
-      shot("profegpt", 6, "The Profe tutor page with suggested questions about French"),
-      shot("profegpt", 7, "A Profe German dictionary entry for Zahnfleisch with example sentences"),
+      shot("profegpt", 1, "The Profe Spanish translator"),
+      shot("profegpt", 2, "The Profe Spanish conjugation page with the verb hablar"),
+      shot("profegpt", 3, "The Profe Spanish dictionary entry for casa, with example sentences"),
+      shot("profegpt", 4, "The Profe tutor page in Spanish, with suggested questions"),
+      shot("profegpt", 5, "The Profe French translator"),
+      shot("profegpt", 6, "The Profe German dictionary entry for Zahnfleisch, with example sentences"),
     ],
     keywords: "spanish french italian german dutch portuguese language translator conjugation dictionary tutor",
   },
@@ -152,30 +154,30 @@ export const projects: Project[] = [
     slug: "mazurka",
     title: "Mazurka",
     status: "Live",
-    tagline: "Write music and hear the harmony.",
-    summary: "As a pianist I know how much music is lost when it cannot be written down. Mazurka lets anyone with a melody in their head put it on the page and hear how it could be harmonized.",
-    does: "A free place to write music on the staff, hear it played, and ask for harmonies to accept or reject. It suggests and never overwrites what you wrote, so it teaches harmony by example.",
+    tagline: "Write music on the staff and hear harmonies for it.",
+    summary: "Mazurka is a free notation site for anyone who wants to write down a melody and hear how it could be harmonized.",
+    does: "Write notes on the staff, hear them played and ask for harmonies in several styles. Each suggestion can be accepted or rejected, and the notes you wrote stay as they are.",
     story: [
-      "Notation should feel like writing music, not operating a machine. Students of harmony learn most when they hear several answers to the same melody and choose between them.",
-      "Mazurka offers harmonies as suggestions beside the melody, so a student hears what each choice does and keeps the ones they like. It is free, so anyone can try it.",
+      "Students of harmony learn by hearing several answers to the same melody and choosing between them.",
+      "Mazurka offers harmonies as suggestions beside the melody, so a student hears what each choice does and keeps the ones they like. Finished scores can be shared.",
     ],
     features: [
-      "Write a melody on the staff, hear it play, and ask for harmonies in several styles. Each one can be accepted or rejected, and your own notes are never changed.",
+      "Write a melody on the staff, hear it played and ask for harmonies in several styles. Each one can be accepted or rejected, and your own notes do not change.",
     ],
     next: [
       "More harmonizing styles.",
     ],
     timeline: [
-      { date: "2026-11-15", label: "Notation with harmonies in the style of Chopin" },
-      { date: "2026-11-16", label: "A cover page that shows what it can do" },
+      { date: "2026-11-15", label: "Notation, with harmonies in the style of Chopin" },
+      { date: "2026-11-16", label: "A cover page that shows what it does" },
     ],
     links: [{ label: "Open Mazurka", href: "https://mazurka.web.app" }],
     shots: [
       shot("mazurka", 1, "The Mazurka home page: Write music, hear the harmony"),
-      shot("mazurka", 2, "The Mazurka features: engraved notation, chords and harmonies"),
-      shot("mazurka", 3, "Mazurka in three steps: write or open, harmonize, accept and share"),
-      shot("mazurka", 4, "Mazurka with a Chopin nocturne melody on the staff"),
-      shot("mazurka", 5, "The Mazurka harmony panel with its three styles and textures"),
+      shot("mazurka", 2, "The Mazurka features: engraved notation, chords, two voices and three harmony styles"),
+      shot("mazurka", 3, "How to get started with Mazurka: write or open, harmonize, accept and share"),
+      shot("mazurka", 4, "The Mazurka studio with the melody of a Chopin nocturne on the staff"),
+      shot("mazurka", 5, "The Mazurka harmony panel with its styles and textures"),
     ],
     keywords: "music notation composition harmony piano score chopin",
   },
@@ -183,32 +185,32 @@ export const projects: Project[] = [
     slug: "departed",
     title: "Departed",
     status: "Live",
-    tagline: "A daily mystery that teaches history.",
-    summary: "History sticks when it is a story. Departed sets seven mysteries in seven eras, so a daily puzzle becomes a small lesson in when things happened.",
-    does: "A daily history puzzle on a train through time: seven passengers die in seven eras, players date each death from its clue, then name the murderer.",
+    tagline: "A daily history puzzle on a train through time.",
+    summary: "Departed is a daily puzzle about when things happened. Each case sets clues from different centuries on one timeline.",
+    does: "Players place each clue on the timeline and see how close they came. Everyone gets the same case each day, so friends can compare results, and one train is played live in a group.",
     story: [
-      "Puzzles that reward close reading can teach. A train that passes through history places seven deaths in seven eras, and each clue is a piece of history the player has to place in time.",
-      "A new case each day gives people a reason to come back, and each case leaves them knowing a little more about when the world changed.",
+      "Placing an event in time is a skill, and a daily puzzle is a reason to practise it.",
+      "Each case draws on events from many centuries. The result shows how far each guess was from the true date and what the clue was about.",
     ],
     features: [
-      "Players date each death by placing its clue on a timeline, lock in a guess and see how close they came, then weigh the evidence to name the murderer. A rule book explains the scoring, and friends can play together.",
+      "Four trains run: the Disorient Express (seven cars, four suspects and one murderer), the Trans-Rushin' (seven cars, 25 seconds each), the Flying Shotsman (one car and one photograph) and the Orange Pip Special, played live by five to nine people. A rule book explains the scoring.",
     ],
     next: [
-      "More trains and more cases.",
+      "More cases and more trains.",
     ],
     timeline: [
       { date: "2026-11-10", label: "The first daily case" },
       { date: "2026-11-11", label: "Photographs from each era and a second round of evidence" },
       { date: "2026-11-13", label: "Shorter trains for a quicker case" },
-      { date: "2026-11-15", label: "Play with friends" },
+      { date: "2026-11-15", label: "The Orange Pip Special, played live with friends" },
     ],
     links: [{ label: "Play Departed", href: "https://epitaph.web.app" }],
     shots: [
-      shot("departed", 1, "A Departed case in progress: a clue card about the Organization of Afro-American Unity above the timeline"),
-      shot("departed", 2, "A Departed clue placed on the timeline at 1309 with the pin set"),
-      shot("departed", 3, "The Departed photograph stage after locking in a pin"),
+      shot("departed", 1, "A Disorient Express case: the first car's victim and clue on the evidence sheet below the timeline"),
+      shot("departed", 2, "The first clue placed on the timeline at 1949"),
+      shot("departed", 3, "The Flying Shotsman: the murderer's train passing a night platform, with the viewfinder"),
       shot("departed", 4, "The Departed rule book"),
-      shot("departed", 5, "The Departed list of trains at the station"),
+      shot("departed", 5, "The Departed departures board with the four trains"),
     ],
     keywords: "mystery puzzle train history daily timeline",
   },
@@ -216,16 +218,16 @@ export const projects: Project[] = [
     slug: "saxon-planner",
     title: "Saxon Planner",
     status: "Live",
-    tagline: "A calmer school week.",
+    tagline: "A planner for students at Langley High School.",
     stat: "390+ accounts",
-    summary: "School is stressful when everything lives in a different place. Saxon Planner lets students at my school see, at a glance, what is due and what comes next.",
-    does: "A planner that follows how my school's days run: classes, a calendar that knows the two kinds of school day, assignments, resources for each class, school news, and study sessions with classmates.",
+    summary: "Saxon Planner is for students at Langley High School. It follows the school's Green and Gold days.",
+    does: "Students add their classes and get a calendar for both kinds of school day, with assignments, tests, to-dos and resources for each class, school news, and study sessions with classmates.",
     story: [
-      "Assignments, tests and notes lived in different places, and none of them knew which kind of school day it was. For a student that adds up to stress.",
-      "Saxon Planner answers what is due and what to do next on one page, and gives classmates a place to study together. More than 390 accounts have been made.",
+      "Assignments, tests and notes lived in different places, and none of them knew which kind of school day it was.",
+      "Saxon Planner shows what is due and what comes next on one page. Students share study resources in a common library and plan study sessions together. More than 390 accounts have been made.",
     ],
     features: [
-      "Students add their classes and get a calendar for both kinds of school day. Assignments, tests, to-dos and resources for each class sit together, with study sessions and school news beside them.",
+      "Classes, a calendar for Green and Gold days, assignments, tests, to-dos and resources for each class, a shared library of study resources, study sessions with classmates and school news.",
     ],
     next: [
       "Keep it fast as more students join.",
@@ -242,7 +244,7 @@ export const projects: Project[] = [
       shot("planner", 5, "The Resources page with a shelf for each class"),
       shot("planner", 6, "The Tools page with the graphing calculator, GPA calculator, timer and clock"),
     ],
-    keywords: "planner school assignments calendar to-do homework study",
+    keywords: "planner school assignments calendar to-do homework study langley",
   },
 ];
 

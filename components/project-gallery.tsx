@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Project } from "@/lib/projects";
+import type { Tint } from "@/lib/tints";
 import { Img } from "@/components/img";
+import { tintProps } from "@/components/project-parts";
 
 const AUTOPLAY_MS = 5200;
 
@@ -31,7 +33,7 @@ function Chevron({ dir }: { dir: "l" | "r" }) {
  * paused, hovered or focused. Clicking a side card brings it to the middle;
  * clicking the middle card jumps to its box below and outlines it.
  */
-export function ProjectGallery({ projects }: { projects: Project[] }) {
+export function ProjectGallery({ projects, tints = {} }: { projects: Project[]; tints?: Record<string, Tint | null> }) {
   const n = projects.length;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -80,7 +82,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
     <section
       className="wheel"
       aria-roledescription="carousel"
-      aria-label="Learning tools, use the left and right arrow keys"
+      aria-label="Projects, use the left and right arrow keys"
       tabIndex={0}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
@@ -115,6 +117,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
               key={p.slug}
               className="wheel-card"
               data-pos={pos}
+              {...tintProps(tints[p.slug])}
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${n}: ${p.title}`}

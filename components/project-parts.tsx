@@ -1,12 +1,18 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import type { Project } from "@/lib/projects";
+import type { Tint } from "@/lib/tints";
 import { Img } from "@/components/img";
 
-/** One tool's card on the Learning Tools page. The whole card opens its page. */
-export function ProjectCard({ p }: { p: Project }) {
+/** A card's colours from its screenshot (lib/tints.ts); without one it keeps the plain card colour. */
+export const tintProps = (t: Tint | null | undefined) =>
+  t ? { "data-ink": t.ink, style: { ["--tint" as string]: t.bg } as CSSProperties } : {};
+
+/** One project's card on the Projects page. The whole card opens its page. */
+export function ProjectCard({ p, tint }: { p: Project; tint?: Tint | null }) {
   const site = p.links[0];
   return (
-    <li id={`project-${p.slug}`} className="pcard reveal">
+    <li id={`project-${p.slug}`} className="pcard reveal" {...tintProps(tint)}>
       <div className="pcard-img fade-img">
         <Img src={p.shots[0].src} alt={p.shots[0].alt} width={1280} height={800} />
       </div>
@@ -15,7 +21,7 @@ export function ProjectCard({ p }: { p: Project }) {
           <h3 className="t-h3">
             <Link href={`/projects/${p.slug}/`}>{p.title}</Link>
           </h3>
-          <span className="status">{p.status}</span>
+          {p.status !== "Live" && <span className="status">{p.status}</span>}
         </div>
         <p>{p.summary}</p>
         <p>{p.does}</p>

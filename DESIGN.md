@@ -1,0 +1,76 @@
+# Yuzhe Chen: design system
+
+The site of a pianist who also makes learning sites. It is set in the manner of Apple's own pages: large type, a
+lot of air, chapters that alternate between a white ground and a light grey one, and one dark chapter for the
+performances. Everything here is a token in `app/globals.css`; the code uses only these.
+
+Check every page against `~/Cursor/CLAUDE.md` (the five questions and the vibe-code list) before deploying, at
+1280x800 and 390x844, in light and dark.
+
+## Colour
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--bg` | `#ffffff` | `#000000` | page ground, the bars |
+| `--bg2` | `#f5f5f7` | `#161617` | alternate chapters |
+| `--card` | `#f5f5f7` (white on a grey chapter) | `#1d1d1f` | cards, pager, placeholders |
+| `--fg` | `#1d1d1f` | `#f5f5f7` | text |
+| `--muted` | `#6e6e73` | `#a1a1a6` | secondary text |
+| `--rule` | `#d2d2d7` | `#424245` | hairlines |
+| `--link` | `#0066cc` | `#2997ff` | links |
+| `--btn` | `#0071e3` | | the one accent: buttons, the timeline's dots, focus rings |
+| `--ink-dark`, `--ink-light` | `#1d1d1f`, `#f5f5f7` | | text on a project card's own colour |
+| `--on-accent` | `#ffffff` | | text on the blue |
+
+The performances chapter (`.ch-dark`) is always dark, whichever theme is chosen.
+
+**Project cards take their screenshot's colour.** `lib/tints.ts` reads each project's first screenshot at build
+time and averages its lower 42% (the part that fades into the card). The card's ground is that colour, nudged
+toward white or black only until its title reads at 7:1 or better; its text is `--ink-dark` or `--ink-light`. A new
+screenshot brings its own colour. Without the image library the card keeps `--card`.
+
+## Type
+
+One family: the system's SF Pro (Inter where SF is missing). Eight sizes, each with one job:
+
+| Token | Size | Job |
+|---|---|---|
+| `--t-hero` | 52-104px | a page's title |
+| `--t-h2` | 36-64px | a chapter's heading |
+| `--t-h3` | 24-28px | a card's or a project's name, the phone menu |
+| `--t-lead` | 21-28px | the line under a title |
+| `--t-big` | 21px | long paragraphs set large: the biography, a project's Why, the page bar's title |
+| `--t-body` | 17px | body text, buttons |
+| `--t-small` | 15px | card text, captions, dates |
+| `--t-cap` | 13px | the bars' links, badges |
+
+Text is never shrunk to fit; layout gives way.
+
+## Space and shape
+
+- Spacing: `--sp-1` to `--sp-6` (8, 16, 24, 32, 48, 80px) and `--chapter` between chapters.
+- Radii: `--r-card` 28px (cards, the portrait, photographs), `--r-img` 20px (screenshots, videos, the search box),
+  `--r-pill` (buttons, badges). Nothing else.
+- No shadows, no blur, no glass: the bars are solid with a hairline. The only gradient is the fade of a screenshot
+  into its card (a mask, into the card's own colour).
+
+## Layout
+
+- Every chapter heading, page title and opening is left-aligned on the same margin (`.wrap`, 1080px). No centred
+  hero.
+- A project's page: title, tagline and button, then its screenshot on the same margin; then Why, What it does,
+  History and Next in the two-column `.split` (heading left, text right).
+- History is a vertical line with a dot per entry, in the right-hand column, oldest first. It grows downward and is
+  never scrolled sideways.
+- Lists (venues, languages) are ruled rows, not cards.
+
+## Words
+
+Projects are described in plain statements: what it is, who uses it, what they can do. No praise, no emphasis, no
+claims that are not in the project itself; real counts only. Labels are plain verbs ("Open Canere", "All projects").
+The status of a project is shown only when it is not yet open to everyone.
+
+## Kept on purpose (owner's choices)
+
+The scroll fade-ins (off under reduced motion), the greeting above the biography, the etymology line under each
+heading, and the turning project gallery.

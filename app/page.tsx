@@ -17,6 +17,7 @@ import { Greeting } from "@/components/greeting";
 import { Puzzle } from "@/components/puzzle";
 import { nav } from "@/lib/nav";
 import { projects } from "@/lib/projects";
+import { tintsFor } from "@/lib/tints";
 import { ProjectGallery } from "@/components/project-gallery";
 import Link from "next/link";
 
@@ -48,7 +49,8 @@ const personJsonLd = {
   sameAs: links.map((l) => l.href),
 };
 
-export default function Home() {
+export default async function Home() {
+  const tints = await tintsFor(projects);
   return (
     <>
       <div id="top" aria-hidden />
@@ -103,7 +105,7 @@ export default function Home() {
             {/* The same width as every other section, not the wider one the
                 cards used. */}
             <div className="wrap">
-              <div className="ch-head center reveal">
+              <div className="ch-head reveal">
                 <h2 id="activities-h" className="t-h2">
                   Activities
                 </h2>
@@ -165,18 +167,18 @@ export default function Home() {
 
         <section id="projects" className="ch ch-b" aria-labelledby="projects-h">
           <div className="wrap">
-            <div className="ch-head center reveal">
+            <div className="ch-head reveal">
               <h2 id="projects-h" className="t-h2">
-                Learning Tools
+                Projects
               </h2>
-              <p className="t-lead">For reading Latin, learning modern languages, exploring Roman history and writing music.</p>
+              <p className="t-lead muted">Sites for reading Latin, learning modern languages, exploring Roman history, writing music and planning the school week.</p>
             </div>
           </div>
-          <ProjectGallery projects={projects} />
+          <ProjectGallery projects={projects} tints={tints} />
           <div className="wrap">
-            <div className="cta-row" style={{ justifyContent: "center", marginTop: "var(--sp-4)" }}>
+            <div className="cta-row" style={{ marginTop: "var(--sp-4)" }}>
               <Link className="btn" href="/projects/">
-                View all learning tools
+                All projects
               </Link>
             </div>
           </div>
@@ -212,11 +214,11 @@ export default function Home() {
                 </h2>
                 <Etym k="languages" />
               </div>
-              <ul className="langs">
-                {languages.map((l, i) => (
-                  <li key={l.name} className="lang reveal" style={{ ["--d" as string]: `${(i % 3) * 80}ms` }}>
-                    <h3 className="t-h3">{l.name}</h3>
-                    <p>{l.level}</p>
+              <ul className="rows">
+                {languages.map((l) => (
+                  <li key={l.name} className="row reveal">
+                    <span className="row-n">{l.name}</span>
+                    <span className="row-m">{l.level}</span>
                   </li>
                 ))}
               </ul>

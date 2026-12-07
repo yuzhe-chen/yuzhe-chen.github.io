@@ -17,10 +17,11 @@ documentation describes, and its docs are in `node_modules/next/dist/docs/`.
   Projects page and one page per project. `app/research/` is a hidden page,
   reached only by typing its name in the site search.
 - **Style** — `app/globals.css`, in one file: tokens at the top (type scale,
-  spacing, colours), then one block per section. The look follows Apple's own
-  pages: centred chapters alternating between a white and a light grey ground,
-  with the performances chapter always dark. Everything reveals as it scrolls
-  into view (`components/reveal.tsx`).
+  spacing, colours), then one block per section. `DESIGN.md` writes the tokens
+  and rules down: Apple-like chapters alternating between a white and a light
+  grey ground, left-aligned on one margin, with the performances chapter always
+  dark. Project cards take their screenshot's colour (`lib/tints.ts`, at build
+  time). Everything reveals as it scrolls into view (`components/reveal.tsx`).
 - **Photographs** — `public/`. The portrait sits under the biography; the
   three scenery photographs come in 800, 1400 and full widths for the browser
   to choose from.

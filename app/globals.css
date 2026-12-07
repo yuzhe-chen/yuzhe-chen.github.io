@@ -3,7 +3,8 @@
 /*
  * The site, set in the manner of Apple's own pages. One type scale, one
  * spacing scale, one blue. Chapters alternate between a white ground and a
- * light gray one; the performances chapter is always dark.
+ * light gray one; the performances chapter is always dark. The tokens and the
+ * rules they follow are written down in DESIGN.md.
  */
 
 /* ---- tokens ------------------------------------------------------------ */
@@ -17,15 +18,19 @@
   --link: #0066cc;
   --btn: #0071e3;
   --btn-hover: #0077ed;
-  --bar: rgba(255, 255, 255, 0.72);
   --bar-rule: rgba(0, 0, 0, 0.1);
   --scrim: rgba(0, 0, 0, 0.4);
+  /* text on a project card's own colour (lib/tints.ts), and on the blue button */
+  --ink-dark: #1d1d1f;
+  --ink-light: #f5f5f7;
+  --on-accent: #ffffff;
 
   /* type scale, from the page title down */
   --t-hero: clamp(3.25rem, 9.2vw, 6.5rem);
   --t-h2: clamp(2.25rem, 5.4vw, 4rem);
   --t-h3: clamp(1.5rem, 2.4vw, 1.75rem);
   --t-lead: clamp(1.3125rem, 2.1vw, 1.75rem);
+  --t-big: 1.3125rem; /* long paragraphs set large: the biography, a project's Why */
   --t-body: 1.0625rem;
   --t-small: 0.9375rem;
   --t-cap: 0.8125rem;
@@ -41,6 +46,7 @@
 
   --r-card: 28px;
   --r-img: 20px;
+  --r-pill: 999px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --nav-h: 48px;
 }
@@ -54,7 +60,6 @@
     --muted: #a1a1a6;
     --rule: #424245;
     --link: #2997ff;
-    --bar: rgba(22, 22, 23, 0.72);
     --bar-rule: rgba(255, 255, 255, 0.14);
     --scrim: rgba(0, 0, 0, 0.6);
   }
@@ -67,7 +72,6 @@
   --muted: #a1a1a6;
   --rule: #424245;
   --link: #2997ff;
-  --bar: rgba(22, 22, 23, 0.72);
   --bar-rule: rgba(255, 255, 255, 0.14);
   --scrim: rgba(0, 0, 0, 0.6);
 }
@@ -110,7 +114,6 @@ a {
 :focus-visible {
   outline: 2px solid var(--btn);
   outline-offset: 3px;
-  border-radius: 6px;
 }
 
 /* ---- type -------------------------------------------------------------- */
@@ -167,13 +170,6 @@ a {
 .muted {
   color: var(--muted);
 }
-.eyebrow {
-  margin: 0 0 var(--sp-2);
-  font-size: var(--t-lead);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--muted);
-}
 
 /* ---- layout ------------------------------------------------------------ */
 .wrap {
@@ -223,14 +219,15 @@ a {
   --muted: #a1a1a6;
   --rule: #424245;
   --link: #2997ff;
-  background: #000000;
-  color: #f5f5f7;
+  background: var(--bg);
+  color: var(--fg);
 }
 .ch-head {
   margin-bottom: var(--sp-5);
 }
-.ch-head.center {
-  text-align: center;
+.ch-head .t-lead {
+  max-width: 40ch;
+  margin-top: var(--sp-2);
 }
 
 /* ---- the bar ----------------------------------------------------------- */
@@ -239,9 +236,7 @@ a {
   top: 0;
   z-index: 50;
   height: var(--nav-h);
-  background: var(--bar);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
+  background: var(--bg);
   border-bottom: 1px solid var(--bar-rule);
 }
 .bar-in {
@@ -255,7 +250,7 @@ a {
   padding-inline: var(--sp-3);
 }
 .bar-name {
-  font-size: 1.0625rem;
+  font-size: var(--t-body);
   font-weight: 600;
   letter-spacing: -0.03em;
   text-decoration: none;
@@ -270,7 +265,7 @@ a {
   list-style: none;
 }
 .bar-links a {
-  font-size: 0.8125rem;
+  font-size: var(--t-cap);
   letter-spacing: -0.01em;
   text-decoration: none;
   color: var(--muted);
@@ -293,7 +288,7 @@ a {
   width: 40px;
   height: 40px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: transparent;
   color: var(--fg);
   cursor: pointer;
@@ -355,7 +350,7 @@ a {
   display: block;
   padding: 14px 0;
   border-bottom: 1px solid var(--rule);
-  font-size: 1.75rem;
+  font-size: var(--t-h3);
   font-weight: 600;
   letter-spacing: -0.03em;
   text-decoration: none;
@@ -366,9 +361,7 @@ a {
   position: sticky;
   top: var(--nav-h);
   z-index: 40;
-  background: var(--bar);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
+  background: var(--bg);
   border-bottom: 1px solid var(--bar-rule);
 }
 .local-in {
@@ -383,7 +376,7 @@ a {
 }
 .local-title {
   margin: 0;
-  font-size: 1.3125rem;
+  font-size: var(--t-big);
   font-weight: 600;
   letter-spacing: -0.03em;
   white-space: nowrap;
@@ -400,7 +393,7 @@ a {
   gap: var(--sp-3);
 }
 .local-links a {
-  font-size: 0.8125rem;
+  font-size: var(--t-cap);
   text-decoration: none;
   color: var(--muted);
 }
@@ -421,7 +414,7 @@ a {
   justify-content: center;
   min-height: 44px;
   padding: 0 22px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   font-size: var(--t-body);
   font-weight: 400;
   letter-spacing: -0.022em;
@@ -431,7 +424,7 @@ a {
 }
 .btn {
   background: var(--btn);
-  color: #ffffff;
+  color: var(--on-accent);
   border: 0;
 }
 .btn:hover {
@@ -501,22 +494,17 @@ a {
   }
 }
 
-/* ---- the opening of the Projects pages -------------------------------- */
-.hero {
-  padding-top: clamp(3.5rem, 8vw, 6.5rem);
-  text-align: center;
+/* ---- the opening of the Projects and Research pages --------------------- */
+/* Left-aligned on the site's margin, like every chapter heading: no centred hero. */
+.page-head {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem) var(--sp-5);
   background: var(--bg);
-  overflow: hidden;
 }
-.hero .t-lead {
-  max-width: 28ch;
-  margin: var(--sp-3) auto 0;
+.page-head .t-lead {
+  max-width: 36ch;
+  margin: var(--sp-3) 0 0;
   color: var(--muted);
   font-weight: 500;
-}
-.hero .cta-row {
-  justify-content: center;
-  margin-top: var(--sp-4);
 }
 /* ---- prose -------------------------------------------------------------- */
 .bio-grid {
@@ -531,7 +519,7 @@ a {
   display: grid;
   gap: var(--sp-3);
   max-width: 62ch;
-  font-size: 1.3125rem;
+  font-size: var(--t-big);
   line-height: 1.38;
   letter-spacing: -0.02em;
 }
@@ -590,7 +578,7 @@ a {
      the o rises 0.371em of the heading from its box top; a capital in the
      body rises 0.366em of the body from its. */
   .bio-copy {
-    padding-top: calc(var(--t-h2) * 0.371 - 1.3125rem * 0.366);
+    padding-top: calc(var(--t-h2) * 0.371 - var(--t-big) * 0.366);
   }
   .bio-grid > :first-child {
     position: sticky;
@@ -668,7 +656,7 @@ a {
 .pz-title {
   margin: 0;
   font-family: inherit;
-  font-size: clamp(1.1rem, 1.7vw, 1.3rem);
+  font-size: var(--t-big);
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -810,7 +798,7 @@ a {
 .pill {
   display: inline-block;
   padding: 2px 10px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--bg2);
   color: var(--muted);
   font-size: var(--t-cap);
@@ -851,32 +839,6 @@ a {
   color: var(--muted);
   font-size: var(--t-body);
 }
-.langs {
-  display: grid;
-  gap: var(--sp-3);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-@media (min-width: 900px) {
-  .langs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-.lang {
-  padding: var(--sp-3);
-  border-radius: var(--r-img);
-  background: var(--card);
-}
-.lang .t-h3 {
-  font-size: 1.5rem;
-}
-.lang p {
-  margin: var(--sp-1) 0 0;
-  color: var(--muted);
-  font-size: var(--t-small);
-}
 .photo-break {
   margin-top: var(--chapter);
   border-radius: var(--r-card);
@@ -912,7 +874,7 @@ a {
   border: 0;
   border-radius: var(--r-img);
   overflow: hidden;
-  background: #1d1d1f;
+  background: var(--card);
   cursor: pointer;
 }
 .vid img,
@@ -934,9 +896,9 @@ a {
   width: 68px;
   height: 68px;
   margin: -34px 0 0 -34px;
-  border-radius: 999px;
-  background: rgba(29, 29, 31, 0.78);
-  color: #ffffff;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--ink-dark) 78%, transparent);
+  color: var(--on-accent);
   transition: transform 0.25s var(--ease), background-color 0.25s var(--ease);
 }
 .vid:hover .vid-play {
@@ -1024,14 +986,25 @@ a {
   -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
 }
+/* A card with its screenshot's own colour (lib/tints.ts): the picture fades into
+   the average of its own lower part, and the text takes the ink that reads on it. */
+[data-ink] {
+  --card: var(--tint);
+  background: var(--tint);
+  color: var(--fg);
+}
+[data-ink="dark"] {
+  --fg: var(--ink-dark);
+  --muted: color-mix(in srgb, var(--ink-dark) 74%, var(--tint));
+}
+[data-ink="light"] {
+  --fg: var(--ink-light);
+  --muted: color-mix(in srgb, var(--ink-light) 78%, var(--tint));
+}
 .wheel-copy {
   position: relative;
   flex: none;
   padding: 0 var(--sp-4) var(--sp-4);
-  margin-top: calc(var(--sp-2) * -1);
-}
-.wheel-copy .t-h3 {
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
 }
 .wheel-copy p {
   margin: var(--sp-1) 0 var(--sp-2);
@@ -1073,7 +1046,7 @@ a {
   content: "";
   width: 8px;
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: color-mix(in srgb, var(--fg) 26%, transparent);
   transition: width 0.3s var(--ease), background-color 0.3s var(--ease);
 }
@@ -1086,7 +1059,7 @@ a {
   align-items: center;
   gap: 4px;
   padding: 6px 10px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: color-mix(in srgb, var(--fg) 8%, transparent);
 }
 .ctl-pill .ibtn {
@@ -1125,7 +1098,7 @@ a {
   border-radius: var(--r-card);
   background: var(--card);
   overflow: hidden;
-  transition: box-shadow 0.4s var(--ease), transform 0.4s var(--ease);
+  transition: transform 0.4s var(--ease);
 }
 .pcard:hover {
   transform: translateY(-2px);
@@ -1145,7 +1118,6 @@ a {
   flex: 1 1 auto;
   flex-direction: column;
   padding: 0 var(--sp-4) var(--sp-4);
-  margin-top: calc(var(--sp-3) * -1);
   position: relative;
 }
 .pcard-top {
@@ -1181,8 +1153,8 @@ a {
 .stat-box {
   display: inline-block;
   padding: 4px 14px;
-  border-radius: 999px;
-  background: var(--bg2);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
   font-size: var(--t-small);
   font-weight: 600;
   white-space: nowrap;
@@ -1195,22 +1167,23 @@ a {
 
 .pp-hero {
   padding-top: clamp(3rem, 7vw, 5.5rem);
-  text-align: center;
   background: var(--bg);
 }
 .pp-hero .t-lead {
-  max-width: 30ch;
-  margin: var(--sp-3) auto 0;
+  max-width: 36ch;
+  margin: var(--sp-3) 0 0;
   color: var(--muted);
   font-weight: 500;
 }
+.pp-hero .muted {
+  margin: var(--sp-2) 0 0;
+}
 .pp-hero .cta-row {
-  justify-content: center;
   margin-top: var(--sp-4);
 }
 .pp-shot {
-  width: min(100% - 2 * var(--sp-3), 1120px);
-  margin: clamp(2.5rem, 6vw, 4.5rem) auto 0;
+  width: 100%;
+  margin: clamp(2.5rem, 6vw, 4.5rem) 0 0;
   border-radius: var(--r-card) var(--r-card) 0 0;
   overflow: hidden;
   background: var(--bg2);
@@ -1239,7 +1212,7 @@ a {
   }
 }
 .big-p {
-  font-size: 1.3125rem;
+  font-size: var(--t-big);
   line-height: 1.38;
   letter-spacing: -0.02em;
 }
@@ -1256,55 +1229,57 @@ a {
   border-top: 1px solid var(--rule);
 }
 
-/* the timeline sits directly under its heading and runs sideways */
-.tl-wrap {
-  margin-top: var(--sp-4);
-}
+/* History: one vertical line beside the heading, in the same column as Why and
+   Next, oldest at the top. It grows downward with the entries and never needs
+   to be scrolled sideways. */
 .tl {
-  display: flex;
-  gap: 0;
   margin: 0;
-  padding: var(--sp-3) max(var(--sp-3), calc((100vw - 1080px) / 2)) var(--sp-3);
+  padding: 0;
   list-style: none;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
-  scroll-padding-inline: max(var(--sp-3), calc((100vw - 1080px) / 2));
-  scrollbar-width: thin;
-  scrollbar-color: var(--rule) transparent;
+  max-width: 60ch;
 }
 .tl > li {
   position: relative;
-  flex: 0 0 min(76vw, 300px);
-  padding: var(--sp-3) var(--sp-3) 0 0;
-  border-top: 2px solid var(--rule);
-  scroll-snap-align: start;
+  padding: 0 0 var(--sp-4) var(--sp-4);
+}
+.tl > li:last-child {
+  padding-bottom: 0;
+}
+/* the line, from this dot down to the next */
+.tl > li::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0.55rem;
+  bottom: -0.55rem;
+  width: 2px;
+  background: var(--rule);
+}
+.tl > li:last-child::after {
+  display: none;
 }
 .tl > li::before {
   content: "";
   position: absolute;
+  z-index: 1;
   left: 0;
-  top: -7px;
+  top: 0.25rem;
   width: 12px;
   height: 12px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--btn);
-  box-shadow: 0 0 0 4px var(--bg);
 }
 .tl time {
   display: block;
-  margin-bottom: var(--sp-1);
   color: var(--muted);
-  font-size: var(--t-cap);
+  font-size: var(--t-small);
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
 .tl p {
-  margin: 0;
-  font-size: var(--t-small);
-  line-height: 1.5;
-}
-.tl:focus-visible {
-  outline-offset: -2px;
+  margin: var(--sp-1) 0 0;
+  font-size: var(--t-body);
+  line-height: 1.45;
 }
 .shots {
   display: grid;
@@ -1388,14 +1363,14 @@ a {
   width: 100%;
   max-width: 640px;
   margin-inline: auto;
-  border-radius: 22px;
+  border-radius: var(--r-img);
+  border: 1px solid var(--rule);
   background: var(--bg);
   color: var(--fg);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
   overflow: hidden;
 }
 :root[data-theme="dark"] .search-box {
-  background: #1d1d1f;
+  background: var(--card);
 }
 .search-top {
   display: flex;
@@ -1410,7 +1385,7 @@ a {
   background: transparent;
   color: var(--fg);
   font: inherit;
-  font-size: 1.3125rem;
+  font-size: var(--t-big);
   letter-spacing: -0.02em;
 }
 .search-top input:focus {
@@ -1433,12 +1408,12 @@ a {
   justify-content: space-between;
   gap: var(--sp-2);
   padding: 12px var(--sp-2);
-  border-radius: 14px;
+  border-radius: var(--r-img);
   cursor: pointer;
 }
 .search-item[aria-selected="true"] {
   background: var(--btn);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 .search-item small {
   color: var(--muted);
@@ -1446,7 +1421,7 @@ a {
 }
 .search-item[aria-selected="true"] small,
 .search-item[aria-selected="true"] .search-d {
-  color: rgba(255, 255, 255, 0.85);
+  color: color-mix(in srgb, var(--on-accent) 85%, transparent);
 }
 .search-t {
   display: block;

@@ -66,13 +66,13 @@ export default async function ProjectPage({
       <main>
         <section className="pp-hero" aria-labelledby="pp-title">
           <div className="wrap">
-            <p className="eyebrow reveal">{p.status}</p>
             <h1 id="pp-title" className="t-hero reveal" style={{ ["--d" as string]: "80ms" }}>
               {p.title}
             </h1>
             <p className="t-lead reveal" style={{ ["--d" as string]: "160ms" }}>
               {p.tagline}
             </p>
+            {p.status !== "Live" && <p className="muted reveal">{p.status}</p>}
             <div className="cta-row reveal" style={{ ["--d" as string]: "240ms" }}>
               {site && (
                 <a className="btn" href={site.href} target="_blank" rel="noopener noreferrer">
@@ -86,16 +86,16 @@ export default async function ProjectPage({
                 <span className="stat-box">{p.stat}</span>
               </p>
             )}
-          </div>
-          <div className="pp-shot reveal-scale" style={{ ["--d" as string]: "200ms" }}>
-            <Img
-              src={p.shots[0].src}
-              alt={p.shots[0].alt}
-              width={1280}
-              height={800}
-              loading="eager"
-              fetchPriority="high"
-            />
+            <div className="pp-shot reveal-scale" style={{ ["--d" as string]: "200ms" }}>
+              <Img
+                src={p.shots[0].src}
+                alt={p.shots[0].alt}
+                width={1280}
+                height={800}
+                loading="eager"
+                fetchPriority="high"
+              />
+            </div>
           </div>
         </section>
 
@@ -120,25 +120,25 @@ export default async function ProjectPage({
           </div>
         </section>
 
-        <section id="history" className="ch" aria-labelledby="history-h">
-          <div className="wrap">
-            <h2 id="history-h" className="t-h2 reveal">
-              History
-            </h2>
-          </div>
-          {p.timeline.length > 0 && (
-            <div className="tl-wrap reveal">
-              <ol className="tl" tabIndex={0} aria-label={`${p.title} history, scroll sideways`}>
-                {p.timeline.map((t) => (
-                  <li key={t.date + t.label}>
-                    <time dateTime={t.date}>{when(t.date)}</time>
-                    <p>{t.label}</p>
-                  </li>
-                ))}
-              </ol>
+        {p.timeline.length > 0 && (
+          <section id="history" className="ch" aria-labelledby="history-h">
+            <div className="wrap">
+              <div className="split">
+                <h2 id="history-h" className="t-h2 reveal">
+                  History
+                </h2>
+                <ol className="tl reveal">
+                  {p.timeline.map((t) => (
+                    <li key={t.date + t.label}>
+                      <time dateTime={t.date}>{when(t.date)}</time>
+                      <p>{t.label}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
-          )}
-        </section>
+          </section>
+        )}
 
         <section id="screens" className="ch ch-dark" aria-labelledby="screens-h">
           <div className="wrap-wide">
@@ -175,7 +175,7 @@ export default async function ProjectPage({
           </div>
         </section>
 
-        <section className="ch ch-b" style={{ paddingBlock: "var(--sp-6)" }} aria-label="More learning tools">
+        <section className="ch ch-b" style={{ paddingBlock: "var(--sp-6)" }} aria-label="More projects">
           <div className="wrap pager">
             <Link href={`/projects/${prev.slug}/`}>
               <span className="t-cap muted">Previous</span>

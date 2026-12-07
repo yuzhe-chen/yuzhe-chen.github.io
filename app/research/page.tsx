@@ -17,14 +17,13 @@ export default function ResearchPage() {
       <div id="top" aria-hidden />
       <SiteNav items={navFromElsewhere} name={profile.shortName} />
       <main>
-        <section className="hero" aria-labelledby="research-title" style={{ paddingBottom: "var(--sp-5)" }}>
+        <section className="page-head" aria-labelledby="research-title">
           <div className="wrap">
-            <p className="eyebrow reveal">Draft ideas</p>
             <h1 id="research-title" className="t-hero reveal" style={{ ["--d" as string]: "80ms" }}>
               Research
             </h1>
             <p className="t-lead reveal" style={{ ["--d" as string]: "160ms" }}>
-              Only the Mother Tongue map is underway, and none has a result yet.
+              These are draft ideas: only the Mother Tongue map is underway, and none has a result yet.
             </p>
           </div>
         </section>

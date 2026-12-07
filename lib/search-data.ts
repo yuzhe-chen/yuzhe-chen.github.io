@@ -19,7 +19,7 @@ export const searchEntries: SearchEntry[] = [
   { title: "Performances", description: "Videos of recent performances", href: "/#performances", kind: "Section", keywords: "video piano youtube" },
   { title: "Awards", description: "Selected honors: competitions and awards", href: "/#honors", kind: "Section", keywords: "honors awards competition prize" },
   { title: "Venues", description: "Halls and places performed", href: "/#venues", kind: "Section", keywords: "hall concert" },
-  { title: "Learning Tools", description: "Tools for Latin, modern languages, Roman history and music", href: "/projects/", kind: "Page", keywords: "projects latin languages history music learning" },
+  { title: "Projects", description: "Sites for Latin, modern languages, Roman history, music and school", href: "/projects/", kind: "Page", keywords: "projects learning tools latin languages history music planner" },
   ...projects.map((p) => ({
     title: p.title,
     description: p.tagline,
