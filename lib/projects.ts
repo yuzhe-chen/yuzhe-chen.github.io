@@ -18,8 +18,6 @@ export type Project = {
   status: "Live" | "In development";
   /** One line for the gallery and the top of the project's page. */
   tagline: string;
-  /** An optional fact shown in a small box, such as how many people use it. */
-  stat?: string;
   /**
    * The card's colour, when the average of the screenshot (lib/tints.ts) is not
    * the site's own colour: taken from the project's own design tokens.
@@ -225,12 +223,11 @@ export const projects: Project[] = [
     title: "Saxon Planner",
     status: "Live",
     tagline: "A planner for students at Langley High School.",
-    stat: "390+ accounts",
     summary: "Saxon Planner is for students at Langley High School. It follows the school's Green and Gold days.",
     does: "Students add their classes and get a calendar for both kinds of school day, with assignments, tests, to-dos and resources for each class, school news, and study sessions with classmates.",
     story: [
       "Assignments, tests and notes lived in different places, and none of them knew which kind of school day it was.",
-      "Saxon Planner shows what is due and what comes next on one page. Students share study resources in a common library and plan study sessions together. More than 390 accounts have been made.",
+      "Saxon Planner shows what is due and what comes next on one page. Students share study resources in a common library and plan study sessions together. More than 500 accounts have been made.",
     ],
     features: [
       "Classes, a calendar for Green and Gold days, assignments, tests, to-dos and resources for each class, a shared library of study resources, study sessions with classmates and school news.",

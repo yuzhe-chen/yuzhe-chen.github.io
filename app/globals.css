@@ -1150,15 +1150,6 @@ a {
   outline: 3px solid var(--btn);
   outline-offset: 4px;
 }
-.stat-box {
-  display: inline-block;
-  padding: 4px 14px;
-  border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--fg) 8%, transparent);
-  font-size: var(--t-small);
-  font-weight: 600;
-  white-space: nowrap;
-}
 .status {
   color: var(--muted);
   font-size: var(--t-cap);
