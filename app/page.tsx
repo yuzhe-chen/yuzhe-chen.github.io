@@ -174,20 +174,18 @@ export default async function Home() {
         <section id="projects" className="ch ch-b" aria-labelledby="projects-h">
           <div className="wrap">
             <div className="ch-head reveal">
-              <h2 id="projects-h" className="t-h2">
-                Projects
-              </h2>
+              <div className="ch-row">
+                <h2 id="projects-h" className="t-h2">
+                  Projects
+                </h2>
+                <Link className="btn" href="/projects/">
+                  All projects
+                </Link>
+              </div>
               <p className="t-lead muted">Sites for reading Latin, learning modern languages, exploring Roman history, writing music and planning the school week.</p>
             </div>
           </div>
           <ProjectGallery projects={projects} tints={tints} />
-          <div className="wrap">
-            <div className="cta-row" style={{ marginTop: "var(--sp-4)" }}>
-              <Link className="btn" href="/projects/">
-                All projects
-              </Link>
-            </div>
-          </div>
         </section>
 
         {venues.length > 0 && (

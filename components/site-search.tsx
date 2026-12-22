@@ -72,14 +72,12 @@ export function SearchOverlay() {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
-  const returnTo = useRef<HTMLElement | null>(null);
   const listId = useId();
 
   const results = useMemo(() => matches(query), [query]);
 
   useEffect(() => {
     const show = () => {
-      returnTo.current = document.activeElement as HTMLElement | null;
       setQuery("");
       setActive(0);
       setOpen(true);
@@ -92,9 +90,9 @@ export function SearchOverlay() {
     if (open) inputRef.current?.focus();
   }, [open]);
 
+  // Closing never puts focus back on a button: a focused button shows as preselected.
   const close = () => {
     setOpen(false);
-    returnTo.current?.focus();
   };
 
   const go = (href: string) => {

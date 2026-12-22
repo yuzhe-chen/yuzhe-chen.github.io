@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Project } from "@/lib/projects";
 import type { Tint } from "@/lib/tints";
@@ -31,7 +32,7 @@ function Chevron({ dir }: { dir: "l" | "r" }) {
  * The floating wheel: the current project centered and large, the one before
  * and the one after showing at either side, turning on its own until it is
  * paused, hovered or focused. Clicking a side card brings it to the middle;
- * clicking the middle card jumps to its box below and outlines it.
+ * the whole middle card opens its project's page.
  */
 export function ProjectGallery({ projects, tints = {} }: { projects: Project[]; tints?: Record<string, Tint | null> }) {
   const n = projects.length;
@@ -40,6 +41,7 @@ export function ProjectGallery({ projects, tints = {} }: { projects: Project[]; 
   const [hover, setHover] = useState(false);
   const [reduced, setReduced] = useState(true);
   const drag = useRef<{ x: number } | null>(null);
+  const router = useRouter();
   const moved = useRef(false);
 
   useEffect(() => {
@@ -59,14 +61,6 @@ export function ProjectGallery({ projects, tints = {} }: { projects: Project[]; 
     }, AUTOPLAY_MS);
     return () => window.clearInterval(t);
   }, [paused, hover, reduced, go, n]);
-
-  const pick = (slug: string) => {
-    const el = document.getElementById(`project-${slug}`);
-    if (!el) return;
-    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
-    el.classList.add("is-picked");
-    window.setTimeout(() => el.classList.remove("is-picked"), 2600);
-  };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowLeft") {
@@ -127,7 +121,7 @@ export function ProjectGallery({ projects, tints = {} }: { projects: Project[]; 
                   moved.current = false;
                   return;
                 }
-                if (here) pick(p.slug);
+                if (here) router.push(`/projects/${p.slug}/`);
                 else if (pos !== "far") setActive(i);
               }}
             >

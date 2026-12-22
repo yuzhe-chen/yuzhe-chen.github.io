@@ -1161,10 +1161,6 @@ video.vid-stream {
   margin-top: auto;
   padding-top: var(--sp-3);
 }
-.is-picked {
-  outline: 3px solid var(--btn);
-  outline-offset: 4px;
-}
 .status {
   color: var(--muted);
   font-size: var(--t-cap);
