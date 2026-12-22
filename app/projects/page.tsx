@@ -6,6 +6,7 @@ import { ProjectGallery } from "@/components/project-gallery";
 import { ProjectCard } from "@/components/project-parts";
 import { SiteNav } from "@/components/site-nav";
 import { LocalNav } from "@/components/local-nav";
+import { Etym } from "@/components/etym";
 import { navFromElsewhere } from "@/lib/nav";
 
 export const metadata: Metadata = {
@@ -34,6 +35,7 @@ export default async function ProjectsPage() {
             <h1 id="projects-title" className="t-hero reveal" style={{ ["--d" as string]: "80ms" }}>
               Projects
             </h1>
+            <Etym k="projects" />
             <p className="t-lead reveal" style={{ ["--d" as string]: "160ms" }}>
               Sites for reading Latin, learning seven modern languages, exploring Roman history, writing music and planning the school week.
             </p>

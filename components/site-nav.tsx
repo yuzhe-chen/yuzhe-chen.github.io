@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { links } from "@/lib/content";
 import type { NavItem } from "@/lib/nav";
 import { SearchButton, SearchOverlay } from "@/components/site-search";
@@ -135,6 +135,18 @@ export function SiteNav({
   }, [open]);
 
   const hrefOf = (i: NavItem) => i.href ?? `#${i.id}`;
+
+  /* A tab for a section on this page scrolls there every time. Left to the router, a
+     second click on the same tab does nothing, because the address already ends in it. */
+  const jump = (e: MouseEvent, i: NavItem) => {
+    setOpen(false);
+    if (i.href) return;
+    const el = document.getElementById(i.id);
+    if (!el) return;
+    e.preventDefault();
+    if (location.hash !== `#${i.id}`) history.pushState(null, "", `#${i.id}`);
+    requestAnimationFrame(() => el.scrollIntoView());
+  };
   const yt = links[0];
 
   return (
@@ -151,6 +163,7 @@ export function SiteNav({
                   <Link
                     href={hrefOf(i)}
                     aria-current={active === i.id ? "true" : undefined}
+                    onClick={(e) => jump(e, i)}
                   >
                     {i.label}
                   </Link>
@@ -202,7 +215,7 @@ export function SiteNav({
         <ul>
           {items.map((i) => (
             <li key={i.id}>
-              <Link href={hrefOf(i)} onClick={() => setOpen(false)}>
+              <Link href={hrefOf(i)} onClick={(e) => jump(e, i)}>
                 {i.label}
               </Link>
             </li>

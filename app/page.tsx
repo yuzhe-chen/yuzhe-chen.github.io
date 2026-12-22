@@ -13,6 +13,7 @@ import { SiteNav } from "@/components/site-nav";
 import { VideoGrid } from "@/components/video-grid";
 import { Img } from "@/components/img";
 import { Etym } from "@/components/etym";
+import { LanguageList } from "@/components/language-list";
 import { Greeting } from "@/components/greeting";
 import { Puzzle } from "@/components/puzzle";
 import { nav } from "@/lib/nav";
@@ -159,8 +160,7 @@ export default async function Home() {
                             item.kind === "academic" && g.items[i - 1]?.kind === "music" ? " sep" : ""
                           }`}
                         >
-                          <span>{item.title}</span>
-                          <span className="pill">{item.level}</span>
+                          {item.title}
                         </li>
                       ))}
                     </ul>
@@ -182,6 +182,7 @@ export default async function Home() {
                   All projects
                 </Link>
               </div>
+              <Etym k="projects" />
               <p className="t-lead muted">Sites for reading Latin, learning modern languages, exploring Roman history, writing music and planning the school week.</p>
             </div>
           </div>
@@ -212,20 +213,7 @@ export default async function Home() {
         {languages.length > 0 && (
           <section id="languages" className="ch ch-b" aria-labelledby="languages-h">
             <div className="wrap">
-              <div className="ch-head reveal">
-                <h2 id="languages-h" className="t-h2">
-                  Languages
-                </h2>
-                <Etym k="languages" />
-              </div>
-              <ul className="rows">
-                {languages.map((l) => (
-                  <li key={l.name} className="row reveal">
-                    <span className="row-n">{l.name}</span>
-                    <span className="row-m">{l.level}</span>
-                  </li>
-                ))}
-              </ul>
+              <LanguageList />
               <div className="photo-break reveal-scale">
                 <Img
                   src="/hero-canal-1400.webp"

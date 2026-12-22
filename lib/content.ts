@@ -197,13 +197,41 @@ export const activities = [
   },
 ];
 
+/**
+ * Each language as its own dictionary would define it: the headword and the line in that
+ * language, with an English version for the Translate button.
+ */
 export const languages = [
-  { name: "English", level: "Native" },
-  { name: "Chinese", level: "Native" },
-  { name: "French", level: "Bilingual" },
-  { name: "Spanish", level: "Fluent" },
-  { name: "German", level: "Functional" },
-  { name: "Italian", level: "Functional" },
+  {
+    name: "English", level: "Native", lang: "en", word: "English",
+    def: "A West Germanic language that began in England and is now spoken around the world.",
+    en: "A West Germanic language that began in England and is now spoken around the world.",
+  },
+  {
+    name: "Chinese", level: "Native", lang: "zh-Hans", word: "中文",
+    def: "汉藏语系的一种语言，是中国的通用语言，母语使用者人数居世界首位。",
+    en: "A Sino-Tibetan language, the common language of China, with more native speakers than any other language in the world.",
+  },
+  {
+    name: "French", level: "Bilingual", lang: "fr", word: "français",
+    def: "Langue romane issue du latin, parlée en France, en Belgique, en Suisse, au Canada et dans une grande partie de l’Afrique.",
+    en: "A Romance language descended from Latin, spoken in France, Belgium, Switzerland, Canada and much of Africa.",
+  },
+  {
+    name: "Spanish", level: "Fluent", lang: "es", word: "español",
+    def: "Lengua romance procedente del latín, hablada en España y en gran parte de América.",
+    en: "A Romance language that comes from Latin, spoken in Spain and much of the Americas.",
+  },
+  {
+    name: "German", level: "Functional", lang: "de", word: "Deutsch",
+    def: "Westgermanische Sprache, die in Deutschland, Österreich, der Schweiz und Liechtenstein gesprochen wird.",
+    en: "A West Germanic language spoken in Germany, Austria, Switzerland and Liechtenstein.",
+  },
+  {
+    name: "Italian", level: "Functional", lang: "it", word: "italiano",
+    def: "Lingua romanza derivata dal latino, parlata in Italia, in Svizzera, a San Marino e nella Città del Vaticano.",
+    en: "A Romance language derived from Latin, spoken in Italy, Switzerland, San Marino and Vatican City.",
+  },
 ];
 
 /**
