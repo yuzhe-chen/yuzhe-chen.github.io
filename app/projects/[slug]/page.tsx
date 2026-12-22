@@ -6,6 +6,7 @@ import { projectBySlug, projects } from "@/lib/projects";
 import { SiteNav } from "@/components/site-nav";
 import { LocalNav } from "@/components/local-nav";
 import { Img } from "@/components/img";
+import { OneVideo } from "@/components/video-grid";
 import { navFromElsewhere } from "@/lib/nav";
 
 export const dynamicParams = false;
@@ -58,6 +59,7 @@ export default async function ProjectPage({
         anchors={[
           { href: "#overview", label: "Overview" },
           { href: "#history", label: "History" },
+          ...(p.video ? [{ href: "#video", label: "Video" }] : []),
           { href: "#screens", label: "Screens" },
         ]}
         action={site ? { href: site.href, label: site.label, external: true } : undefined}
@@ -130,6 +132,21 @@ export default async function ProjectPage({
                     </li>
                   ))}
                 </ol>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {p.video && (
+          <section id="video" className="ch ch-b" aria-labelledby="video-h">
+            <div className="wrap">
+              <div className="split">
+                <h2 id="video-h" className="t-h2 reveal">
+                  Video
+                </h2>
+                <div className="reveal-scale">
+                  <OneVideo video={p.video} />
+                </div>
               </div>
             </div>
           </section>

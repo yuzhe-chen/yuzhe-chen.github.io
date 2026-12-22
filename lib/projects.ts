@@ -36,6 +36,8 @@ export type Project = {
   /** The live site. */
   links: ProjectLink[];
   shots: Shot[];
+  /** A video about the project: the 11-character YouTube id and its title. */
+  video?: { id: string; title: string };
   /** Words the search also matches. */
   keywords: string;
 };
@@ -60,10 +62,9 @@ export const projects: Project[] = [
     ],
     features: [
       "Conjugation and declension tables, a dictionary that gives each word's dictionary form and principal parts, and grammar sheets on cases, adjectives and participles.",
-      "A word list for each stage of the Cambridge Latin Course, and a translator from Latin into English.",
+      "A word list for each of stages 1 to 28 of the Cambridge Latin Course, and a translator from Latin into English that shows each word's role and meaning.",
     ],
     next: [
-      "Translations that show how each sentence is built.",
       "More grammar sheets.",
     ],
     timeline: [
@@ -71,6 +72,7 @@ export const projects: Project[] = [
       { date: "2026-10-22", label: "Interpres opens as its own site for Latin students" },
       { date: "2026-10-23", label: "Grammar sheets and a word list for each course stage" },
       { date: "2026-12-05", label: "Renamed Canere; each page is a stop on the voyage of the Aeneid" },
+      { date: "2026-12-06", label: "The translator reads each sentence word by word" },
     ],
     links: [{ label: "Open Canere", href: "https://canere.web.app" }],
     shots: [
@@ -94,7 +96,8 @@ export const projects: Project[] = [
       "The site sets each scene at eye level and puts the Latin inscription beside an explanation, for readers who have not been to Rome.",
     ],
     features: [
-      "A climb up the column with the frieze and its major scenes, the inscription read word by word, a gallery of Trajan's coins, a map of the empire in AD 117, and Roman writers on Trajan in Latin and English.",
+      "A climb up the column with the frieze and its major scenes, a tour, Trajan's life and name, his bridge over the Danube and the city of Rome in his time.",
+      "The inscription read word by word, with a drill on Roman abbreviations, a gallery of Trajan's coins, maps of the empire in AD 98 and AD 117, and Roman writers on Trajan in Latin and English.",
     ],
     next: [
       "More scenes along the climb.",
@@ -121,16 +124,16 @@ export const projects: Project[] = [
     slug: "profe",
     title: "Profe",
     status: "Live",
-    tagline: "A translator, conjugations, a dictionary and a tutor in six languages.",
-    summary: "Profe is for people learning Spanish, French, Italian, German, Dutch or Portuguese. It shows each word in sentences people have written, and its tutor says where each answer comes from.",
+    tagline: "A translator, conjugations, a dictionary and a tutor in seven languages.",
+    summary: "Profe is for people learning Spanish, French, Italian, German, Dutch, Portuguese or Japanese. It shows each word in sentences people have written, and its tutor says where each answer comes from.",
     does: "Learners translate in both directions, look up conjugations, read dictionary entries with example sentences from published writing, and ask a tutor that answers from the dictionary.",
     story: [
       "A language class can mean switching between a translator, a conjugation chart, a dictionary and a chat window. Profe puts them in one place.",
       "Each answer shows its source. Learners can report a translation that looks wrong or a question the tutor could not answer, and those reports go to the person who keeps it up to date.",
     ],
     features: [
-      "Each language has a two-way translator, conjugation tables, a dictionary and a tutor. The tutor answers from the dictionary and the example sentences, and says so when it does not know.",
-      "Spanish uses the dictionary of the Real Academia Española. French, Italian, German, Dutch and Portuguese have the same tools.",
+      "Each language has a two-way translator, a dictionary and a tutor, and every language but Japanese has conjugation tables. The tutor answers from the dictionary and the example sentences, and says so when it does not know.",
+      "Spanish uses the dictionary of the Real Academia Española, and Japanese uses Japanese Wiktionary. Tilde is a daily Spanish word game.",
     ],
     next: [
       "Check the newer languages against more dictionaries.",
@@ -142,8 +145,11 @@ export const projects: Project[] = [
       { date: "2026-09-07", label: "Example sentences from published writing" },
       { date: "2026-10-22", label: "Italian added" },
       { date: "2026-11-10", label: "German, Dutch and Portuguese added" },
+      { date: "2026-11-11", label: "Tilde, a daily Spanish word game" },
+      { date: "2026-12-04", label: "Learners can report a wrong translation or an unanswered question" },
+      { date: "2026-12-07", label: "Japanese added" },
     ],
-    links: [{ label: "Open Profe", href: "https://profegpt.web.app" }],
+    links: [{ label: "Open Profe", href: "https://profe-gpt.web.app" }],
     shots: [
       shot("profegpt", 1, "The Profe Spanish translator"),
       shot("profegpt", 2, "The Profe Spanish conjugation page with the verb hablar"),
@@ -152,21 +158,23 @@ export const projects: Project[] = [
       shot("profegpt", 5, "The Profe French translator"),
       shot("profegpt", 6, "The Profe German dictionary entry for Zahnfleisch, with example sentences"),
     ],
-    keywords: "spanish french italian german dutch portuguese language translator conjugation dictionary tutor",
+    keywords: "spanish french italian german dutch portuguese japanese tilde language translator conjugation dictionary tutor",
   },
   {
     slug: "mazurka",
     title: "Mazurka",
     status: "Live",
-    tagline: "Write music on the staff and hear harmonies for it.",
-    summary: "Mazurka is a free notation site for anyone who wants to write down a melody and hear how it could be harmonized.",
-    does: "Write notes on the staff, hear them played and ask for harmonies in several styles. Each suggestion can be accepted or rejected, and the notes you wrote stay as they are.",
+    tagline: "Three piano tools: write music and hear harmonies for it, turn playing into a score, and practise with feedback.",
+    summary: "Mazurka is a free site for pianists and students of harmony, with three tools: Write, Transcribe and Practice.",
+    does: "Write a melody and ask for harmonies, turn a recording of your playing into a score, and practise a piece while Mazurka listens, follows along and marks mistakes.",
     story: [
       "Students of harmony learn by hearing several answers to the same melody and choosing between them.",
-      "Mazurka offers harmonies as suggestions beside the melody, so a student hears what each choice does and keeps the ones they like. Finished scores can be shared.",
+      "Mazurka offers harmonies as suggestions beside the melody, so a student hears what each choice does and keeps the ones they like. Transcribe and Practice followed, for writing down what was played and for practising it.",
     ],
     features: [
-      "Write a melody on the staff, hear it played and ask for harmonies in several styles. Each one can be accepted or rejected, and your own notes do not change.",
+      "Write: a melody on the staff, played back on a sampled piano, with harmonies in a Romantic or Late Romantic style. Each one can be accepted or rejected, and your own notes do not change. Scores export as MIDI, MusicXML and PDF.",
+      "Transcribe: playing, from the microphone or a recording, written out as a score that opens in Write or Practice.",
+      "Practice: Mazurka listens as you play through a piece, follows along and marks mistakes.",
     ],
     next: [
       "More harmonizing styles.",
@@ -174,16 +182,17 @@ export const projects: Project[] = [
     timeline: [
       { date: "2026-11-15", label: "Notation, with harmonies in the style of Chopin" },
       { date: "2026-11-16", label: "A cover page that shows what it does" },
+      { date: "2026-12-06", label: "One site with three tools, Write, Transcribe and Practice, and a sampled piano" },
     ],
     links: [{ label: "Open Mazurka", href: "https://mazurka.web.app" }],
     shots: [
-      shot("mazurka", 1, "The Mazurka home page: Write music, hear the harmony"),
-      shot("mazurka", 2, "The Mazurka features: engraved notation, chords, two voices and three harmony styles"),
-      shot("mazurka", 3, "How to get started with Mazurka: write or open, harmonize, accept and share"),
-      shot("mazurka", 4, "The Mazurka studio with the melody of a Chopin nocturne on the staff"),
-      shot("mazurka", 5, "The Mazurka harmony panel with its styles and textures"),
+      shot("mazurka", 1, "The Mazurka home page, with Write, Transcribe and Practice"),
+      shot("mazurka", 2, "Write, with the melody of Chopin's Nocturne in E-flat on the staff and the note tools open"),
+      shot("mazurka", 3, "Three suggested harmonies for the Chopin nocturne, one previewed in purple on the staff"),
+      shot("mazurka", 4, "Transcribe, with Ode to Joy written down from playing"),
+      shot("mazurka", 5, "Practice marking wrong and corrected notes in Bach's Prelude in C"),
     ],
-    keywords: "music notation composition harmony piano score chopin",
+    keywords: "music notation composition harmony piano score chopin transcribe transcription practice practise",
   },
   {
     slug: "departed",
@@ -220,34 +229,41 @@ export const projects: Project[] = [
   },
   {
     slug: "saxon-planner",
-    title: "Saxon Planner",
+    title: "Due Process",
     status: "Live",
-    tagline: "A planner for students at Langley High School.",
-    summary: "Saxon Planner is for students at Langley High School. It follows the school's Green and Gold days.",
-    does: "Students add their classes and get a calendar for both kinds of school day, with assignments, tests, to-dos and resources for each class, school news, and study sessions with classmates.",
+    tagline: "A free planner for middle and high school students, set to each school's own calendar.",
+    summary: "Due Process is for students at 111 middle and high schools in Fairfax County and Montgomery County. Each school sees its own name, colours and day schedule.",
+    does: "Students add their classes and get a calendar for their school's days, with assignments, tests, to-dos and resources for each class, school news, chat and study sessions with classmates.",
     story: [
       "Assignments, tests and notes lived in different places, and none of them knew which kind of school day it was.",
-      "Saxon Planner shows what is due and what comes next on one page. Students share study resources in a common library and plan study sessions together. More than 500 accounts have been made.",
+      "Due Process shows what is due and what comes next on one page. It began at Langley High School as Saxon Planner, the name Langley students still see, and now follows the schedules of 111 schools. More than 800 accounts have been made.",
     ],
     features: [
-      "Classes, a calendar for Green and Gold days, assignments, tests, to-dos and resources for each class, a shared library of study resources, study sessions with classmates and school news.",
+      "Classes, a calendar with the school's own day schedule, assignments, tests, to-dos and resources for each class, a shared library of study resources, chat and study sessions with classmates, and school news.",
+      "Students choose their school when they sign up, and can sign in with a personal Google account. The planner also opens inside a Google Doc or Sheet.",
     ],
     next: [
       "Keep it fast as more students join.",
+      "A Google Docs and Sheets add-on, once Google has reviewed it.",
     ],
     timeline: [
+      { date: "2026-11-11", label: "Chat with classmates" },
       { date: "2026-11-13", label: "Study sessions with classmates and shared classes" },
       { date: "2026-11-18", label: "A new home page and school news" },
+      { date: "2026-12-07", label: "More than 500 accounts" },
+      { date: "2026-12-19", label: "Renamed Due Process, at dueprocess.web.app" },
+      { date: "2026-12-21", label: "Open to 111 schools, each in its own colours, with Google sign-in" },
     ],
-    links: [{ label: "Open Saxon Planner", href: "https://saxonplanner.web.app" }],
+    links: [{ label: "Open Due Process", href: "https://dueprocess.web.app" }],
+    video: { id: "oINFwMPB888", title: "Due Process in a minute" },
     shots: [
-      shot("planner", 2, "The Courses page with a card for each class"),
-      shot("planner", 3, "The Calendar page in month view with the two kinds of school day marked"),
-      shot("planner", 4, "The Assignments page, sorted by due date"),
-      shot("planner", 5, "The Resources page with a shelf for each class"),
-      shot("planner", 6, "The Tools page with the table formatter, GPA calculator, Desmos and the clock and timer"),
+      shot("planner", 2, "The Courses page at Langley, with a card for each class and its upcoming assignments and exams"),
+      shot("planner", 3, "The Calendar page in month view, with Langley's Green and Gold days marked"),
+      shot("planner", 4, "The Assignments page listing upcoming work, coloured by class"),
+      shot("planner", 5, "The Resources page with timelines, guides and reference sheets under each class"),
+      shot("planner", 6, "The Tools page with the table formatter, GPA calculator, Desmos, music and the clock and timer"),
     ],
-    keywords: "planner school assignments calendar to-do homework study langley",
+    keywords: "due process saxon planner school assignments calendar to-do homework study langley fairfax montgomery fcps mcps google docs sheets",
   },
 ];
 

@@ -55,3 +55,28 @@ export function VideoGrid({ videos }: { videos: Video[] }) {
     </ul>
   );
 }
+
+/** One video, the width of the page's column, with the same thumbnail-then-player behaviour. */
+export function OneVideo({ video }: { video: Video }) {
+  const [playing, setPlaying] = useState(false);
+  return playing ? (
+    <div className="vid">
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`}
+        title={video.title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+      />
+    </div>
+  ) : (
+    <button type="button" className="vid" onClick={() => setPlaying(true)} aria-label={`Play ${video.title}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- a remote thumbnail */}
+      <img src={`https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`} alt="" loading="lazy" decoding="async" />
+      <span className="vid-play" aria-hidden>
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M7 4.5v15l13-7.5z" />
+        </svg>
+      </span>
+    </button>
+  );
+}
