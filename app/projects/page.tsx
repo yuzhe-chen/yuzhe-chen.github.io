@@ -35,7 +35,7 @@ export default async function ProjectsPage() {
               Projects
             </h1>
             <p className="t-lead reveal" style={{ ["--d" as string]: "160ms" }}>
-              Sites for reading Latin, learning six modern languages, exploring Roman history, writing music and planning the school week.
+              Sites for reading Latin, learning seven modern languages, exploring Roman history, writing music and planning the school week.
             </p>
           </div>
         </section>

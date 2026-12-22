@@ -207,6 +207,46 @@ export const languages = [
 ];
 
 /**
+ * Every performance, for the /performances/ page, which plays them without YouTube so it
+ * works in China too. Each one is an HLS stream (720p) kept on this same address in one of
+ * two video-only repos, github.com/yuzhe-chen/performances-1 and -2 (GitHub Pages allows
+ * about 1 GB a site). How to add one: ~/Cursor/piano-performances/README.md.
+ * Newest first. `id` is the YouTube id each was copied from.
+ */
+const R1 = "/performances-1/v/";
+const R2 = "/performances-2/v/";
+export const allPerformances: { id: string; repo: string; title: string; detail: string }[] = [
+  { id: "1zAiNsJ299I", repo: R1, title: "Scriabin: Fantasy in B Minor, Op. 28", detail: "December 2026" },
+  { id: "utLDZ7x32zg", repo: R1, title: "Carl Vine: Piano Sonata No. 1, II. Leggiero e legato", detail: "2026" },
+  { id: "WsP83oUKgPI", repo: R1, title: "Rameau: Suite in D, RCT 3: Les Tendres Plaintes, La Joyeuse, Les Cyclopes", detail: "2026" },
+  { id: "5ywrVZQfgHY", repo: R1, title: "Beethoven: Sonata in G Major, Op. 31 No. 1, III. Rondo: Allegretto", detail: "2026" },
+  { id: "oIhgrqslOSg", repo: R1, title: "Beethoven: Sonata No. 2 in A Major, Op. 2, I.", detail: "2026" },
+  { id: "uJj1ILA2h2M", repo: R1, title: "Chopin: Nocturne in E Major, Op. 62 No. 2", detail: "2026" },
+  { id: "l0RulP09X_k", repo: R1, title: "Chopin: Étude Op. 10 No. 4", detail: "2026" },
+  { id: "FhvyzatlO8I", repo: R1, title: "Scriabin: Fantasy in B Minor, Op. 28", detail: "October 2026" },
+  { id: "raeMZPmu_Zs", repo: R1, title: "Bohdan Reshetilov: Prelude No. 5 in F-sharp Minor", detail: "2026" },
+  { id: "6zPwgr40SmE", repo: R1, title: "Horowitz: Variations on Themes from Bizet's Carmen", detail: "2026" },
+  { id: "x-QbMrCqPxw", repo: R1, title: "Liszt: Spanish Rhapsody, S. 254", detail: "2025" },
+  { id: "uzMtMw8RKIE", repo: R1, title: "Schumann: Variations on the Name “Abegg”, Op. 1", detail: "Thomas F. Hulbert International Piano Competition, 2025" },
+  { id: "zOJ_GQH1Jgc", repo: R1, title: "Bach, Schumann and Chopin", detail: "Robert Schumann Competition, 2025" },
+  { id: "PaSdOCcpubU", repo: R1, title: "Schumann: Variations on the Name “Abegg”, Op. 1", detail: "2024" },
+  { id: "b-uOBh1JqaM", repo: R1, title: "Ravel: Jeux d'eau", detail: "2024" },
+  { id: "I6a373WSBkM", repo: R1, title: "Bach: Partita No. 2 in C Minor, BWV 826, VI. Capriccio", detail: "2024" },
+  { id: "wspHZ4fjA5w", repo: R1, title: "Ihor Shamo: Romanian", detail: "2024" },
+  { id: "tDUKPhlZDD0", repo: R2, title: "Mozart: Piano Concerto in C Major, K. 467, I.", detail: "With the New England Youth Ensemble, MSMTA Concerto Competition winners' recital, 2024" },
+  { id: "-BIXGYWnRZk", repo: R2, title: "Bach: Partita No. 2 in C Minor, BWV 826, I. Sinfonia", detail: "2023" },
+  { id: "TzkvXuReu8E", repo: R2, title: "Bach: Partita No. 2 in C Minor, BWV 826, V. Rondeaux", detail: "2023" },
+  { id: "Bl4eJK3Tuss", repo: R2, title: "Ned Rorem: Toccata", detail: "2023" },
+  { id: "gwLM3SvrNyI", repo: R2, title: "Chopin: Rondo à la Mazur in F Major, Op. 5", detail: "2023" },
+  { id: "Hl0tmW6B0GI", repo: R2, title: "Liszt: Concert Étude No. 2, “La Leggierezza”, S. 144", detail: "Thomas F. Hulbert International Piano Competition, final round, 2023" },
+  { id: "t1DFYbRmqq4", repo: R2, title: "Chopin: Waltz in A-flat Major, Op. 42", detail: "Saint Mark's Presbyterian Church, December 2022" },
+  { id: "K52sT2QkNFg", repo: R2, title: "Kaufman International Youth Piano Competition, final round", detail: "First Prize and Steinway & Sons Award, 2022" },
+  { id: "qDuIQblVQIw", repo: R2, title: "Kaufman International Youth Piano Competition, semi-final", detail: "Bach, Mendelssohn and Villa-Lobos, 2022" },
+  { id: "Hw2zA-s8dVU", repo: R2, title: "Mozart: Concerto in G Major, K. 41, III.", detail: "With the New England Youth Ensemble, February 2022" },
+  { id: "lt1kutD7nsI", repo: R2, title: "Berkovich: Variations on a Theme by Paganini", detail: "Saint Mark's Presbyterian Church, December 2021" },
+];
+
+/**
  * Performances. Add the 11-character ID from a YouTube URL. For
  * youtube.com/watch?v=dQw4w9WgXcQ the id is "dQw4w9WgXcQ".
  * Order them yourself; put the strongest playing first, not the newest.
@@ -226,27 +266,27 @@ export const videos: {
   {
     id: "l-7YvRzPta8",
     title: "Liszt: Spanish Rhapsody, S. 254",
-    detail: "From the Top, NPR's Daily Joy - 2026",
+    detail: "From the Top, NPR's Daily Joy, 2026",
   },
   {
     id: "b-uOBh1JqaM",
     title: "Ravel: Jeux d'eau",
-    detail: "2025",
+    detail: "2024",
   },
   {
     id: "zOJ_GQH1Jgc",
-    title: "Bach, Schumann & Chopin",
-    detail: "Robert Schumann Competition - 2025",
+    title: "Bach, Schumann and Chopin",
+    detail: "Robert Schumann Competition, 2025",
   },
   {
     id: "uzMtMw8RKIE",
     title: "Schumann: Variations on the Name “Abegg”, Op. 1",
-    detail: "Thomas F. Hulbert International Piano Competition - 2025",
+    detail: "Thomas F. Hulbert International Piano Competition, 2025",
   },
   {
     id: "K52sT2QkNFg",
     title: "Kaufman International Youth Piano Competition, Final Round",
-    detail: "First Prize & Steinway & Sons Award - 2022",
+    detail: "First Prize and Steinway & Sons Award, 2022",
   },
 ];
 

@@ -261,7 +261,6 @@ export const projects: Project[] = [
       shot("planner", 3, "The Calendar page in month view, with Langley's Green and Gold days marked"),
       shot("planner", 4, "The Assignments page listing upcoming work, coloured by class"),
       shot("planner", 5, "The Resources page with timelines, guides and reference sheets under each class"),
-      shot("planner", 6, "The Tools page with the table formatter, GPA calculator, Desmos, music and the clock and timer"),
     ],
     keywords: "due process saxon planner school assignments calendar to-do homework study langley fairfax montgomery fcps mcps google docs sheets",
   },

@@ -225,6 +225,17 @@ a {
 .ch-head {
   margin-bottom: var(--sp-5);
 }
+/* A chapter heading with one action on its right, on the heading's line. */
+.ch-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-3);
+}
+.ch-row .btn {
+  margin-left: auto; /* stays on the right when a narrow screen puts it under the heading */
+}
 .ch-head .t-lead {
   max-width: 40ch;
   margin-top: var(--sp-2);
@@ -885,6 +896,10 @@ a {
   height: 100%;
   border: 0;
   object-fit: cover;
+}
+video.vid-stream {
+  object-fit: contain;
+  cursor: auto;
 }
 .vid-play {
   position: absolute;

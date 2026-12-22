@@ -17,6 +17,7 @@ export const searchEntries: SearchEntry[] = [
   { title: "Biography", description: "A short biography", href: "/#biography", kind: "Section", keywords: "about" },
   { title: "Activities", description: "Programs, festivals and fellowships", href: "/#activities", kind: "Section", keywords: "fellowship festival" },
   { title: "Performances", description: "Videos of recent performances", href: "/#performances", kind: "Section", keywords: "video piano youtube" },
+  { title: "All performances", description: "Every performance, playable without YouTube", href: "/performances/", kind: "Page", keywords: "video piano recordings china" },
   { title: "Awards", description: "Selected honors: competitions and awards", href: "/#honors", kind: "Section", keywords: "honors awards competition prize" },
   { title: "Venues", description: "Halls and places performed", href: "/#venues", kind: "Section", keywords: "hall concert" },
   { title: "Projects", description: "Sites for Latin, modern languages, Roman history, music and school", href: "/projects/", kind: "Page", keywords: "projects learning tools latin languages history music planner" },

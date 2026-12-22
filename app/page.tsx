@@ -120,9 +120,15 @@ export default async function Home() {
           <section id="performances" className="ch ch-dark" aria-labelledby="performances-h">
             <div className="wrap">
               <div className="ch-head reveal">
-                <h2 id="performances-h" className="t-h2">
-                  Performances
-                </h2>
+                <div className="ch-row">
+                  <h2 id="performances-h" className="t-h2">
+                    Performances
+                  </h2>
+                  <Link className="btn" href="/performances/">
+                    See all
+                    <span className="sr-only"> performances</span>
+                  </Link>
+                </div>
                 <Etym k="performances" />
               </div>
             </div>

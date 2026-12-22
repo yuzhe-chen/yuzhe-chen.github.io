@@ -21,6 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${profile.siteUrl}/performances/`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${profile.siteUrl}/projects/`,
       lastModified: new Date(),
       changeFrequency: "monthly",
