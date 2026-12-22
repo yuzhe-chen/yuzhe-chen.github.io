@@ -29,7 +29,7 @@ export default function PerformancesPage() {
             <Etym k="performances" />
           </div>
         </section>
-        <section className="ch ch-dark" aria-labelledby="performances-title">
+        <section className="ch" style={{ paddingTop: 0 }} aria-labelledby="performances-title">
           <div className="wrap">
             <StreamGrid streams={allPerformances} />
           </div>
