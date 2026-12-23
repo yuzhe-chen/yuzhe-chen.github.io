@@ -146,8 +146,7 @@ export const trails: Record<keyof typeof etymologies, Step[][]> = {
     [
       { lang: "Latin", word: "crēdō", gloss: "to believe" },
       { lang: "Latin", word: "crēditum", gloss: "a loan" },
-      { lang: "Italian", word: "credito" },
-      { lang: "Middle French", word: "crédit" },
+      { lang: "Middle French", word: "crédit", gloss: "belief, trust" },
       { lang: "English", word: "credit" },
     ],
   ],
