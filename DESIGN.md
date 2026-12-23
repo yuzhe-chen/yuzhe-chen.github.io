@@ -130,8 +130,9 @@ is taller than its box so YouTube's title strip is clipped off; our pause button
 while the pointer moves over it.
 
 The name in the bar: on hover it gives way to the same name in calligraphy (Pinyon Script, OFL,
-`lib/signature-OFL.txt`), drawn as outlines baked into `lib/signature.ts` so no third font loads: each letter's
-outline is traced in turn, then inked. Under reduced motion it only fades.
+`lib/signature-OFL.txt`), drawn as outlines baked into `lib/signature.ts` so no third font loads: it is written
+once, left to right (a clip that opens over a second), centred on the bar, and gone the instant the pointer leaves.
+Under reduced motion it appears at once.
 
 The greeting above the biography, the etymology line under each heading (pressing it opens the word's journey to
 English, from `trails` in `lib/etymology.ts`), and the turning project gallery. Sections no longer fade in on

@@ -236,11 +236,11 @@ export function SiteNav({
         <div className="bar-in">
           <Link href="/" className="bar-name" onClick={() => setOpen(false)}>
             <span className="bar-name-text">{name}</span>
-            {/* on hover the name gives way to the same name in calligraphy, its strokes
-                drawn in one letter after another, then inked */}
+            {/* on hover the name gives way to the same name in calligraphy, written once
+                from left to right */}
             <svg className="sig" viewBox={SIG_VIEWBOX} aria-hidden focusable="false">
               {SIG_PATHS.map((d, k) => (
-                <path key={k} d={d} pathLength={1} style={{ ["--k" as string]: k }} />
+                <path key={k} d={d} />
               ))}
             </svg>
           </Link>

@@ -365,7 +365,7 @@ a {
   position: relative;
 }
 .bar-name-text {
-  transition: opacity 0.2s var(--ease);
+  transition: opacity 0.15s var(--ease);
 }
 .sig {
   position: absolute;
@@ -374,42 +374,36 @@ a {
   height: 34px;
   width: auto;
   aspect-ratio: 8981 / 2422;
-  transform: translateY(-54%);
+  /* the outlines fill the box to within a hair, so centring the box centres the ink */
+  transform: translateY(-50%);
   overflow: visible;
   pointer-events: none;
-}
-.sig path {
   fill: currentColor;
-  fill-opacity: 0;
-  stroke: currentColor;
-  stroke-width: 0.8px;
-  vector-effect: non-scaling-stroke;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  /* going back: quick, all at once */
-  transition: stroke-dashoffset 0.25s var(--ease), fill-opacity 0.2s var(--ease),
-    stroke-opacity 0.2s var(--ease);
+  /* hidden, and gone at once when the pointer leaves: no fading second outline */
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transition: none;
 }
 @media (hover: hover) {
   .bar-name:hover .bar-name-text,
   .bar-name:focus-visible .bar-name-text {
     opacity: 0;
   }
-  .bar-name:hover .sig path,
-  .bar-name:focus-visible .sig path {
-    stroke-dashoffset: 0;
-    fill-opacity: 1;
-    transition: stroke-dashoffset 0.8s var(--ease) calc(0.1s + var(--k) * 80ms),
-      fill-opacity 0.45s var(--ease) calc(0.6s + var(--k) * 80ms);
+  /* written once, left to right, as a pen would */
+  .bar-name:hover .sig,
+  .bar-name:focus-visible .sig {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1s cubic-bezier(0.45, 0.05, 0.35, 1) 0.08s;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sig path {
-    stroke: none;
-    stroke-dashoffset: 0;
-    transition: fill-opacity 0.2s linear !important;
+  .bar-name:hover .sig,
+  .bar-name:focus-visible .sig {
+    transition: none;
   }
 }
+
 .bar-links {
   position: relative;
   display: none;
