@@ -11,7 +11,8 @@ import { navFromElsewhere } from "@/lib/nav";
 
 export const metadata: Metadata = {
   title: `Projects - ${profile.shortName}`,
-  description: "Projects by Yuzhe Chen: sites for reading Latin, learning modern languages, exploring Roman history, writing music and planning the school week.",
+  description:
+    "Projects by Yuzhe Chen: sites for reading Latin, learning modern languages, exploring Roman history, writing music and planning the school week.",
   alternates: { canonical: "/projects/" },
 };
 
@@ -20,35 +21,46 @@ export default async function ProjectsPage() {
   return (
     <>
       <div id="top" aria-hidden />
-      <SiteNav items={navFromElsewhere} name={profile.shortName} current="projects" />
+      <SiteNav
+        items={navFromElsewhere}
+        name={profile.shortName}
+        current="projects"
+      />
 
       <main>
         <section className="page-head" aria-labelledby="projects-title">
-          <div className="wrap page-head-in page-head-work">
-            <div>
+          <div className="wrap">
             <h1 id="projects-title" className="t-title">
               Projects
             </h1>
             <Etym k="projects" />
-            </div>
-            <div className="page-head-pic">
-              <Photo name="rotunda" alt="A domed rotunda and colonnade reflected in a lagoon, with geese on the water" sizes="(min-width: 900px) 420px, 0px" />
-            </div>
           </div>
         </section>
 
-        <section className="ch" style={{ paddingTop: 0 }} aria-labelledby="projects-title">
+        <section
+          className="ch"
+          style={{ paddingTop: 0 }}
+          aria-labelledby="projects-title"
+        >
           <div className="wrap">
-            <ProjectIndex items={projects.map((p) => ({ slug: p.slug, title: p.title }))} />
+            <ProjectIndex
+              items={projects.map((p) => ({ slug: p.slug, title: p.title }))}
+            />
             <ul className="work">
               {projects.map((p) => (
                 <WorkRow key={p.slug} p={p} tint={tints[p.slug]} />
               ))}
             </ul>
+            <div className="divider">
+              <Photo
+                name="rotunda"
+                alt="A domed rotunda and colonnade reflected in a lagoon, with geese on the water"
+                sizes="(min-width: 1080px) 1032px, 100vw"
+              />
+            </div>
           </div>
         </section>
       </main>
-
     </>
   );
 }

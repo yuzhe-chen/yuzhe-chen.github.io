@@ -1005,10 +1005,10 @@ a {
   object-fit: cover;
   border-radius: var(--r-img);
 }
-/* A photograph as a divider at the top of a section, inside the page's margins: a wide,
+/* A photograph as a divider at the end of a section, inside the page's margins: a wide,
    short strip, so it marks the change of section without costing much scrolling. */
 .divider {
-  margin-bottom: var(--sp-6);
+  margin-top: var(--sp-6);
 }
 .divider img {
   display: block;
@@ -1047,11 +1047,7 @@ a {
   .page-head-pic {
     display: block;
   }
-  /* on the Projects page the picture takes the same column as the project pictures under it,
-     so their edges line up */
-  .page-head-work {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
+
   .page-head-pic img {
     width: 100%;
     height: auto;
@@ -1476,11 +1472,11 @@ video.vid-stream {
   }
   /* it pops in when the page opens, the names one after another */
   .work-index li:not(.idx-hl) {
-    animation: idx-in 0.5s var(--ease-spring) both;
+    animation: idx-in 0.5s var(--ease-spring) backwards;
     animation-delay: calc(0.15s + var(--i, 0) * 45ms);
   }
   .work-index .idx-hl {
-    animation: idx-fade 0.3s var(--ease) 0.45s both;
+    animation: idx-fade 0.3s var(--ease) 0.45s backwards;
   }
 }
 @keyframes idx-in {
@@ -1571,8 +1567,8 @@ video.vid-stream {
 .work-pic {
   display: grid;
   place-items: center;
-  aspect-ratio: 4 / 3;
-  padding: var(--sp-5);
+  /* a little colour round the screenshot, enough to look meant, not a tall panel */
+  padding: var(--sp-4);
   border-radius: var(--r-card);
   background: var(--card);
 }

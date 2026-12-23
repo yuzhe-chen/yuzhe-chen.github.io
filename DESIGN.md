@@ -89,7 +89,8 @@ The status of a project is shown only when it is not yet open to everyone.
 Photographs (the owner's own, in `public/photos/`, no captions) sit beside things rather than between them, so
 they add no scrolling (owner, 2026-12-22: no photo bands, no section of their own): four small tiles under the
 portrait in Biography, two in the Activities puzzle, his Kennedy Center beside Venues, a row of four at the end of
-Languages, and one beside the title of the Projects, Performances and 404 pages (wide screens only).
+Languages, and one beside the title of the Performances and 404 pages (wide screens only). The tinted panel behind each
+screenshot on the Projects page leaves only `--sp-4` of colour round it.
 
 The project gallery: the middle card is exactly as wide as every other section's content (`.wrap`), 16:9. Each card
 is the project's most characteristic picture as its own site shows it (`feature` in lib/projects.ts, files in
@@ -111,8 +112,9 @@ grey, then the dates in grey over the description, one line's space between the 
 weight. Photographs fill the short rows and never share a row or a column: two sit in opposite corners, top right
 and bottom left.
 
-Divider photographs: one wide, short strip (4:1, 5:2 on phones) inside the margins at the top of Activities,
-Performances, Selected Honors and Projects, so the photos spread through the page (owner, 2026-12-22: dividers, not
+Divider photographs: one wide, short strip (4:1, 5:2 on phones) inside the margins at the END of Activities,
+Performances, Selected Honors and Projects on the home page, and of the Projects page (the Palace of Fine Arts; the
+page's title has no picture beside it), so the photos spread through the page (owner, 2026-12-22: dividers, not
 pictures beside the headings).
 
 Project pages: the Open button sits on the title's line at the right, as every section's one action does. Screens

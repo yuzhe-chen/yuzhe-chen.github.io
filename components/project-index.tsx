@@ -39,8 +39,11 @@ export function ProjectIndex({ items }: { items: { slug: string; title: string }
       requestAnimationFrame(() => (hl.style.transition = ""));
       placed.current = true;
     }
-    hl.style.top = `${a.offsetTop}px`;
-    hl.style.height = `${a.offsetHeight}px`;
+    // measured against the list itself, not offsetTop, which a list item's pop-in animation
+    // would make relative to the item instead
+    const r = a.getBoundingClientRect();
+    hl.style.top = `${r.top - ul.getBoundingClientRect().top}px`;
+    hl.style.height = `${r.height}px`;
   }, [current]);
 
   const jump = (e: MouseEvent, slug: string) => {

@@ -111,13 +111,6 @@ export default async function Home() {
             {/* The same width as every other section, not the wider one the
                 cards used. */}
             <div className="wrap">
-              <div className="divider">
-                <Photo
-                  name="clouds"
-                  alt="A grassy ridge above a sea of clouds"
-                  sizes="(min-width: 1080px) 1032px, 100vw"
-                />
-              </div>
               <div className="ch-head">
                 <h2 id="activities-h" className="t-title">
                   Activities
@@ -128,6 +121,13 @@ export default async function Home() {
                 activities={activities}
                 photos={["/hero-bridge", "/hero-houses"]}
               />
+              <div className="divider">
+                <Photo
+                  name="clouds"
+                  alt="A grassy ridge above a sea of clouds"
+                  sizes="(min-width: 1080px) 1032px, 100vw"
+                />
+              </div>
             </div>
           </section>
         )}
@@ -139,13 +139,6 @@ export default async function Home() {
             aria-labelledby="performances-h"
           >
             <div className="wrap">
-              <div className="divider">
-                <Photo
-                  name="coast"
-                  alt="Green clifftops above a turquoise cove and the open ocean"
-                  sizes="(min-width: 1080px) 1032px, 100vw"
-                />
-              </div>
               <div className="ch-head">
                 <div className="ch-row">
                   <h2 id="performances-h" className="t-title">
@@ -161,6 +154,13 @@ export default async function Home() {
             </div>
             <div className="wrap">
               <VideoGrid videos={videos} />
+              <div className="divider">
+                <Photo
+                  name="coast"
+                  alt="Green clifftops above a turquoise cove and the open ocean"
+                  sizes="(min-width: 1080px) 1032px, 100vw"
+                />
+              </div>
             </div>
           </section>
         )}
@@ -168,13 +168,6 @@ export default async function Home() {
         {awardRecord.length > 0 && (
           <section id="honors" className="ch" aria-labelledby="honors-h">
             <div className="wrap">
-              <div className="divider">
-                <Photo
-                  name="peak"
-                  alt="A snow-covered peak catching the light above dark hills and spruce forest"
-                  sizes="(min-width: 1080px) 1032px, 100vw"
-                />
-              </div>
               <div className="ch-head">
                 <h2 id="honors-h" className="t-title">
                   Selected Honors
@@ -203,19 +196,19 @@ export default async function Home() {
                   </li>
                 ))}
               </ol>
+              <div className="divider">
+                <Photo
+                  name="peak"
+                  alt="A snow-covered peak catching the light above dark hills and spruce forest"
+                  sizes="(min-width: 1080px) 1032px, 100vw"
+                />
+              </div>
             </div>
           </section>
         )}
 
         <section id="projects" className="ch ch-b" aria-labelledby="projects-h">
           <div className="wrap">
-            <div className="divider">
-              <Photo
-                name="cliffs"
-                alt="A town on green clifftops high above the sea"
-                sizes="(min-width: 1080px) 1032px, 100vw"
-              />
-            </div>
             <div className="ch-head">
               <div className="ch-row">
                 <h2 id="projects-h" className="t-title">
@@ -229,7 +222,15 @@ export default async function Home() {
             </div>
           </div>
           <ProjectGallery projects={projects} />
-          <div className="wrap"></div>
+          <div className="wrap">
+            <div className="divider">
+              <Photo
+                name="cliffs"
+                alt="A town on green clifftops high above the sea"
+                sizes="(min-width: 1080px) 1032px, 100vw"
+              />
+            </div>
+          </div>
         </section>
 
         {venues.length > 0 && (
