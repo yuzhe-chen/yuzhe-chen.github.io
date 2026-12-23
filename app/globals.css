@@ -1604,13 +1604,19 @@ video.vid-stream {
   }
 }
 /* The Projects page: one row per project, the words on the left and the picture on the
-   right, a chapter's space between them. */
+   right, a little space between them. */
 .work {
   display: grid;
-  gap: var(--chapter);
+  /* stacked on a phone, rows need more room than a row's own picture and words */
+  gap: var(--sp-6);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+@media (min-width: 900px) {
+  .work {
+    gap: var(--sp-5);
+  }
 }
 .work-row {
   display: grid;
@@ -1662,9 +1668,19 @@ video.vid-stream {
   border-radius: 0;
   transition: opacity 0.4s var(--ease);
 }
+/* the row being read (the one the floating list marks) shows its screenshot; so does a
+   row pointed at. Under reduced motion every row shows only its screenshot. */
+.work-row.is-focus .work-feature {
+  opacity: 0;
+}
 @media (hover: hover) {
   .work-pic:hover .work-feature {
     opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-pic .work-feature {
+    display: none;
   }
 }
 @media (hover: hover) {

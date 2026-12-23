@@ -11,8 +11,8 @@ export const tintProps = (t: Tint | null | undefined) =>
 
 /**
  * One project on the Projects page: its name, its line and two ways in on the left; on
- * the right its own picture, which gives way on hover to its screenshot centred in a panel
- * of its own colour. The picture opens its page too.
+ * the right its own picture, which gives way to its screenshot centred in a panel of its own
+ * colour while the row is being read or pointed at. The picture opens its page too.
  */
 export function WorkRow({ p, tint }: { p: Project; tint?: Tint | null }) {
   const site = p.links[0];
@@ -38,7 +38,7 @@ export function WorkRow({ p, tint }: { p: Project; tint?: Tint | null }) {
           )}
         </div>
       </div>
-      {/* the project's own picture, as in the gallery; pointed at, it gives way to the
+      {/* the project's own picture, as in the gallery; while the row is read or pointed at, it gives way to the
           current screenshot in its panel */}
       <Link className="work-pic" href={page} tabIndex={-1} aria-hidden {...tintProps(tint)}>
         <Img src={p.shots[0].src} alt="" width={1280} height={800} loading="lazy" />

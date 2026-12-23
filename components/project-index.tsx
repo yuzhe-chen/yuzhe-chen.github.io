@@ -5,7 +5,8 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 /**
  * The Projects page's list of projects, floating in the left margin on a wide screen. The
  * one being read is marked by a soft highlight that glides to it, as the top bar's does; a
- * name scrolls to its project, every time it is pressed.
+ * name scrolls to its project, every time it is pressed. The same row is marked `is-focus`,
+ * so it shows its screenshot instead of its picture.
  */
 export function ProjectIndex({ items }: { items: { slug: string; title: string }[] }) {
   const [current, setCurrent] = useState(items[0]?.slug ?? "");
@@ -33,6 +34,8 @@ export function ProjectIndex({ items }: { items: { slug: string; title: string }
     const ul = listRef.current;
     const hl = ul?.querySelector<HTMLElement>(".idx-hl");
     const a = ul?.querySelector<HTMLElement>(`a[data-slug="${current}"]`);
+    // the row being read shows its screenshot, the others their pictures (globals.css)
+    document.querySelectorAll(".work-row").forEach((row) => row.classList.toggle("is-focus", row.id === `project-${current}`));
     if (!ul || !hl || !a) return;
     if (!placed.current) {
       hl.style.transition = "none";
