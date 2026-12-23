@@ -138,6 +138,10 @@ export default async function Home() {
             </div>
             <div className="wrap">
               <VideoGrid videos={videos} />
+              <div className="photo-break photo-pair">
+                <Photo name="river" alt="A river at sunset, with trees and buildings in silhouette" tall />
+                <Photo name="road" alt="A road at dusk under a pale sky, bare trees along one side" tall />
+              </div>
             </div>
           </section>
         )}
@@ -209,23 +213,25 @@ export default async function Home() {
                 </h2>
                 <Etym k="venues" />
               </div>
-              <ul className="rows vrows">
-                {venues.map((v) => (
-                  <li key={v.name} className="row vrow">
-                    <span className="row-n">{v.name}</span>
-                    <span className="row-m">{v.city}</span>
-                    {v.photo && (
-                      <figure className="vrow-pic" aria-hidden>
-                        <Img src={v.photo.src} alt="" width={960} height={640} loading="lazy" />
-                        <figcaption>{v.photo.credit}</figcaption>
-                      </figure>
-                    )}
-                  </li>
-                ))}
-              </ul>
-              <div className="photo-break photo-pair">
-                <Photo name="river" alt="A river at sunset, with trees and buildings in silhouette" tall />
-                <Photo name="road" alt="A road at dusk under a pale sky, bare trees along one side" tall />
+              <div className="venues">
+                <ul className="rows vrows">
+                  {venues.map((v) => (
+                    <li key={v.name} className="row vrow">
+                      <span className="row-n">{v.name}</span>
+                      <span className="row-m">{v.city}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="venues-pic">
+                  <Img
+                    src="/photos/kennedy-1600.webp"
+                    srcSet="/photos/kennedy-800.webp 800w, /photos/kennedy-1600.webp 1600w"
+                    sizes="(min-width: 900px) 420px, 100vw"
+                    alt="The Kennedy Center across the Potomac under a sky of white clouds"
+                    width={1600}
+                    height={1200}
+                  />
+                </div>
               </div>
             </div>
           </section>

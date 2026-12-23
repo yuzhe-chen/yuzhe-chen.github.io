@@ -139,35 +139,14 @@ export const awardRecord = [
 ];
 
 /** Halls Julian has played. */
-/**
- * Where he has played. `photo` is shown beside the row on hover (wide screens). For now
- * these are freely licensed photos from Wikimedia Commons, credited as their licences ask,
- * until his own replace them. Harris Theatre has none yet: no photo of that building on
- * Commons could be confirmed.
- */
-export type Venue = {
-  name: string;
-  city: string;
-  photo?: { src: string; alt: string; credit: string };
-};
+/** Where he has played. The section shows his own photo of the Kennedy Center beside the list. */
+export type Venue = { name: string; city: string };
 
 export const venues: Venue[] = [
-  {
-    name: "The Kennedy Center", city: "Washington, DC",
-    photo: { src: "/venues/kennedy.webp", alt: "The Kennedy Center on the Potomac", credit: "Carol M. Highsmith, Library of Congress (public domain)" },
-  },
-  {
-    name: "Merkin Hall", city: "New York, New York",
-    photo: { src: "/venues/merkin.webp", alt: "Kaufman Music Center, home of Merkin Hall, from the street", credit: "Ajay Suresh, Wikimedia Commons, CC BY 4.0" },
-  },
-  {
-    name: "Linehan Concert Hall", city: "Baltimore, Maryland",
-    photo: { src: "/venues/linehan.webp", alt: "UMBC's Performing Arts and Humanities Building, home of Linehan Concert Hall", credit: "Scott218, Wikimedia Commons, CC BY-SA 4.0" },
-  },
-  {
-    name: "The Beethoven House", city: "Bonn, Germany",
-    photo: { src: "/venues/beethoven.webp", alt: "The Beethoven House on Bonngasse", credit: "Thomas Wolf, www.foto-tw.de, Wikimedia Commons, CC BY-SA 3.0 DE" },
-  },
+  { name: "The Kennedy Center", city: "Washington, DC" },
+  { name: "Merkin Hall", city: "New York, New York" },
+  { name: "Linehan Concert Hall", city: "Baltimore, Maryland" },
+  { name: "The Beethoven House", city: "Bonn, Germany" },
   { name: "Harris Theatre", city: "Fairfax, Virginia" },
 ];
 

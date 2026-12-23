@@ -90,7 +90,8 @@ The status of a project is shown only when it is not yet open to everyone.
 ## Kept on purpose (owner's choices)
 
 Photographs (the owner's own, in `public/photos/`, no captions) sit between chapters: one wide one at the end of
-Activities, Awards and Projects, an upright pair at the end of Venues, and the canal at the end of Languages.
+Activities, Awards and Projects, an upright pair at the end of Performances, his Kennedy Center beside the Venues list, and the canal at the end of
+Languages.
 
 The greeting above the biography, the etymology line under each heading (pressing it opens the word's journey to
 English, from `trails` in `lib/etymology.ts`), and the turning project gallery. Sections no longer fade in on
