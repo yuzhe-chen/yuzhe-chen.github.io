@@ -111,16 +111,18 @@ export default async function Home() {
             {/* The same width as every other section, not the wider one the
                 cards used. */}
             <div className="wrap">
-              <div className="ch-head ch-head-pic">
-                <div>
-                  <h2 id="activities-h" className="t-title">
-                    Activities
-                  </h2>
-                  <Etym k="activities" />
-                </div>
-              <div className="ch-pic">
-                <Photo name="clouds" alt="A grassy ridge above a sea of clouds" sizes="(min-width: 900px) 320px, 0px" />
+              <div className="divider">
+                <Photo
+                  name="clouds"
+                  alt="A grassy ridge above a sea of clouds"
+                  sizes="(min-width: 1080px) 1032px, 100vw"
+                />
               </div>
+              <div className="ch-head">
+                <h2 id="activities-h" className="t-title">
+                  Activities
+                </h2>
+                <Etym k="activities" />
               </div>
               <Puzzle
                 activities={activities}
@@ -137,22 +139,24 @@ export default async function Home() {
             aria-labelledby="performances-h"
           >
             <div className="wrap">
-              <div className="ch-head ch-head-pic">
-                <div>
-                  <div className="ch-row">
-                    <h2 id="performances-h" className="t-title">
-                      Performances
-                    </h2>
-                    <Link className="btn" href="/performances/">
-                      See all
-                      <span className="sr-only"> performances</span>
-                    </Link>
-                  </div>
-                  <Etym k="performances" />
-                </div>
-              <div className="ch-pic">
-                <Photo name="coast" alt="Green clifftops above a turquoise cove and the open ocean" sizes="(min-width: 900px) 320px, 0px" />
+              <div className="divider">
+                <Photo
+                  name="coast"
+                  alt="Green clifftops above a turquoise cove and the open ocean"
+                  sizes="(min-width: 1080px) 1032px, 100vw"
+                />
               </div>
+              <div className="ch-head">
+                <div className="ch-row">
+                  <h2 id="performances-h" className="t-title">
+                    Performances
+                  </h2>
+                  <Link className="btn" href="/performances/">
+                    See all
+                    <span className="sr-only"> performances</span>
+                  </Link>
+                </div>
+                <Etym k="performances" />
               </div>
             </div>
             <div className="wrap">
@@ -164,16 +168,18 @@ export default async function Home() {
         {awardRecord.length > 0 && (
           <section id="honors" className="ch" aria-labelledby="honors-h">
             <div className="wrap">
-              <div className="ch-head ch-head-pic">
-                <div>
-                  <h2 id="honors-h" className="t-title">
-                    Selected Honors
-                  </h2>
-                  <Etym k="honors" />
-                </div>
-              <div className="ch-pic">
-                <Photo name="peak" alt="A snow-covered peak catching the light above dark hills and spruce forest" sizes="(min-width: 900px) 320px, 0px" />
+              <div className="divider">
+                <Photo
+                  name="peak"
+                  alt="A snow-covered peak catching the light above dark hills and spruce forest"
+                  sizes="(min-width: 1080px) 1032px, 100vw"
+                />
               </div>
+              <div className="ch-head">
+                <h2 id="honors-h" className="t-title">
+                  Selected Honors
+                </h2>
+                <Etym k="honors" />
               </div>
               <ol className="years">
                 {awardRecord.map((g) => (
@@ -203,26 +209,27 @@ export default async function Home() {
 
         <section id="projects" className="ch ch-b" aria-labelledby="projects-h">
           <div className="wrap">
-            <div className="ch-head ch-head-pic">
-              <div>
-                <div className="ch-row">
-                  <h2 id="projects-h" className="t-title">
-                    Projects
-                  </h2>
-                  <Link className="btn" href="/projects/">
-                    All projects
-                  </Link>
-                </div>
-                <Etym k="projects" />
-              </div>
-            <div className="ch-pic">
-                <Photo name="cliffs" alt="A town on green clifftops high above the sea" sizes="(min-width: 900px) 320px, 0px" />
+            <div className="divider">
+              <Photo
+                name="cliffs"
+                alt="A town on green clifftops high above the sea"
+                sizes="(min-width: 1080px) 1032px, 100vw"
+              />
             </div>
+            <div className="ch-head">
+              <div className="ch-row">
+                <h2 id="projects-h" className="t-title">
+                  Projects
+                </h2>
+                <Link className="btn" href="/projects/">
+                  All projects
+                </Link>
+              </div>
+              <Etym k="projects" />
             </div>
           </div>
           <ProjectGallery projects={projects} />
-          <div className="wrap">
-          </div>
+          <div className="wrap"></div>
         </section>
 
         {venues.length > 0 && (
@@ -269,10 +276,22 @@ export default async function Home() {
             <div className="wrap">
               <LanguageList />
               <div className="photo-tiles photo-row">
-                <Photo name="canal" alt="A tree-lined canal with moored boats and parked bicycles along the quay" />
-                <Photo name="rooftops" alt="Red-roofed houses climbing a hill above a wide river" />
-                <Photo name="gull" alt="A gull spreading its wings on a wooden railing at a marina" />
-                <Photo name="wires" alt="Power lines against a clear evening sky, trees in silhouette" />
+                <Photo
+                  name="canal"
+                  alt="A tree-lined canal with moored boats and parked bicycles along the quay"
+                />
+                <Photo
+                  name="rooftops"
+                  alt="Red-roofed houses climbing a hill above a wide river"
+                />
+                <Photo
+                  name="gull"
+                  alt="A gull spreading its wings on a wooden railing at a marina"
+                />
+                <Photo
+                  name="wires"
+                  alt="Power lines against a clear evening sky, trees in silhouette"
+                />
               </div>
             </div>
           </section>

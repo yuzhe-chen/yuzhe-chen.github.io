@@ -2,13 +2,16 @@
  * The projects. One entry per site, used by the gallery wheel and the cards
  * on /projects/ and by each project's own page at /projects/<slug>/.
  *
- * How these are written: plain statements of what the project is, who uses it
- * and what they can do with it. No praise, no emphasis, no claims that are not
- * in the project itself (counts are real counts). Never how it is built.
+ * How these are written: plain statements of what the project is, who it is for
+ * and what it does for them. No praise, no emphatic words, no technical
+ * achievements, no claims that are not in the project itself (counts are real
+ * counts). Never how it is built.
  * Screenshots are of the public pages (or of a test account), and show no
  * other person's data.
  */
 export type Shot = { src: string; alt: string };
+/** A picture's credit, when it is someone else's: who took it and under what licence. */
+export type Credit = { what: string; author: string; licence: string; licenceUrl?: string; source: string };
 export type ProjectLink = { label: string; href: string };
 
 export type Project = {
@@ -36,8 +39,18 @@ export type Project = {
   /** The live site. */
   links: ProjectLink[];
   shots: Shot[];
+  /**
+   * The project's most characteristic picture, as its own site shows it, in
+   * public/projects/feature (`name`-800/1600.webp). The gallery card and the top of the
+   * project's page show it, and the current screenshot (shots[0]) on hover.
+   */
+  feature: { name: string; alt: string; credits?: Credit[] };
+  /** The project's own wordmark, shown in place of its name on the gallery card. */
+  wordmark?: string;
   /** A video about the project: the 11-character YouTube id and its title. */
   video?: { id: string; title: string };
+  /** The project's own video, served from this site: the file, its poster and its title. */
+  demo?: { src: string; poster: string; title: string };
   /** Words the search also matches. */
   keywords: string;
 };
@@ -50,14 +63,19 @@ const shot = (slug: string, n: number, alt: string): Shot => ({
 export const projects: Project[] = [
   {
     slug: "interpres",
+    feature: {
+      name: "interpres",
+      alt: "The Tiber at dusk in Rome, with a lit stone bridge",
+      credits: [{ what: "The Tiber at dusk", author: "Anil Öztas", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0", source: "https://commons.wikimedia.org/wiki/File:Rom_(IT),_Br%C3%BCcke_%E2%80%9EPonte_Vittorio_Emanuele_II%E2%80%9C_--_2024_--_0732.jpg" }],
+    },
     title: "Canere",
     status: "Live",
     tint: "#e3f3f2", // Canere's --sea-wash; its opening screen ends in a fresco, whose average is beige
-    tagline: "A Latin reference arranged the way a Latin class works.",
-    summary: "Canere is for students of Latin. It follows the forms, principal parts and course stages a class works through.",
-    does: "Students conjugate verbs, decline nouns and adjectives, look up words with their principal parts, read grammar sheets, translate Latin into English and review the vocabulary for each stage of the Cambridge Latin Course.",
+    tagline: "A Latin reference for classmates and other Latin students, arranged the way their class works.",
+    summary: "Canere began as a reference for classmates learning Latin. It follows the forms, principal parts and course stages their class works through.",
+    does: "Students check a conjugation or a declension, look up a word with its principal parts, read a grammar sheet before a test, work through a Latin sentence in English and review the vocabulary for each stage of the Cambridge Latin Course.",
     story: [
-      "Latin is often where students first see how a language is put together. General reference sites treat it as one language among many; Canere is organised around how it is taught.",
+      "Latin students often piece together a verb's forms and a word's meaning from several books and sites. Canere puts them in one place, in the order their course teaches them.",
       "A class can keep it open beside the day's lesson. The word lists follow the stages of the Cambridge Latin Course, from Caecilius in Pompeii onward.",
     ],
     features: [
@@ -86,10 +104,14 @@ export const projects: Project[] = [
   },
   {
     slug: "trajans-column",
+    feature: {
+      name: "trajans-column",
+      alt: "Trajan's Column at sunset over the ruins of the Forum, with the Vittoriano behind",
+    },
     title: "Trajan's Column",
     status: "Live",
-    tagline: "The carvings on Trajan's Column, scene by scene, with the Latin explained.",
-    summary: "Trajan's Column in Rome tells the story of the Dacian Wars in carved stone, and most of it cannot be seen from the street. This site is for readers who want to follow it.",
+    tagline: "The story carved on Trajan's Column, set at eye level for readers who have not been to Rome.",
+    summary: "Trajan's Column in Rome tells the story of the Dacian Wars in carved stone, and most of it cannot be seen from the street. The site is for students of Latin and Roman history, and anyone else who wants to follow it.",
     does: "Readers climb the column scene by scene, read its inscription word by word, look at Trajan's coins, follow his conquests on a map and read what Roman writers said about him, in Latin and English.",
     story: [
       "The frieze wraps around the full height of the column, so from the ground most of it is out of sight.",
@@ -122,13 +144,19 @@ export const projects: Project[] = [
   },
   {
     slug: "profe",
+    feature: {
+      name: "profe",
+      alt: "The Plaza de España in Seville under a blue sky",
+      credits: [{ what: "The Plaza de España, Seville", author: "kallerna", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", source: "https://commons.wikimedia.org/wiki/File:Plaza_de_Espa%C3%B1a,_Seville_4.jpg" }],
+    },
+    wordmark: "/projects/feature/profe-wordmark-white.svg",
     title: "Profe",
     status: "Live",
-    tagline: "A translator, conjugations, a dictionary and a tutor in seven languages.",
+    tagline: "A translator, conjugations, a dictionary and a tutor for learners of seven languages.",
     summary: "Profe is for people learning Spanish, French, Italian, German, Dutch, Portuguese or Japanese. It shows each word in sentences people have written, and its tutor says where each answer comes from.",
     does: "Learners translate in both directions, look up conjugations, read dictionary entries with example sentences from published writing, and ask a tutor that answers from the dictionary.",
     story: [
-      "A language class can mean switching between a translator, a conjugation chart, a dictionary and a chat window. Profe puts them in one place.",
+      "A language class can mean switching between a translator, a conjugation chart, a dictionary and a chat window. Profe puts them in one place, for learners in a class and on their own.",
       "Each answer shows its source. Learners can report a translation that looks wrong or a question the tutor could not answer, and those reports go to the person who keeps it up to date.",
     ],
     features: [
@@ -162,9 +190,14 @@ export const projects: Project[] = [
   },
   {
     slug: "mazurka",
+    feature: {
+      name: "mazurka",
+      alt: "Inside a grand piano: the strings, tuning pins, red felt and keys",
+      credits: [{ what: "Inside a grand piano", author: "Wingchi Poon", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0", source: "https://commons.wikimedia.org/wiki/File:Steinway_grand_piano_strings_and_keys.JPG" }],
+    },
     title: "Mazurka",
     status: "Live",
-    tagline: "Three piano tools: write music and hear harmonies for it, turn playing into a score, and practise with feedback.",
+    tagline: "Piano tools for pianists and students of harmony: write music and hear harmonies for it, turn playing into a score, and practise with feedback.",
     summary: "Mazurka is a free site for pianists and students of harmony, with three tools: Write, Transcribe and Practice.",
     does: "Write a melody and ask for harmonies, turn a recording of your playing into a score, and practise a piece while Mazurka listens, follows along and marks mistakes.",
     story: [
@@ -172,7 +205,7 @@ export const projects: Project[] = [
       "Mazurka offers harmonies as suggestions beside the melody, so a student hears what each choice does and keeps the ones they like. Transcribe and Practice followed, for writing down what was played and for practising it.",
     ],
     features: [
-      "Write: a melody on the staff, played back on a sampled piano, with harmonies in a Romantic, Late Romantic or Impressionist style. Each one can be accepted or rejected, and your own notes do not change. Scores export as MIDI, MusicXML and PDF.",
+      "Write: a melody on the staff, played back on a piano, with harmonies in a Romantic, Late Romantic or Impressionist style. Each one can be accepted or rejected, and your own notes do not change. Scores export as MIDI, MusicXML and PDF.",
       "Transcribe: playing, from the microphone or a recording, written out as a score that opens in Write or Practice.",
       "Practice: Mazurka listens as you play through a piece, follows along and marks mistakes.",
     ],
@@ -182,7 +215,7 @@ export const projects: Project[] = [
     timeline: [
       { date: "2026-11-15", label: "Notation, with harmonies in the style of Chopin" },
       { date: "2026-11-16", label: "A cover page that shows what it does" },
-      { date: "2026-12-06", label: "One site with three tools, Write, Transcribe and Practice, and a sampled piano" },
+      { date: "2026-12-06", label: "One site with three tools: Write, Transcribe and Practice" },
     ],
     links: [{ label: "Open Mazurka", href: "https://mazurka.web.app" }],
     shots: [
@@ -196,9 +229,21 @@ export const projects: Project[] = [
   },
   {
     slug: "departed",
+    feature: {
+      name: "departed",
+      alt: "Departed's timeline from 3500 BCE to 2000, with five clue pins over photographs of the pyramids, the Parthenon and a Japanese temple",
+      credits: [
+        { what: "The pyramids of Giza", author: "Ricardo Liberato", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0", source: "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg" },
+        { what: "The Parthenon", author: "User:Mountain", licence: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Parthenon_from_west.jpg" },
+        { what: "The Byodo-in", author: "Marco Almbauer", licence: "CC0", licenceUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", source: "https://commons.wikimedia.org/wiki/File:By%C5%8Dd%C5%8D-in,_Phoenix_Hall.jpg" },
+        { what: "The Iron Bridge", author: "Nilfanion", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", source: "https://commons.wikimedia.org/wiki/File:The_Iron_Bridge_(8530).jpg" },
+        { what: "The Chrysler Building", author: "Eric Marshall", licence: "CC BY 3.0", licenceUrl: "https://creativecommons.org/licenses/by/3.0", source: "https://commons.wikimedia.org/wiki/File:Chrysler_Building_from_Empire_State_Building_-_panoramio_(1).jpg" },
+        { what: "The Shard", author: "Colin", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", source: "https://commons.wikimedia.org/wiki/File:The_Shard_at_sunset_2017-10-27.jpg" },
+      ],
+    },
     title: "Departed",
     status: "Live",
-    tagline: "A daily history puzzle on a train through time.",
+    tagline: "A daily history puzzle that friends compare each day, or play live together.",
     summary: "Departed is a daily puzzle about when things happened. Each case sets clues from different centuries on one timeline.",
     does: "Players place each clue on the timeline and see how close they came. Everyone gets the same case each day, so friends can compare results, and one train is played live in a group.",
     story: [
@@ -229,6 +274,11 @@ export const projects: Project[] = [
   },
   {
     slug: "saxon-planner",
+    feature: {
+      name: "saxon-planner",
+      alt: "The Great Falls of the Potomac: white water over rocks below a wooded ridge",
+      credits: [{ what: "The Great Falls of the Potomac", author: "Bohemian Baltimore", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", source: "https://commons.wikimedia.org/wiki/File:Potomac_River_-_Great_Falls_26.jpg" }],
+    },
     title: "Due Process",
     status: "Live",
     tagline: "A free planner for middle and high school students, set to each school's own calendar.",
@@ -256,7 +306,7 @@ export const projects: Project[] = [
       { date: "2026-12-21", label: "Open to 111 schools, each in its own colours, with Google sign-in" },
     ],
     links: [{ label: "Open Due Process", href: "https://dueprocess.web.app" }],
-    video: { id: "oINFwMPB888", title: "Due Process in a minute" },
+    demo: { src: "/video/due-process.mp4", poster: "/video/due-process-poster.webp", title: "Due Process in a minute" },
     shots: [
       shot("planner", 2, "The Courses page at Langley, with a card for each class and its upcoming assignments and exams"),
       shot("planner", 3, "The Calendar page in month view, with Langley's Green and Gold days marked"),

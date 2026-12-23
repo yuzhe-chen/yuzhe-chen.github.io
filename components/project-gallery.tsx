@@ -122,17 +122,35 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                 else if (pos !== "far") setActive(i);
               }}
             >
+              {/* the project's own picture, and its current screenshot over it on hover */}
               <div className="wheel-img">
                 <Img
+                  src={`/projects/feature/${p.feature.name}-1600.webp`}
+                  srcSet={`/projects/feature/${p.feature.name}-800.webp 800w, /projects/feature/${p.feature.name}-1600.webp 1600w`}
+                  sizes="(min-width: 1080px) 1032px, 100vw"
+                  alt={here ? p.feature.alt : ""}
+                  width={1600}
+                  height={900}
+                  loading={i < 3 ? "eager" : "lazy"}
+                />
+                <Img
+                  className="wheel-shot"
                   src={p.shots[0].src}
-                  alt={here ? p.shots[0].alt : ""}
+                  alt=""
                   width={1280}
                   height={800}
-                  loading={i < 3 ? "eager" : "lazy"}
+                  loading="lazy"
                 />
               </div>
               <div className="wheel-name">
-                <h3 className="t-title">{p.title}</h3>
+                <h3 className="t-title">
+                  {p.wordmark ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- the project's own wordmark
+                    <img className="wheel-mark" src={p.wordmark} alt={p.title} />
+                  ) : (
+                    p.title
+                  )}
+                </h3>
                 {/* folded away until the card is pointed at, so the name sits on the bottom edge
                     and rises to make room for the line */}
                 <div className="wheel-more">

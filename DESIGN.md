@@ -92,7 +92,12 @@ portrait in Biography, two in the Activities puzzle, his Kennedy Center beside V
 Languages, and one beside the title of the Projects, Performances and 404 pages (wide screens only).
 
 The project gallery: the middle card is exactly as wide as every other section's content (`.wrap`), 16:9. Each card
-is the screenshot, darkened with its colour turned up to make up for it (brightness 0.4, saturation 1.8), with the
+is the project's most characteristic picture as its own site shows it (`feature` in lib/projects.ts, files in
+`public/projects/feature`; owner's choice, 2026-12-22): Trajan's Column's hero photo, Canere's Tiber at dusk, the
+Plaza de España behind Profe's Spanish translator with Profe's own wordmark in place of the name, the inside of a
+piano for Mazurka, Departed's timeline, the Great Falls for Due Process. On hover the current screenshot comes up
+over it; the top of each project's page does the same. Credits for other people's photos sit under its Screens.
+Every card is darkened with its colour turned up to make up for it (brightness 0.4, saturation 1.8), with the
 name in white in the title style resting on the lower left edge; on hover it rises and the project's line unfolds
 under it. One Read more button under the wheel. No fades.
 
@@ -106,11 +111,14 @@ grey, then the dates in grey over the description, one line's space between the 
 weight. Photographs fill the short rows and never share a row or a column: two sit in opposite corners, top right
 and bottom left.
 
-Section photographs: one beside the heading of Activities, Performances, Selected Honors and Projects, on the right,
-16:9 at 320px (wide screens only), so the photos spread through the page instead of piling up in one place.
+Divider photographs: one wide, short strip (4:1, 5:2 on phones) inside the margins at the top of Activities,
+Performances, Selected Honors and Projects, so the photos spread through the page (owner, 2026-12-22: dividers, not
+pictures beside the headings).
 
 Project pages: the Open button sits on the title's line at the right, as every section's one action does. Screens
-stay inside the page's margins (`.wrap`).
+stay inside the page's margins (`.wrap`), two across, always an even number. A project's own video is served from
+this site (components/demo-video, `public/video`), poster first (Due Process: its logo on white), with no browser or
+YouTube controls: a pause button and a thin progress line show only while the pointer moves over it.
 
 The name in the bar: on hover it gives way to the same name in calligraphy (Pinyon Script, OFL,
 `lib/signature-OFL.txt`), drawn as outlines baked into `lib/signature.ts` so no third font loads: each letter's

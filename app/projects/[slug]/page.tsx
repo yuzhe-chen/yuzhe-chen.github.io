@@ -6,6 +6,7 @@ import { projectBySlug, projects } from "@/lib/projects";
 import { SiteNav } from "@/components/site-nav";
 import { Img } from "@/components/img";
 import { OneVideo } from "@/components/video-grid";
+import { DemoVideo } from "@/components/demo-video";
 import { navFromElsewhere } from "@/lib/nav";
 
 export const dynamicParams = false;
@@ -47,7 +48,9 @@ export default async function ProjectPage({
   const prev = projects[(i - 1 + projects.length) % projects.length];
   const next = projects[(i + 1) % projects.length];
   const site = p.links[0];
-  const shots = p.shots.length > 1 ? p.shots.slice(1) : p.shots;
+  // Screens two across, so always an even number: all of them, or all but the first (which
+  // also shows over the picture at the top), whichever is even.
+  const shots = p.shots.length % 2 === 0 ? p.shots : p.shots.slice(1);
 
   return (
     <>
@@ -73,15 +76,19 @@ export default async function ProjectPage({
               {p.tagline}
             </p>
             {p.status !== "Live" && <p className="muted">{p.status}</p>}
+            {/* the project's own picture, and its current screenshot over it on hover */}
             <div className="pp-shot">
               <Img
-                src={p.shots[0].src}
-                alt={p.shots[0].alt}
-                width={1280}
-                height={800}
+                src={`/projects/feature/${p.feature.name}-1600.webp`}
+                srcSet={`/projects/feature/${p.feature.name}-800.webp 800w, /projects/feature/${p.feature.name}-1600.webp 1600w`}
+                sizes="(min-width: 1080px) 1032px, 100vw"
+                alt={p.feature.alt}
+                width={1600}
+                height={900}
                 loading="eager"
                 fetchPriority="high"
               />
+              <Img className="pp-shot-over" src={p.shots[0].src} alt="" width={1280} height={800} />
             </div>
           </div>
         </section>
@@ -127,7 +134,7 @@ export default async function ProjectPage({
           </section>
         )}
 
-        {p.video && (
+        {(p.video || p.demo) && (
           <section id="video" className="ch ch-b" aria-labelledby="video-h">
             <div className="wrap">
               <div className="split">
@@ -135,7 +142,11 @@ export default async function ProjectPage({
                   Video
                 </h2>
                 <div >
-                  <OneVideo video={p.video} />
+                  {p.demo ? (
+                    <DemoVideo src={p.demo.src} poster={p.demo.poster} title={p.demo.title} />
+                  ) : (
+                    p.video && <OneVideo video={p.video} />
+                  )}
                 </div>
               </div>
             </div>
@@ -158,6 +169,18 @@ export default async function ProjectPage({
                 </li>
               ))}
             </ul>
+            {p.feature.credits && (
+              <p className="credits t-small">
+                {p.feature.credits.map((c, k) => (
+                  <span key={c.source}>
+                    {k > 0 && "; "}
+                    <a href={c.source}>{c.what}</a> by {c.author},{" "}
+                    {c.licenceUrl ? <a href={c.licenceUrl}>{c.licence}</a> : c.licence}
+                  </span>
+                ))}
+                .
+              </p>
+            )}
           </div>
         </section>
 

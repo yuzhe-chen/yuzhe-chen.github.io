@@ -1005,27 +1005,22 @@ a {
   object-fit: cover;
   border-radius: var(--r-img);
 }
-/* A photograph beside a section's heading, on the right, on wide screens only: it costs
-   almost no height, so the photos spread through the page instead of piling up. */
-.ch-pic {
-  display: none;
+/* A photograph as a divider at the top of a section, inside the page's margins: a wide,
+   short strip, so it marks the change of section without costing much scrolling. */
+.divider {
+  margin-bottom: var(--sp-6);
 }
-@media (min-width: 900px) {
-  .ch-head-pic {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: var(--sp-5);
-    align-items: end;
-  }
-  .ch-pic {
-    display: block;
-  }
-  .ch-pic img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+.divider img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 1;
+  object-fit: cover;
+  border-radius: var(--r-card);
+}
+@media (max-width: 639px) {
+  .divider img {
+    aspect-ratio: 5 / 2;
     border-radius: var(--r-img);
   }
 }
@@ -1103,6 +1098,125 @@ a {
 video.vid-stream {
   object-fit: contain;
   cursor: auto;
+}
+/* A project's own video (components/demo-video): no browser controls; a pause button and a thin
+   progress line show only while the pointer is over it. */
+.demo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-img);
+  overflow: hidden;
+  background: var(--card);
+}
+.demo video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+.demo:not([data-controls]) video {
+  cursor: none;
+}
+.demo-start {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--btn);
+  color: var(--on-accent);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-spring), background-color 0.25s var(--ease);
+}
+.demo-start:hover {
+  transform: scale(1.08);
+  background: var(--btn-hover);
+}
+.demo-start svg {
+  width: 26px;
+  height: 26px;
+  margin-left: 3px;
+}
+.demo-bar {
+  position: absolute;
+  left: var(--sp-2);
+  right: var(--sp-2);
+  bottom: var(--sp-2);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s var(--ease), transform var(--dur) var(--ease);
+  pointer-events: none;
+}
+.demo[data-controls] .demo-bar {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.demo-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--ink-dark) 70%, transparent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+.demo-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.demo-track {
+  flex: 1;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.demo-track::before,
+.demo-fill {
+  height: 4px;
+  border-radius: var(--r-pill);
+}
+.demo-track {
+  position: relative;
+}
+.demo-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 18px;
+  background: color-mix(in srgb, var(--on-accent) 35%, transparent);
+}
+.demo-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 18px;
+  background: var(--on-accent);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-bar,
+  .demo-start {
+    transition: none;
+  }
 }
 .vid-play {
   position: absolute;
@@ -1204,6 +1318,21 @@ video.vid-stream {
    it keeps its hues under the white name. */
 .wheel-img img {
   filter: brightness(0.4) saturate(1.8);
+}
+/* the screenshot lies over the picture and comes up when the card is pointed at */
+.wheel-img .wheel-shot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease), filter 0.8s var(--ease);
+}
+.wheel-card[data-pos="0"]:hover .wheel-shot {
+  opacity: 1;
+}
+.wheel-mark {
+  display: block;
+  height: 0.9em;
+  width: auto;
 }
 /* The name sits in the lower left corner; the project's line comes in under it on hover. */
 .wheel-name {
@@ -1493,9 +1622,35 @@ video.vid-stream {
   border: 1px solid var(--rule);
   border-bottom: 0;
 }
+.pp-shot {
+  position: relative;
+}
 .pp-shot img {
+  display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.pp-shot .pp-shot-over {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-position: top;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+@media (hover: hover) {
+  .pp-shot:hover .pp-shot-over {
+    opacity: 1;
+  }
+}
+.credits {
+  margin: var(--sp-4) 0 0;
+  color: var(--muted);
+}
+.credits a {
+  color: inherit;
 }
 .split {
   display: grid;
