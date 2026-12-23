@@ -113,12 +113,15 @@ export default async function Home() {
                 <Etym k="activities" />
               </div>
               <Puzzle activities={activities} photos={["/hero-bridge", "/hero-houses"]} />
+              <div className="photo-break">
+                <Photo name="peak" alt="A snow-covered peak catching the light above dark hills and spruce forest" />
+              </div>
             </div>
           </section>
         )}
 
         {videos.length > 0 && (
-          <section id="performances" className="ch ch-dark" aria-labelledby="performances-h">
+          <section id="performances" className="ch ch-b" aria-labelledby="performances-h">
             <div className="wrap">
               <div className="ch-head">
                 <div className="ch-row">
@@ -167,6 +170,9 @@ export default async function Home() {
                   </li>
                 ))}
               </ol>
+              <div className="photo-break">
+                <Photo name="rooftops" alt="Red-roofed houses climbing a hill above a wide river" />
+              </div>
             </div>
           </section>
         )}
@@ -187,6 +193,11 @@ export default async function Home() {
             </div>
           </div>
           <ProjectGallery projects={projects} tints={tints} />
+          <div className="wrap">
+            <div className="photo-break">
+              <Photo name="coast" alt="Green clifftops above a turquoise cove and the open ocean" />
+            </div>
+          </div>
         </section>
 
         {venues.length > 0 && (
@@ -212,6 +223,10 @@ export default async function Home() {
                   </li>
                 ))}
               </ul>
+              <div className="photo-break photo-pair">
+                <Photo name="river" alt="A river at sunset, with trees and buildings in silhouette" tall />
+                <Photo name="road" alt="A road at dusk under a pale sky, bare trees along one side" tall />
+              </div>
             </div>
           </section>
         )}
@@ -244,5 +259,19 @@ export default async function Home() {
       </main>
 
     </>
+  );
+}
+
+/** One of his photographs between chapters: wide ones span the column, a pair sits side by side. */
+function Photo({ name, alt, tall }: { name: string; alt: string; tall?: boolean }) {
+  return (
+    <Img
+      src={`/photos/${name}-1600.webp`}
+      srcSet={`/photos/${name}-800.webp 800w, /photos/${name}-1600.webp 1600w`}
+      sizes={tall ? "(min-width: 1180px) 530px, 50vw" : "(min-width: 1180px) 1080px, 100vw"}
+      alt={alt}
+      width={tall ? 1200 : 1600}
+      height={tall ? 1600 : 700}
+    />
   );
 }

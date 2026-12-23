@@ -66,7 +66,7 @@ function ThemeToggle() {
       type="button"
       className="ibtn"
       onClick={flip}
-      data-tip={goingTo}
+      title={goingTo}
       aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
     >
       {/* A moon in light (the disc with a shadow across it), a sun in dark (the shadow
@@ -116,27 +116,68 @@ export function SiteNav({
   const [open, setOpen] = useState(false);
   const linksRef = useRef<HTMLUListElement>(null);
 
-  /* The highlight glides to the current tab: its place and width are set from the tab's
-     own box, so it fits any label. It appears without gliding the first time. */
+  /* The highlight: one soft shape that follows the pointer along the tabs and goes back
+     to the current tab when the pointer leaves. It moves edge by edge: the edge in front
+     leaves first and the one behind catches up, and it squeezes a little in flight, so
+     it reads as something being pulled rather than slid. Placed from each tab's own box. */
   useEffect(() => {
     const ul = linksRef.current;
-    if (!ul) return;
-    const hl = ul.querySelector<HTMLElement>(".bar-hl");
-    const place = () => {
-      const a = active ? ul.querySelector<HTMLElement>(`a[data-id="${active}"]`) : null;
-      if (!hl) return;
+    const hl = ul?.querySelector<HTMLElement>(".bar-hl");
+    if (!ul || !hl) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let shown = false;
+    let lastL = 0;
+    let settle = 0;
+    const tab = (id: string | null) =>
+      id ? ul.querySelector<HTMLElement>(`a[data-id="${id}"]`) : null;
+    const moveTo = (a: HTMLElement | null) => {
       if (!a || ul.offsetParent === null) {
-        hl.style.setProperty("--hl-o", "0");
+        hl.style.opacity = "0";
+        shown = false;
         return;
       }
-      hl.style.setProperty("--hl-x", `${a.offsetLeft}px`);
-      hl.style.setProperty("--hl-w", `${a.offsetWidth}px`);
-      hl.style.setProperty("--hl-o", "1");
-      if (!hl.dataset.ready) requestAnimationFrame(() => (hl.dataset.ready = ""));
+      const l = a.offsetLeft;
+      const r = ul.clientWidth - (l + a.offsetWidth);
+      if (!shown || still) {
+        hl.style.transition = "none";
+      } else if (l !== lastL) {
+        const right = l > lastL;
+        const lead = "0.22s", lag = "0.4s";
+        hl.style.transition = [
+          `left ${right ? lag : lead} var(--ease-spring)`,
+          `right ${right ? lead : lag} var(--ease-spring)`,
+          "transform 0.3s var(--ease-spring)",
+          "opacity 0.2s var(--ease)",
+        ].join(", ");
+        hl.dataset.moving = "";
+        clearTimeout(settle);
+        settle = window.setTimeout(() => delete hl.dataset.moving, 160);
+      }
+      hl.style.left = `${l}px`;
+      hl.style.right = `${r}px`;
+      hl.style.opacity = "1";
+      lastL = l;
+      shown = true;
     };
-    place();
-    window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
+    moveTo(tab(active));
+    const over = (e: PointerEvent) => {
+      const a = (e.target as HTMLElement).closest<HTMLElement>("a[data-id]");
+      if (a) moveTo(a);
+    };
+    const leave = () => moveTo(tab(active));
+    const resize = () => {
+      shown = false;
+      moveTo(tab(active));
+    };
+    ul.addEventListener("pointerover", over);
+    ul.addEventListener("pointerleave", leave);
+    window.addEventListener("resize", resize);
+    return () => {
+      ul.removeEventListener("pointerover", over);
+      ul.removeEventListener("pointerleave", leave);
+      window.removeEventListener("resize", resize);
+      clearTimeout(settle);
+    };
   }, [active]);
 
   useEffect(() => {
@@ -219,7 +260,7 @@ export function SiteNav({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube channel (opens in a new tab)"
-                data-tip="YouTube"
+                title="YouTube"
               >
                 <YouTubeIcon />
               </a>

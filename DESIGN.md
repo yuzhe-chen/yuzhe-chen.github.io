@@ -12,17 +12,17 @@ Check every page against `~/Cursor/CLAUDE.md` (the five questions and the vibe-c
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | `--bg` | `#ffffff` | `#000000` | page ground, the bars |
-| `--bg2` | `#f5f5f7` | `#161617` | alternate chapters |
-| `--card` | `#f5f5f7` (white on a grey chapter) | `#1d1d1f` | cards, pager, placeholders |
-| `--fg` | `#1d1d1f` | `#f5f5f7` | text |
-| `--muted` | `#6e6e73` | `#a1a1a6` | secondary text |
-| `--rule` | `#d2d2d7` | `#424245` | hairlines |
+| `--bg2` | `#f3f6f2` | `#141814` | alternate chapters (the greys lean faintly green, toward the accent) |
+| `--card` | `#f3f6f2` (white on a grey chapter) | `#1b201b` | cards, pager, placeholders |
+| `--fg` | `#1c1f1c` | `#f3f6f2` | text |
+| `--muted` | `#6b7069` | `#9fa69d` | secondary text (5.1:1 on white) |
+| `--rule` | `#d2d8d0` | `#3f463e` | hairlines |
 | `--link` | `#275e1c` | `#7cc26a` | links |
 | `--btn` | `#275e1c` | `#2f7023` | the one accent, Langley green: buttons, the timeline's dots, focus rings. White on it is 7.8:1 (6.1:1 in dark) |
 | `--ink-dark`, `--ink-light` | `#1d1d1f`, `#f5f5f7` | | text on a project card's own colour |
 | `--on-accent` | `#ffffff` | | text on the green |
 
-The performances chapter (`.ch-dark`) is always dark, whichever theme is chosen.
+The performances chapter is a grey chapter like the others (owner, 2026-12-22: the black band was too bold in light mode). `.ch-dark` is now used only for a project page's Screens.
 
 **Project cards take their screenshot's colour.** `lib/tints.ts` reads each project's first screenshot at build
 time and averages its lower 42% (the part that fades into the card). The card's ground is that colour, nudged
@@ -31,7 +31,9 @@ screenshot brings its own colour. Without the image library the card keeps `--ca
 
 ## Type
 
-One family: the system's SF Pro (Inter where SF is missing). Eight sizes, each with one job:
+Two families. Headings (page titles, chapter headings, card and row names, the years, the greeting) are set in
+**Newsreader**, a serif, weight 500 (the greeting 400); everything else is the system's SF Pro (Inter where SF is
+missing). Both are served from this site, never from Google at load time. Eight sizes, each with one job:
 
 | Token | Size | Job |
 |---|---|---|
@@ -59,8 +61,11 @@ Text is never shrunk to fit; layout gives way.
 Things move only in answer to the hand, never on their own or on scroll. Two curves: `--ease` for things that
 open and close, `--ease-spring` (a small overshoot) for hover, press and the tab highlight; `--dur` (0.3s) is the
 usual length. All of it is off under reduced motion.
-- The current tab's highlight glides between tabs.
-- Icon buttons grow a little on hover and show their name under them.
+- The tab highlight follows the pointer along the bar and returns to the current tab when it leaves; its leading
+  edge moves first and it squeezes a little in flight.
+- Icon buttons grow a little on hover; their name is the browser's own tooltip.
+- An etymology line pops up a bubble with the word's journey; it stays until a click elsewhere, Escape or a scroll,
+  then floats away. No timer.
 - Buttons give a little when pressed.
 - The theme button turns between a moon and a sun, and the new theme washes out from it in a circle (the
   browser's page transition; browsers without it switch at once).
@@ -83,6 +88,9 @@ claims that are not in the project itself; real counts only. Labels are plain ve
 The status of a project is shown only when it is not yet open to everyone.
 
 ## Kept on purpose (owner's choices)
+
+Photographs (the owner's own, in `public/photos/`, no captions) sit between chapters: one wide one at the end of
+Activities, Awards and Projects, an upright pair at the end of Venues, and the canal at the end of Languages.
 
 The greeting above the biography, the etymology line under each heading (pressing it opens the word's journey to
 English, from `trails` in `lib/etymology.ts`), and the turning project gallery. Sections no longer fade in on

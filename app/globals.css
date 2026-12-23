@@ -10,11 +10,11 @@
 /* ---- tokens ------------------------------------------------------------ */
 :root {
   --bg: #ffffff;
-  --bg2: #f5f5f7;
-  --card: #f5f5f7;
-  --fg: #1d1d1f;
-  --muted: #6e6e73;
-  --rule: #d2d2d7;
+  --bg2: #f3f6f2;
+  --card: #f3f6f2;
+  --fg: #1c1f1c;
+  --muted: #6b7069;
+  --rule: #d2d8d0;
   --link: #275e1c;
   --btn: #275e1c;
   --btn-hover: #2f6f22;
@@ -57,11 +57,11 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #000000;
-    --bg2: #161617;
-    --card: #1d1d1f;
-    --fg: #f5f5f7;
-    --muted: #a1a1a6;
-    --rule: #424245;
+    --bg2: #141814;
+    --card: #1b201b;
+    --fg: #f3f6f2;
+    --muted: #9fa69d;
+    --rule: #3f463e;
     --link: #7cc26a;
   --btn: #2f7023;
   --btn-hover: #377f29;
@@ -71,11 +71,11 @@
 }
 :root[data-theme="dark"] {
   --bg: #000000;
-  --bg2: #161617;
-  --card: #1d1d1f;
-  --fg: #f5f5f7;
-  --muted: #a1a1a6;
-  --rule: #424245;
+  --bg2: #141814;
+  --card: #1b201b;
+  --fg: #f3f6f2;
+  --muted: #9fa69d;
+  --rule: #3f463e;
   --link: #7cc26a;
   --btn: #2f7023;
   --btn-hover: #377f29;
@@ -127,31 +127,38 @@ a {
 }
 
 /* ---- type -------------------------------------------------------------- */
-.t-hero,
-.t-h2,
-.t-h3,
 .t-lead {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter),
     "Helvetica Neue", Arial, sans-serif;
   margin: 0;
 }
+/* Headings are set in the serif (Newsreader, self-hosted at build time); everything
+   else stays in the sans. */
+.t-hero,
+.t-h2,
+.t-h3,
+.year-n,
+.row-n {
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  margin: 0;
+}
 .t-hero {
   font-size: var(--t-hero);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.02;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.025em;
 }
 .t-h2 {
   font-size: var(--t-h2);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.06;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 .t-h3 {
   font-size: var(--t-h3);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.14;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
 }
 .t-lead {
   font-size: var(--t-lead);
@@ -196,15 +203,39 @@ a {
   color: var(--fg);
   text-decoration-color: var(--muted);
 }
-.trail-wrap {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition: grid-template-rows 0.36s var(--ease), opacity 0.25s var(--ease);
+/* The bubble with a word's journey: it pops up under its line and floats away on close. */
+.etym-item {
+  position: relative;
 }
-.trail-wrap[data-open] {
-  grid-template-rows: 1fr;
-  opacity: 1;
+.etym-pop {
+  position: absolute;
+  top: calc(100% + var(--sp-1));
+  left: 0;
+  z-index: 30;
+  width: max-content;
+  max-width: min(720px, calc(100vw - 2 * var(--sp-3)));
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-img);
+  background: var(--bg);
+  transform-origin: 24px 0;
+  animation: pop-in var(--dur) var(--ease-spring);
+}
+.etym-pop.is-out {
+  animation: float-away 0.45s var(--ease) forwards;
+  pointer-events: none;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.94);
+  }
+}
+@keyframes float-away {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
 }
 /* The steps run along a line, joined by a hairline; a narrow screen wraps them. */
 .trail {
@@ -217,16 +248,6 @@ a {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-.trail::before {
-  content: "";
-  flex-basis: 100%;
-  height: var(--sp-1);
-}
-.trail::after {
-  content: "";
-  flex-basis: 100%;
-  height: var(--sp-1);
 }
 .step {
   display: inline-flex;
@@ -252,14 +273,8 @@ a {
   .trail {
     flex-direction: column;
     align-items: flex-start;
-    margin-top: var(--sp-1);
-    margin-bottom: var(--sp-1);
     padding-left: var(--sp-2);
     border-left: 1px solid var(--rule);
-  }
-  .trail::before,
-  .trail::after {
-    display: none;
   }
   .step:not(:last-child)::after {
     display: none;
@@ -275,18 +290,20 @@ a {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .trail-wrap,
   .etym-btn,
-  .bar-hl[data-ready],
   .ibtn svg,
-  .ibtn[data-tip]::after,
   .tt-disc,
   .tt-shadow,
   .tt-rays {
     transition: none;
   }
-  .swap {
+  .swap,
+  .etym-pop {
     animation: none;
+  }
+  /* Still ends, so the bubble is taken away; it just doesn't move. */
+  .etym-pop.is-out {
+    animation: float-away 1ms forwards;
   }
   .btn:active,
   .ibtn:active {
@@ -326,7 +343,7 @@ a {
 }
 :root[data-theme="dark"] .ch-b,
 :root:not([data-theme="light"]) .ch-b {
-  --card: #1d1d1f;
+  --card: #1b201b;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) .ch-b {
@@ -340,10 +357,10 @@ a {
 .ch-dark {
   --bg: #000000;
   --bg2: #000000;
-  --card: #1d1d1f;
-  --fg: #f5f5f7;
-  --muted: #a1a1a6;
-  --rule: #424245;
+  --card: #1b201b;
+  --fg: #f3f6f2;
+  --muted: #9fa69d;
+  --rule: #3f463e;
   --link: #7cc26a;
   --btn: #2f7023;
   --btn-hover: #377f29;
@@ -415,22 +432,22 @@ a {
   color: var(--muted);
   transition: color 0.2s var(--ease);
 }
-/* The current tab's highlight: one shape that glides to whichever tab is current. */
+/* The highlight under the tab the pointer is on, or else the current one. Its edges and
+   its squeeze are set from the nav (components/site-nav.tsx). */
 .bar-hl {
   position: absolute;
   top: 50%;
   left: 0;
+  right: 100%;
   height: 32px;
-  width: var(--hl-w, 0);
   border-radius: var(--r-pill);
   background: color-mix(in srgb, var(--fg) 8%, transparent);
-  opacity: var(--hl-o, 0);
-  transform: translate(var(--hl-x, 0), -50%);
+  opacity: 0;
+  transform: translateY(-50%);
   pointer-events: none;
 }
-.bar-hl[data-ready] {
-  transition: transform var(--dur) var(--ease-spring), width var(--dur) var(--ease-spring),
-    opacity 0.2s var(--ease);
+.bar-hl[data-moving] {
+  transform: translateY(-50%) scaleY(0.84);
 }
 .bar-links a:hover,
 .bar-links a[aria-current="true"] {
@@ -463,37 +480,9 @@ a {
   height: 20px;
   transition: transform var(--dur) var(--ease-spring);
 }
-/* An icon button's name, under it on hover: it fades in and rises into place. */
-.ibtn[data-tip] {
-  position: relative;
-}
-.ibtn[data-tip]::after {
-  content: attr(data-tip);
-  position: absolute;
-  top: calc(100% + var(--sp-1));
-  left: 50%;
-  padding: 2px var(--sp-1);
-  border-radius: var(--r-pill);
-  background: var(--fg);
-  color: var(--bg);
-  font-size: var(--t-cap);
-  white-space: nowrap;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, -4px);
-  /* Leaving: gone at once, so nothing lingers over the page. Arriving: see :hover. */
-  transition: none;
-  pointer-events: none;
-}
 @media (hover: hover) {
   .ibtn:hover svg {
     transform: scale(1.12);
-  }
-  .ibtn[data-tip]:hover::after {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, 0);
-    transition: opacity 0.2s var(--ease), transform var(--dur) var(--ease-spring);
   }
 }
 /* Pressing a button gives a little and springs back. */
@@ -733,9 +722,10 @@ a {
 }
 .bio-name {
   margin: 0 0 var(--sp-2);
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
   font-size: var(--t-h2);
   font-weight: 400;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   line-height: 1.06;
   /* very slightly softer than the body black */
   color: color-mix(in srgb, var(--fg) 86%, var(--bg));
@@ -960,8 +950,8 @@ a {
 .year-n {
   margin: 0;
   font-size: var(--t-h3);
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
 }
 .year ul {
@@ -1004,8 +994,8 @@ a {
 }
 .row-n {
   font-size: var(--t-lead);
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 .row-m {
   color: var(--muted);
@@ -1114,6 +1104,18 @@ a {
   height: auto;
   aspect-ratio: 16 / 7;
   object-fit: cover;
+}
+/* Two upright photographs side by side, each with its own corners. */
+.photo-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+  border-radius: 0;
+  background: none;
+}
+.photo-pair img {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--r-card);
 }
 
 /* ---- performances: two across ------------------------------------------ */

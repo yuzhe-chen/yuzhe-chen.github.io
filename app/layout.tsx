@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
 import { profile } from "@/lib/content";
 import "./globals.css";
 
@@ -8,6 +8,14 @@ import "./globals.css";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+});
+
+// The headings' serif. Downloaded at build time and served from this site, so
+// nothing is fetched from Google when a page loads (the site has to work in China).
+const serif = Newsreader({
+  variable: "--font-serif",
+  subsets: ["latin", "latin-ext"],
+  axes: ["opsz"],
 });
 
 // Just the name, as it's headed on the page itself. This is also the line
@@ -82,7 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       // it to jump to the top first, as it did before.
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${inter.variable} h-full`}
+      className={`${inter.variable} ${serif.variable} h-full`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: INIT }} />
