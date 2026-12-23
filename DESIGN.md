@@ -102,10 +102,8 @@ The project gallery: the middle card is exactly as wide as every other section's
 is the project's most characteristic picture as its own site shows it (`feature` in lib/projects.ts, files in
 `public/projects/feature`; owner's choice, 2026-12-22): Trajan's Column's hero photo, Canere's Tiber at dusk, the
 Plaza de España behind Profe's Spanish translator, the inside of a piano for Mazurka, Departed's timeline, the
-Great Falls for Due Process. On hover the current screenshot comes up over it. On the Projects page the row being read (the one the floating
-list marks) shows its screenshot in its tinted panel and the others show their pictures, a cross-fade as it changes;
-pointing at a row shows its screenshot too, and under reduced motion every row shows only its screenshot (owner,
-2026-12-23). Rows are `--sp-5` apart (`--sp-6` when stacked on a phone). The top of a project's own page shows only its
+Great Falls for Due Process. On hover the current screenshot comes up over it. The Projects page's rows show only the screenshot in its tinted panel, with no
+swap as it scrolls (owner, 2026-12-23: too much motion). Rows are `--sp-5` apart (`--sp-6` when stacked on a phone). The top of a project's own page shows only its
 screenshot. Credits for other people's photos sit under its Screens ("Gallery picture: ...").
 
 Project names: wherever a project is named as a heading (gallery cards, Projects page rows, the project's own page),

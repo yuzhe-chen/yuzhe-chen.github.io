@@ -1641,35 +1641,8 @@ video.vid-stream {
   border-radius: var(--r-img);
   transition: transform var(--dur) var(--ease-spring);
 }
-.work-pic {
-  position: relative;
-  overflow: hidden;
-}
-.work-pic .work-feature {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 0;
-  transition: opacity 0.4s var(--ease);
-}
-/* the row being read (the one the floating list marks) shows its screenshot; so does a
-   row pointed at. Under reduced motion every row shows only its screenshot. */
-.work-row.is-focus .work-feature {
-  opacity: 0;
-}
 @media (hover: hover) {
-  .work-pic:hover .work-feature {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .work-pic .work-feature {
-    display: none;
-  }
-}
-@media (hover: hover) {
-  .work-pic:hover img:not(.work-feature) {
+  .work-pic:hover img {
     transform: scale(1.02);
   }
 }
