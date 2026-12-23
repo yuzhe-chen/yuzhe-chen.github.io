@@ -19,8 +19,6 @@
   --btn-hover: #2f6f22;
   --bar-rule: rgba(0, 0, 0, 0.1);
   --scrim: rgba(0, 0, 0, 0.4);
-  /* the flat shade over a gallery screenshot, so its white name reads */
-  --shade: rgba(0, 0, 0, 0.55);
   /* text on a project card's own colour (lib/tints.ts), and on the green button */
   --ink-dark: #1d1d1f;
   --ink-light: #f5f5f7;
@@ -518,54 +516,6 @@ a {
   text-decoration: none;
 }
 
-/* the page's own bar, under the global one */
-.local {
-  position: sticky;
-  top: var(--nav-h);
-  z-index: 40;
-  background: var(--bg);
-  border-bottom: 1px solid var(--bar-rule);
-}
-.local-in {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-3);
-  height: 52px;
-  max-width: 1080px;
-  margin-inline: auto;
-  padding-inline: var(--sp-3);
-}
-.local-title {
-  margin: 0;
-  font-size: var(--t-body);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.local-right {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-}
-.local-links {
-  display: none;
-  gap: var(--sp-3);
-}
-.local-links a {
-  font-size: var(--t-small);
-  text-decoration: none;
-  color: var(--muted);
-}
-.local-links a:hover {
-  color: var(--fg);
-}
-@media (min-width: 700px) {
-  .local-links {
-    display: flex;
-  }
-}
-
 /* ---- buttons and links ------------------------------------------------ */
 .btn,
 .btn-ghost {
@@ -879,7 +829,7 @@ a {
 }
 .year-n {
   margin: 0;
-  font-size: var(--t-body);
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .year ul {
@@ -900,7 +850,8 @@ a {
 }
 @media (min-width: 900px) {
   .year {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    /* the year in the title style takes the room it needs, on one line */
+    grid-template-columns: minmax(max-content, 4fr) minmax(0, 8fr);
     gap: var(--sp-4);
   }
 }
@@ -990,52 +941,53 @@ a {
     justify-self: end;
   }
 }
-.photo-break {
-  margin-top: var(--chapter);
-  border-radius: var(--r-card);
-  overflow: hidden;
-  background: var(--bg2);
-}
-.photo-break img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 7;
-  object-fit: cover;
-}
-/* Photographs: 4:3 tiles, three across (two on a phone), the first across two. */
-.shots-grid {
+/* His photographs as small 4:3 tiles: two across under the portrait, a row of four at
+   the end of the page (two across on a phone). */
+.photo-tiles {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--sp-3);
+  gap: var(--sp-2);
 }
-@media (min-width: 760px) {
-  .shots-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-.shots-grid img {
+.photo-tiles img {
   width: 100%;
-  height: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: var(--r-img);
 }
-/* Two tiles wide and one high, so its row stays even. */
-.shots-grid .shot-wide {
-  grid-column: span 2;
-  aspect-ratio: 8 / 3;
+.bio-tiles {
+  margin-top: var(--sp-2);
 }
-/* Two upright photographs side by side, each with its own corners. */
-.photo-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--sp-3);
-  border-radius: 0;
-  background: none;
+.photo-row {
+  margin-top: var(--sp-5);
 }
-.photo-pair img {
-  aspect-ratio: 3 / 4;
-  border-radius: var(--r-card);
+@media (min-width: 760px) {
+  .photo-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+/* A page's title with a photograph beside it, on a wide screen only (on a phone it
+   would only push the page down). */
+.page-head-pic {
+  display: none;
+}
+@media (min-width: 900px) {
+  .page-head-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+    gap: var(--sp-5);
+    align-items: center;
+  }
+  .page-head-pic {
+    display: block;
+  }
+  .page-head-pic img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--r-card);
+  }
 }
 
 /* ---- performances: two across ------------------------------------------ */
@@ -1157,7 +1109,7 @@ video.vid-stream {
   z-index: 1;
   pointer-events: none;
 }
-/* A card is the screenshot, centred, under a flat shade, with the project's name on it. */
+/* A card is the screenshot, centred, with the project's name on it. */
 .wheel-img {
   position: absolute;
   inset: 0;
@@ -1168,20 +1120,42 @@ video.vid-stream {
   object-fit: cover;
   object-position: center;
 }
-.wheel-img::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--shade);
+/* Darker, not greyer: the picture itself is dimmed and its colour turned up a little, so
+   it keeps its hues under the white name. */
+.wheel-img img {
+  filter: brightness(0.4) saturate(1.4);
 }
+/* The name sits in the lower left corner; the project's line comes in under it on hover. */
 .wheel-name {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
+  left: 0;
+  right: 0;
+  bottom: 0;
   padding: var(--sp-4);
   color: var(--on-accent);
-  text-align: center;
+}
+.wheel-blurb {
+  max-width: 36ch;
+  margin: var(--sp-1) 0 0;
+  opacity: 0;
+  transform: translateY(var(--sp-1));
+  transition: opacity 0.25s var(--ease), transform var(--dur) var(--ease-spring);
+}
+.wheel-card[data-pos="0"]:hover .wheel-blurb,
+.wheel-card[data-pos="0"]:focus-within .wheel-blurb {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .wheel-card[data-pos="0"] .wheel-blurb {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wheel-blurb {
+    transition: none;
+  }
 }
 .wheel-go {
   display: flex;
@@ -1259,6 +1233,60 @@ video.vid-stream {
 }
 
 /* ---- project cards and pages ------------------------------------------ */
+/* The Projects page's list of projects: beside the rows on a wide screen, in view as the
+   page scrolls, the current one under a soft highlight that glides (components/project-index). */
+.work-index {
+  display: none;
+}
+@media (min-width: 1150px) {
+  .work-layout {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: var(--sp-5);
+  }
+  .work-index {
+    display: block;
+    position: sticky;
+    top: calc(var(--nav-h) + var(--sp-5));
+    align-self: start;
+  }
+}
+.work-index ul {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.work-index a {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: var(--sp-1) var(--sp-2);
+  color: var(--muted);
+  font-size: var(--t-small);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+.work-index a:hover,
+.work-index a[aria-current="true"] {
+  color: var(--fg);
+}
+.idx-hl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  transition: top var(--dur) var(--ease-spring), height var(--dur) var(--ease-spring);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .idx-hl {
+    transition: none;
+  }
+}
 /* The Projects page: one row per project, the words on the left and the picture on the
    right, a chapter's space between them. */
 .work {

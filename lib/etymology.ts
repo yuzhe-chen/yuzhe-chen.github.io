@@ -47,9 +47,6 @@ export const etymologies: Record<string, Etymology[]> = {
   error: [
     ["Latin ", { t: "errō, errāre, errāvī, errātum" }, ", “to wander”"],
   ],
-  photographs: [
-    ["Greek ", { t: "phôs, phōtós, n." }, ", “light” + ", { t: "gráphō" }, ", “to scratch, to write”"],
-  ],
   languages: [
     ["Latin ", { t: "lingua, linguae, f." }, ", “tongue”"],
   ],
@@ -118,13 +115,6 @@ export const trails: Record<keyof typeof etymologies, Step[][]> = {
       { lang: "Old French", word: "venue", gloss: "a coming" },
       { lang: "Middle English", word: "venu" },
       { lang: "English", word: "venue" },
-    ],
-  ],
-  photographs: [
-    [
-      { lang: "Ancient Greek", word: "φωτο-", gloss: "light" },
-      { lang: "Ancient Greek", word: "-γράφος", gloss: "that writes" },
-      { lang: "English", word: "photograph" },
     ],
   ],
   error: [

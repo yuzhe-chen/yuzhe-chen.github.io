@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projectBySlug, projects } from "@/lib/projects";
 import { SiteNav } from "@/components/site-nav";
-import { LocalNav } from "@/components/local-nav";
 import { Img } from "@/components/img";
 import { OneVideo } from "@/components/video-grid";
 import { navFromElsewhere } from "@/lib/nav";
@@ -54,16 +53,6 @@ export default async function ProjectPage({
     <>
       <div id="top" aria-hidden />
       <SiteNav items={navFromElsewhere} name={profile.shortName} current="projects" />
-      <LocalNav
-        title={p.title}
-        anchors={[
-          { href: "#overview", label: "Overview" },
-          { href: "#history", label: "History" },
-          ...(p.video ? [{ href: "#video", label: "Video" }] : []),
-          { href: "#screens", label: "Screens" },
-        ]}
-        action={site ? { href: site.href, label: site.label, external: true } : undefined}
-      />
 
       <main>
         <section className="pp-hero" aria-labelledby="pp-title">

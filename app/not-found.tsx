@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { profile } from "@/lib/content";
 import { SiteNav } from "@/components/site-nav";
+import { Photo } from "@/components/photo";
 import { Etym } from "@/components/etym";
 import { navFromElsewhere } from "@/lib/nav";
 
@@ -17,7 +18,8 @@ export default function NotFound() {
       <SiteNav items={navFromElsewhere} name={profile.shortName} />
       <main>
         <section className="page-head" aria-labelledby="nf-title">
-          <div className="wrap">
+          <div className="wrap page-head-in">
+            <div>
             <h1 id="nf-title" className="t-title">
               Error 404
             </h1>
@@ -30,6 +32,10 @@ export default function NotFound() {
                 Go to the home page
               </Link>
             </p>
+            </div>
+            <div className="page-head-pic">
+              <Photo name="road" alt="A road at dusk under a pale sky, bare trees along one side" sizes="(min-width: 900px) 420px, 0px" />
+            </div>
           </div>
         </section>
       </main>

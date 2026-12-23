@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { allPerformances, profile } from "@/lib/content";
 import { SiteNav } from "@/components/site-nav";
+import { Photo } from "@/components/photo";
 import { Etym } from "@/components/etym";
 import { StreamGrid } from "@/components/stream-grid";
 import { navFromElsewhere } from "@/lib/nav";
@@ -22,11 +23,16 @@ export default function PerformancesPage() {
       <SiteNav items={navFromElsewhere} name={profile.shortName} current="performances" />
       <main>
         <section className="page-head" aria-labelledby="performances-title">
-          <div className="wrap">
+          <div className="wrap page-head-in">
+            <div>
             <h1 id="performances-title" className="t-title">
               Performances
             </h1>
             <Etym k="performances" />
+            </div>
+            <div className="page-head-pic">
+              <Photo name="river" alt="A river at sunset, with trees and buildings in silhouette" sizes="(min-width: 900px) 420px, 0px" />
+            </div>
           </div>
         </section>
         <section className="ch" style={{ paddingTop: 0 }} aria-labelledby="performances-title">

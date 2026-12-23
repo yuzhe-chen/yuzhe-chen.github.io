@@ -3,7 +3,9 @@ import { profile } from "@/lib/content";
 import { projects } from "@/lib/projects";
 import { tintsFor } from "@/lib/tints";
 import { WorkRow } from "@/components/project-parts";
+import { ProjectIndex } from "@/components/project-index";
 import { SiteNav } from "@/components/site-nav";
+import { Photo } from "@/components/photo";
 import { Etym } from "@/components/etym";
 import { navFromElsewhere } from "@/lib/nav";
 
@@ -22,16 +24,22 @@ export default async function ProjectsPage() {
 
       <main>
         <section className="page-head" aria-labelledby="projects-title">
-          <div className="wrap">
+          <div className="wrap page-head-in">
+            <div>
             <h1 id="projects-title" className="t-title">
               Projects
             </h1>
             <Etym k="projects" />
+            </div>
+            <div className="page-head-pic">
+              <Photo name="rotunda" alt="A domed rotunda and colonnade reflected in a lagoon, with geese on the water" sizes="(min-width: 900px) 420px, 0px" />
+            </div>
           </div>
         </section>
 
         <section className="ch" style={{ paddingTop: 0 }} aria-labelledby="projects-title">
-          <div className="wrap">
+          <div className="wrap work-layout">
+            <ProjectIndex items={projects.map((p) => ({ slug: p.slug, title: p.title }))} />
             <ul className="work">
               {projects.map((p) => (
                 <WorkRow key={p.slug} p={p} tint={tints[p.slug]} />

@@ -12,6 +12,7 @@ import {
 import { SiteNav } from "@/components/site-nav";
 import { VideoGrid } from "@/components/video-grid";
 import { Img } from "@/components/img";
+import { Photo } from "@/components/photo";
 import { Etym } from "@/components/etym";
 import { LanguageList } from "@/components/language-list";
 import { Greeting } from "@/components/greeting";
@@ -90,6 +91,12 @@ export default async function Home() {
                       />
                     </figure>
                   )}
+                  <div className="photo-tiles bio-tiles">
+                    <Photo name="peak" alt="A snow-covered peak catching the light above dark hills and spruce forest" />
+                    <Photo name="coast" alt="Green clifftops above a turquoise cove and the open ocean" />
+                    <Photo name="cliffs" alt="A town on green clifftops high above the sea" />
+                    <Photo name="clouds" alt="A grassy ridge above a sea of clouds" />
+                  </div>
                 </div>
                 <div className="bio-copy">
                   {bio.map((p, i) => (
@@ -120,12 +127,6 @@ export default async function Home() {
                 activities={activities}
                 photos={["/hero-bridge", "/hero-houses"]}
               />
-              <div className="photo-break">
-                <Photo
-                  name="peak"
-                  alt="A snow-covered peak catching the light above dark hills and spruce forest"
-                />
-              </div>
             </div>
           </section>
         )}
@@ -152,18 +153,6 @@ export default async function Home() {
             </div>
             <div className="wrap">
               <VideoGrid videos={videos} />
-              <div className="photo-break photo-pair">
-                <Photo
-                  name="river"
-                  alt="A river at sunset, with trees and buildings in silhouette"
-                  tall
-                />
-                <Photo
-                  name="road"
-                  alt="A road at dusk under a pale sky, bare trees along one side"
-                  tall
-                />
-              </div>
             </div>
           </section>
         )}
@@ -180,7 +169,7 @@ export default async function Home() {
               <ol className="years">
                 {awardRecord.map((g) => (
                   <li key={g.year} className="year">
-                    <h3 className="year-n">{g.year}</h3>
+                    <h3 className="year-n t-title">{g.year}</h3>
                     <ul>
                       {g.items.map((item, i) => (
                         <li
@@ -199,12 +188,6 @@ export default async function Home() {
                   </li>
                 ))}
               </ol>
-              <div className="photo-break">
-                <Photo
-                  name="rooftops"
-                  alt="Red-roofed houses climbing a hill above a wide river"
-                />
-              </div>
             </div>
           </section>
         )}
@@ -225,12 +208,6 @@ export default async function Home() {
           </div>
           <ProjectGallery projects={projects} />
           <div className="wrap">
-            <div className="photo-break">
-              <Photo
-                name="coast"
-                alt="Green clifftops above a turquoise cove and the open ocean"
-              />
-            </div>
           </div>
         </section>
 
@@ -269,41 +246,6 @@ export default async function Home() {
           </section>
         )}
 
-        <section
-          id="photographs"
-          className="ch"
-          aria-labelledby="photographs-h"
-        >
-          <div className="wrap">
-            <div className="ch-head">
-              <h2 id="photographs-h" className="t-title">
-                Photographs
-              </h2>
-              <Etym k="photographs" />
-            </div>
-            <div className="shots-grid">
-              <Photo
-                name="cliffs"
-                alt="A town on green clifftops high above the sea"
-                wide
-              />
-              <Photo name="clouds" alt="A grassy ridge above a sea of clouds" />
-              <Photo
-                name="rotunda"
-                alt="A domed rotunda and colonnade reflected in a lagoon, with geese on the water"
-              />
-              <Photo
-                name="wires"
-                alt="Power lines against a clear evening sky, trees in silhouette"
-              />
-              <Photo
-                name="gull"
-                alt="A gull spreading its wings on a wooden railing at a marina"
-              />
-            </div>
-          </div>
-        </section>
-
         {languages.length > 0 && (
           <section
             id="languages"
@@ -312,13 +254,11 @@ export default async function Home() {
           >
             <div className="wrap">
               <LanguageList />
-              <div className="photo-break">
-                <Img
-                  src="/hero-canal-1400.webp"
-                  alt="A tree-lined canal with moored boats and parked bicycles along the quay"
-                  width={1400}
-                  height={1050}
-                />
+              <div className="photo-tiles photo-row">
+                <Photo name="canal" alt="A tree-lined canal with moored boats and parked bicycles along the quay" />
+                <Photo name="rooftops" alt="Red-roofed houses climbing a hill above a wide river" />
+                <Photo name="gull" alt="A gull spreading its wings on a wooden railing at a marina" />
+                <Photo name="wires" alt="Power lines against a clear evening sky, trees in silhouette" />
               </div>
             </div>
           </section>
@@ -335,43 +275,5 @@ export default async function Home() {
         )}
       </main>
     </>
-  );
-}
-
-/**
- * One of his photographs. Between chapters a wide one spans the column and a tall pair sits
- * side by side; in Photographs they are 4:3 tiles, the first (`wide`) across two columns.
- */
-function Photo({
-  name,
-  alt,
-  tall,
-  wide,
-}: {
-  name: string;
-  alt: string;
-  tall?: boolean;
-  wide?: boolean;
-}) {
-  const tile =
-    !tall &&
-    (wide !== undefined ||
-      ["clouds", "rotunda", "wires", "gull"].includes(name));
-  return (
-    <Img
-      src={`/photos/${name}-1600.webp`}
-      srcSet={`/photos/${name}-800.webp 800w, /photos/${name}-1600.webp 1600w`}
-      sizes={
-        tall
-          ? "(min-width: 1180px) 530px, 50vw"
-          : tile && !wide
-            ? "(min-width: 1180px) 360px, 50vw"
-            : "(min-width: 1180px) 1080px, 100vw"
-      }
-      alt={alt}
-      width={tall ? 1200 : tile ? 1600 : 1600}
-      height={tall ? 1600 : tile ? 1200 : 700}
-      className={wide ? "shot-wide" : undefined}
-    />
   );
 }

@@ -131,7 +131,10 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                   loading={i < 3 ? "eager" : "lazy"}
                 />
               </div>
-              <h3 className="wheel-name t-title">{p.title}</h3>
+              <div className="wheel-name">
+                <h3 className="t-title">{p.title}</h3>
+                <p className="wheel-blurb">{p.tagline}</p>
+              </div>
             </article>
           );
         })}

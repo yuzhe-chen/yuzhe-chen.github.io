@@ -86,12 +86,14 @@ The status of a project is shown only when it is not yet open to everyone.
 
 ## Kept on purpose (owner's choices)
 
-Photographs (the owner's own, in `public/photos/`, no captions) sit between chapters: one wide one at the end of
-Activities, Awards and Projects, an upright pair at the end of Performances, his Kennedy Center beside the Venues list, and the canal at the end of
-Languages. The Photographs chapter (before Languages) holds the rest as 4:3 tiles, the first two tiles wide.
+Photographs (the owner's own, in `public/photos/`, no captions) sit beside things rather than between them, so
+they add no scrolling (owner, 2026-12-22: no photo bands, no section of their own): four small tiles under the
+portrait in Biography, two in the Activities puzzle, his Kennedy Center beside Venues, a row of four at the end of
+Languages, and one beside the title of the Projects, Performances and 404 pages (wide screens only).
 
-The project gallery: each card is the screenshot, centred, under a flat shade (`--shade`), with the name in white in
-the title style; one Read more button under the wheel. No fades, no subtitles.
+The project gallery: each card is the screenshot, darkened without losing its colour (brightness 0.4, saturation
+1.4), with the name in white in the title style in the lower left corner; the project's line comes in under it on
+hover. One Read more button under the wheel. No fades.
 
 The greeting above the biography, the etymology line under each heading (pressing it opens the word's journey to
 English, from `trails` in `lib/etymology.ts`), and the turning project gallery. Sections no longer fade in on
