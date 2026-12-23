@@ -141,5 +141,6 @@ the typed name returns. Centred on the bar, 3px lower, so its n sits on the type
 Under reduced motion it appears at once.
 
 The greeting above the biography, the etymology line under each heading (pressing it opens the word's journey to
-English, from `trails` in `lib/etymology.ts`), and the turning project gallery. Sections no longer fade in on
+English, from `trails` in `lib/etymology.ts`, its steps oldest first and joined by ">", the historical linguists'
+sign for "became"; never dashes or arrows), and the turning project gallery. Sections no longer fade in on
 scroll (owner, 2026-12-22): everything is there when the page loads.

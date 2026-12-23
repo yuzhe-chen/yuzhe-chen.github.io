@@ -204,12 +204,12 @@ a {
     transform: translateY(-12px);
   }
 }
-/* The steps run along a line, joined by a hairline; a narrow screen wraps them. */
+/* The steps run along a line, oldest first; a narrow screen wraps them. */
 .trail {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  row-gap: var(--sp-1);
+  gap: var(--sp-1) var(--sp-2);
   min-height: 0;
   overflow: hidden;
   margin: 0;
@@ -222,29 +222,20 @@ a {
   align-items: baseline;
   column-gap: var(--sp-1);
 }
-/* The hairline ends each step that has a next one, so a wrapped line ends on the line
-   and the next starts with a word. */
-.step:not(:last-child)::after {
-  content: "";
-  align-self: center;
-  width: var(--sp-3);
-  height: 1px;
-  margin: 0 var(--sp-1);
-  background: var(--muted);
+/* Each later step starts with ">", the historical linguists' sign for "became", so a
+   wrapped line starts with the sign and its word together. */
+.step:not(:first-child)::before {
+  content: ">";
+  color: var(--muted);
 }
 .step-word {
   color: var(--fg);
 }
-/* On a phone the steps run down a hairline instead of across. */
+/* On a phone the steps run down the bubble, one to a line. */
 @media (max-width: 699px) {
   .trail {
     flex-direction: column;
     align-items: flex-start;
-    padding-left: var(--sp-2);
-    border-left: 1px solid var(--rule);
-  }
-  .step:not(:last-child)::after {
-    display: none;
   }
 }
 /* Translate's swap: the new words come in softly. */
