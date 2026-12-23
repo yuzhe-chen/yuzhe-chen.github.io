@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore, type MouseEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { links } from "@/lib/content";
 import type { NavItem } from "@/lib/nav";
 import { SearchButton, SearchOverlay } from "@/components/site-search";
@@ -24,7 +24,7 @@ const readThemeOnServer = () => "system";
 
 function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, readTheme, readThemeOnServer);
-  const flip = () => {
+  const flip = (e: MouseEvent<HTMLButtonElement>) => {
     const root = document.documentElement;
     const attr = root.getAttribute("data-theme");
     const isDark =
@@ -32,46 +32,59 @@ function ThemeToggle() {
       (attr === null &&
         window.matchMedia("(prefers-color-scheme: dark)").matches);
     const next = isDark ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      // Private browsing: the toggle still works for this visit.
+    const apply = () => {
+      root.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        // Private browsing: the toggle still works for this visit.
+      }
+      listeners.forEach((l) => l());
+    };
+    // The wash: the new theme opens as a circle from this button. Browsers without page
+    // transitions, and visitors who ask for less motion, get the switch at once.
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("startViewTransition" in document)) {
+      apply();
+      return;
     }
-    listeners.forEach((l) => l());
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const t = document.startViewTransition(apply);
+    t.ready.then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+        { duration: 600, easing: "cubic-bezier(0.22, 0.61, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
+      );
+    });
   };
+  const goingTo = theme === "dark" ? "Light mode" : "Dark mode";
   return (
     <button
       type="button"
       className="ibtn"
       onClick={flip}
-      aria-label={
-        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-      }
+      data-tip={goingTo}
+      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
     >
-      <svg
-        className="theme-moon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden
-      >
-        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" />
-      </svg>
-      <svg
-        className="theme-sun"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        aria-hidden
-      >
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
+      {/* A moon in light (the disc with a shadow across it), a sun in dark (the shadow
+          gone, the disc smaller, the rays out). The styles turn one into the other. */}
+      <svg viewBox="0 0 24 24" aria-hidden>
+        <mask id="tt-mask">
+          <rect width="24" height="24" fill="white" />
+          <circle className="tt-shadow" cx="17.5" cy="6.5" r="6.5" fill="black" />
+        </mask>
+        <circle className="tt-disc" cx="12" cy="12" r="8" fill="currentColor" mask="url(#tt-mask)" />
+        <path
+          className="tt-rays"
+          d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
       </svg>
     </button>
   );
@@ -101,6 +114,30 @@ export function SiteNav({
 }) {
   const [active, setActive] = useState<string | null>(current ?? null);
   const [open, setOpen] = useState(false);
+  const linksRef = useRef<HTMLUListElement>(null);
+
+  /* The highlight glides to the current tab: its place and width are set from the tab's
+     own box, so it fits any label. It appears without gliding the first time. */
+  useEffect(() => {
+    const ul = linksRef.current;
+    if (!ul) return;
+    const hl = ul.querySelector<HTMLElement>(".bar-hl");
+    const place = () => {
+      const a = active ? ul.querySelector<HTMLElement>(`a[data-id="${active}"]`) : null;
+      if (!hl) return;
+      if (!a || ul.offsetParent === null) {
+        hl.style.setProperty("--hl-o", "0");
+        return;
+      }
+      hl.style.setProperty("--hl-x", `${a.offsetLeft}px`);
+      hl.style.setProperty("--hl-w", `${a.offsetWidth}px`);
+      hl.style.setProperty("--hl-o", "1");
+      if (!hl.dataset.ready) requestAnimationFrame(() => (hl.dataset.ready = ""));
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [active]);
 
   useEffect(() => {
     if (current) return;
@@ -157,11 +194,13 @@ export function SiteNav({
             {name}
           </Link>
           <nav aria-label="Sections">
-            <ul className="bar-links">
+            <ul className="bar-links" ref={linksRef}>
+              <li className="bar-hl" aria-hidden />
               {items.map((i) => (
                 <li key={i.id}>
                   <Link
                     href={hrefOf(i)}
+                    data-id={i.id}
                     aria-current={active === i.id ? "true" : undefined}
                     onClick={(e) => jump(e, i)}
                   >
@@ -180,6 +219,7 @@ export function SiteNav({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube channel (opens in a new tab)"
+                data-tip="YouTube"
               >
                 <YouTubeIcon />
               </a>

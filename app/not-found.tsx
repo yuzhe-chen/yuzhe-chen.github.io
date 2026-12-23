@@ -18,14 +18,14 @@ export default function NotFound() {
       <main>
         <section className="page-head" aria-labelledby="nf-title">
           <div className="wrap">
-            <h1 id="nf-title" className="t-hero reveal" style={{ ["--d" as string]: "80ms" }}>
+            <h1 id="nf-title" className="t-hero">
               Error 404
             </h1>
             <Etym k="error" />
-            <p className="t-lead reveal" style={{ ["--d" as string]: "160ms" }}>
-              There&rsquo;s no page at this address. In Latin an error is a wandering, so you&rsquo;ve only strayed a little.
+            <p className="t-lead">
+              There&rsquo;s no page at this address. In Latin, an error is a wandering, so you&rsquo;ve only strayed a little.
             </p>
-            <p className="reveal" style={{ ["--d" as string]: "240ms", marginTop: "var(--sp-4)" }}>
+            <p  style={{ marginTop: "var(--sp-4)" }}>
               <Link className="btn" href="/">
                 Go to the home page
               </Link>

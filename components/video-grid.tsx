@@ -16,7 +16,7 @@ export function VideoGrid({ videos }: { videos: Video[] }) {
     <ul className="vgrid">
       {videos.map((v, i) => (
         <li key={v.id}>
-          <div className="reveal-scale" style={{ ["--d" as string]: `${(i % 2) * 80}ms` }}>
+          <div >
             {playing === v.id ? (
               <div className="vid">
                 <iframe

@@ -21,7 +21,7 @@ export function StreamGrid({ streams }: { streams: Stream[] }) {
         const dir = `${s.repo}${s.id}/`;
         return (
           <li key={s.id}>
-            <div className="reveal-scale" style={{ ["--d" as string]: `${(i % 2) * 80}ms` }}>
+            <div >
               {playing === s.id ? (
                 <Player src={`${dir}index.m3u8`} poster={`${dir}poster.jpg`} title={s.title} />
               ) : (

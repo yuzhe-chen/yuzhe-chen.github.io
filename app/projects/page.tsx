@@ -32,11 +32,11 @@ export default async function ProjectsPage() {
       <main>
         <section className="page-head" aria-labelledby="projects-title">
           <div className="wrap">
-            <h1 id="projects-title" className="t-hero reveal" style={{ ["--d" as string]: "80ms" }}>
+            <h1 id="projects-title" className="t-hero">
               Projects
             </h1>
             <Etym k="projects" />
-            <p className="t-lead reveal" style={{ ["--d" as string]: "160ms" }}>
+            <p className="t-lead">
               Sites for reading Latin, learning seven modern languages, exploring Roman history, writing music and planning the school week.
             </p>
           </div>
@@ -48,7 +48,7 @@ export default async function ProjectsPage() {
 
         <section id="all" className="ch" aria-labelledby="all-h">
           <div className="wrap-wide">
-            <div className="ch-head reveal">
+            <div className="ch-head">
               <h2 id="all-h" className="t-h2">
                 All projects
               </h2>

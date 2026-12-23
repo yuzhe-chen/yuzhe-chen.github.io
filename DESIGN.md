@@ -17,10 +17,10 @@ Check every page against `~/Cursor/CLAUDE.md` (the five questions and the vibe-c
 | `--fg` | `#1d1d1f` | `#f5f5f7` | text |
 | `--muted` | `#6e6e73` | `#a1a1a6` | secondary text |
 | `--rule` | `#d2d2d7` | `#424245` | hairlines |
-| `--link` | `#0066cc` | `#2997ff` | links |
-| `--btn` | `#0071e3` | | the one accent: buttons, the timeline's dots, focus rings |
+| `--link` | `#275e1c` | `#7cc26a` | links |
+| `--btn` | `#275e1c` | `#2f7023` | the one accent, Langley green: buttons, the timeline's dots, focus rings. White on it is 7.8:1 (6.1:1 in dark) |
 | `--ink-dark`, `--ink-light` | `#1d1d1f`, `#f5f5f7` | | text on a project card's own colour |
-| `--on-accent` | `#ffffff` | | text on the blue |
+| `--on-accent` | `#ffffff` | | text on the green |
 
 The performances chapter (`.ch-dark`) is always dark, whichever theme is chosen.
 
@@ -54,6 +54,18 @@ Text is never shrunk to fit; layout gives way.
 - No shadows, no blur, no glass: the bars are solid with a hairline. The only gradient is the fade of a screenshot
   into its card (a mask, into the card's own colour).
 
+## Motion
+
+Things move only in answer to the hand, never on their own or on scroll. Two curves: `--ease` for things that
+open and close, `--ease-spring` (a small overshoot) for hover, press and the tab highlight; `--dur` (0.3s) is the
+usual length. All of it is off under reduced motion.
+- The current tab's highlight glides between tabs.
+- Icon buttons grow a little on hover and show their name under them.
+- Buttons give a little when pressed.
+- The theme button turns between a moon and a sun, and the new theme washes out from it in a circle (the
+  browser's page transition; browsers without it switch at once).
+- Translate brings its new words in softly.
+
 ## Layout
 
 - Every chapter heading, page title and opening is left-aligned on the same margin (`.wrap`, 1080px). No centred
@@ -72,5 +84,6 @@ The status of a project is shown only when it is not yet open to everyone.
 
 ## Kept on purpose (owner's choices)
 
-The scroll fade-ins (off under reduced motion), the greeting above the biography, the etymology line under each
-heading, and the turning project gallery.
+The greeting above the biography, the etymology line under each heading (pressing it opens the word's journey to
+English, from `trails` in `lib/etymology.ts`), and the turning project gallery. Sections no longer fade in on
+scroll (owner, 2026-12-22): everything is there when the page loads.

@@ -54,7 +54,7 @@ export function Greeting({ name, label }: { name: string; label: string }) {
   const g = greetings[i];
   return (
     <h1
-      className="bio-name reveal"
+      className="bio-name"
       aria-label={label}
       onMouseEnter={() => (hover.current = true)}
       onMouseLeave={() => (hover.current = false)}

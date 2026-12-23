@@ -33,6 +33,7 @@ export function SearchButton({ className = "" }: { className?: string }) {
     <button
       type="button"
       aria-label="Search the site"
+      data-tip="Search"
       aria-haspopup="dialog"
       onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
       className={`ibtn ${className}`}

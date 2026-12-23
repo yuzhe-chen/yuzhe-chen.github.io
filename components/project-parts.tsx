@@ -12,7 +12,7 @@ export const tintProps = (t: Tint | null | undefined) =>
 export function ProjectCard({ p, tint }: { p: Project; tint?: Tint | null }) {
   const site = p.links[0];
   return (
-    <li id={`project-${p.slug}`} className="pcard reveal" {...tintProps(tint)}>
+    <li id={`project-${p.slug}`} className="pcard" {...tintProps(tint)}>
       <div className="pcard-img fade-img">
         <Img src={p.shots[0].src} alt={p.shots[0].alt} width={1280} height={800} />
       </div>

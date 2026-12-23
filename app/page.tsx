@@ -74,12 +74,12 @@ export default async function Home() {
                   the width of the column and no more; it does not have to
                   match the height of the text. */}
               <div className="bio-side">
-                <h2 id="biography-h" className="t-h2 reveal">
+                <h2 id="biography-h" className="t-h2">
                   Biography
                 </h2>
                 <Etym k="biography" />
                 {profile.photoLight && (
-                  <figure className="bio-photo reveal-scale">
+                  <figure className="bio-photo">
                     <Img
                       src={profile.photoLight}
                       alt={profile.name}
@@ -91,7 +91,7 @@ export default async function Home() {
               </div>
               <div className="bio-copy">
                 {bio.map((p, i) => (
-                  <p key={i} className="reveal" style={{ ["--d" as string]: `${Math.min(i, 3) * 80}ms` }}>
+                  <p key={i} >
                     {p}
                   </p>
                 ))}
@@ -106,7 +106,7 @@ export default async function Home() {
             {/* The same width as every other section, not the wider one the
                 cards used. */}
             <div className="wrap">
-              <div className="ch-head reveal">
+              <div className="ch-head">
                 <h2 id="activities-h" className="t-h2">
                   Activities
                 </h2>
@@ -120,7 +120,7 @@ export default async function Home() {
         {videos.length > 0 && (
           <section id="performances" className="ch ch-dark" aria-labelledby="performances-h">
             <div className="wrap">
-              <div className="ch-head reveal">
+              <div className="ch-head">
                 <div className="ch-row">
                   <h2 id="performances-h" className="t-h2">
                     Performances
@@ -142,7 +142,7 @@ export default async function Home() {
         {awardRecord.length > 0 && (
           <section id="honors" className="ch" aria-labelledby="honors-h">
             <div className="wrap">
-              <div className="ch-head reveal">
+              <div className="ch-head">
                 <h2 id="honors-h" className="t-h2">
                   Selected Honors
                 </h2>
@@ -150,7 +150,7 @@ export default async function Home() {
               </div>
               <ol className="years">
                 {awardRecord.map((g) => (
-                  <li key={g.year} className="year reveal">
+                  <li key={g.year} className="year">
                     <h3 className="year-n">{g.year}</h3>
                     <ul>
                       {g.items.map((item, i) => (
@@ -173,7 +173,7 @@ export default async function Home() {
 
         <section id="projects" className="ch ch-b" aria-labelledby="projects-h">
           <div className="wrap">
-            <div className="ch-head reveal">
+            <div className="ch-head">
               <div className="ch-row">
                 <h2 id="projects-h" className="t-h2">
                   Projects
@@ -192,7 +192,7 @@ export default async function Home() {
         {venues.length > 0 && (
           <section id="venues" className="ch" aria-labelledby="venues-h">
             <div className="wrap">
-              <div className="ch-head reveal">
+              <div className="ch-head">
                 <h2 id="venues-h" className="t-h2">
                   Venues
                 </h2>
@@ -200,7 +200,7 @@ export default async function Home() {
               </div>
               <ul className="rows">
                 {venues.map((v) => (
-                  <li key={v.name} className="row reveal">
+                  <li key={v.name} className="row">
                     <span className="row-n">{v.name}</span>
                     <span className="row-m">{v.city}</span>
                   </li>
@@ -214,7 +214,7 @@ export default async function Home() {
           <section id="languages" className="ch ch-b" aria-labelledby="languages-h">
             <div className="wrap">
               <LanguageList />
-              <div className="photo-break reveal-scale">
+              <div className="photo-break">
                 <Img
                   src="/hero-canal-1400.webp"
                   alt="A tree-lined canal with moored boats and parked bicycles along the quay"

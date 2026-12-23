@@ -10,14 +10,20 @@ import { languages } from "@/lib/content";
  */
 export function LanguageList() {
   const [english, setEnglish] = useState(false);
+  // The soft swap only after the first press, so the list doesn't fade in on load.
+  const [pressed, setPressed] = useState(false);
+  const swap = pressed ? "swap" : undefined;
   return (
     <>
-      <div className="ch-head reveal">
+      <div className="ch-head">
         <div className="ch-row">
           <h2 id="languages-h" className="t-h2">
             Languages
           </h2>
-          <button type="button" className="btn" aria-pressed={english} onClick={() => setEnglish((e) => !e)}>
+          <button type="button" className="btn" aria-pressed={english} onClick={() => {
+            setPressed(true);
+            setEnglish((e) => !e);
+          }}>
             {english ? "Original" : "Translate"}
           </button>
         </div>
@@ -25,12 +31,12 @@ export function LanguageList() {
       </div>
       <ul className="rows">
         {languages.map((l) => (
-          <li key={l.name} className="lrow reveal">
-            <span className="row-n" lang={english ? "en" : l.lang}>
+          <li key={l.name} className="lrow">
+            <span key={`n${english}`} className={["row-n", swap].join(" ").trim()} lang={english ? "en" : l.lang}>
               {english ? l.name : l.word}
             </span>
             <span className="row-m">{l.level}</span>
-            <p className="row-d" lang={english ? "en" : l.lang}>
+            <p key={`d${english}`} className={["row-d", swap].join(" ").trim()} lang={english ? "en" : l.lang}>
               {english ? l.en : l.def}
             </p>
           </li>

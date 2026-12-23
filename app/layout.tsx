@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { profile } from "@/lib/content";
-import { RevealInit } from "@/components/reveal";
 import "./globals.css";
 
 // The fallback for systems without San Francisco. Apple devices use their own
@@ -30,6 +29,8 @@ export const metadata: Metadata = {
   // Proves to Google Search Console that this site is his. Search Console
   // re-checks it periodically, so it has to stay on the page -- removing it
   // later drops the verification.
+  // Chrome's "Translate this page?" offer: never, on any page.
+  other: { google: "notranslate" },
   verification: {
     google: "DQcjKmVSjrZ2JVfw5XWrty3bvBaI3k-5MMs2LYxleK8",
   },
@@ -62,7 +63,7 @@ export const metadata: Metadata = {
 };
 
 // Sets the saved theme and marks the page as script-enabled before first paint,
-// so there is no white flash and the reveal styles apply only when scripts run.
+// so there is no white flash.
 // Has to be inline and blocking to do either.
 const INIT = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){d.setAttribute('data-theme',t)}}catch(e){}})()`;
 
@@ -73,6 +74,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // Both are deliberate, so tell React to leave them alone.
     <html
       lang="en"
+      // The site shows six languages on purpose (the Languages section has its own Translate
+      // button), so the browser must never offer to translate the page.
+      translate="no"
       // Next 16 leaves a page-wide smooth scroll alone on navigation, so a new
       // page would glide down from wherever the last one was left. This asks
       // it to jump to the top first, as it did before.
@@ -85,7 +89,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col antialiased">
         {children}
-        <RevealInit />
       </body>
     </html>
   );

@@ -19,10 +19,10 @@ export default function ResearchPage() {
       <main>
         <section className="page-head" aria-labelledby="research-title">
           <div className="wrap">
-            <h1 id="research-title" className="t-hero reveal" style={{ ["--d" as string]: "80ms" }}>
+            <h1 id="research-title" className="t-hero">
               Research
             </h1>
-            <p className="t-lead reveal" style={{ ["--d" as string]: "160ms" }}>
+            <p className="t-lead">
               These are draft ideas: only the Mother Tongue map is underway, and none has a result yet.
             </p>
           </div>
@@ -31,7 +31,7 @@ export default function ResearchPage() {
           <div className="wrap-wide">
             <ul className="cards three">
               {researchIdeas.map((r, i) => (
-                <li key={r.title} className="card reveal" style={{ ["--d" as string]: `${(i % 3) * 80}ms` }}>
+                <li key={r.title} className="card">
                   <div className="idea">
                     <p className="area">{r.area}</p>
                     <h2 className="t-h3">{r.title}</h2>

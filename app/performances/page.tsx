@@ -23,7 +23,7 @@ export default function PerformancesPage() {
       <main>
         <section className="page-head" aria-labelledby="performances-title">
           <div className="wrap">
-            <h1 id="performances-title" className="t-hero reveal" style={{ ["--d" as string]: "80ms" }}>
+            <h1 id="performances-title" className="t-hero">
               Performances
             </h1>
             <Etym k="performances" />

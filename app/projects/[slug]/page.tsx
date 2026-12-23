@@ -68,14 +68,14 @@ export default async function ProjectPage({
       <main>
         <section className="pp-hero" aria-labelledby="pp-title">
           <div className="wrap">
-            <h1 id="pp-title" className="t-hero reveal" style={{ ["--d" as string]: "80ms" }}>
+            <h1 id="pp-title" className="t-hero">
               {p.title}
             </h1>
-            <p className="t-lead reveal" style={{ ["--d" as string]: "160ms" }}>
+            <p className="t-lead">
               {p.tagline}
             </p>
-            {p.status !== "Live" && <p className="muted reveal">{p.status}</p>}
-            <div className="cta-row reveal" style={{ ["--d" as string]: "240ms" }}>
+            {p.status !== "Live" && <p className="muted">{p.status}</p>}
+            <div className="cta-row">
               {site && (
                 <a className="btn" href={site.href} target="_blank" rel="noopener noreferrer">
                   {site.label}
@@ -83,7 +83,7 @@ export default async function ProjectPage({
                 </a>
               )}
             </div>
-            <div className="pp-shot reveal-scale" style={{ ["--d" as string]: "200ms" }}>
+            <div className="pp-shot">
               <Img
                 src={p.shots[0].src}
                 alt={p.shots[0].alt}
@@ -99,16 +99,16 @@ export default async function ProjectPage({
         <section id="overview" className="ch ch-b" aria-label="Overview">
           <div className="wrap" style={{ display: "grid", gap: "var(--chapter)" }}>
             <div className="split">
-              <h2 className="t-h2 reveal">Why</h2>
-              <div className="big-p reveal">
+              <h2 className="t-h2">Why</h2>
+              <div className="big-p">
                 {p.story.map((t) => (
                   <p key={t}>{t}</p>
                 ))}
               </div>
             </div>
             <div className="split">
-              <h2 className="t-h2 reveal">What it does</h2>
-              <div className="reveal">
+              <h2 className="t-h2">What it does</h2>
+              <div >
                 {p.features.map((t) => (
                   <p key={t}>{t}</p>
                 ))}
@@ -121,10 +121,10 @@ export default async function ProjectPage({
           <section id="history" className="ch" aria-labelledby="history-h">
             <div className="wrap">
               <div className="split">
-                <h2 id="history-h" className="t-h2 reveal">
+                <h2 id="history-h" className="t-h2">
                   History
                 </h2>
-                <ol className="tl reveal">
+                <ol className="tl">
                   {p.timeline.map((t) => (
                     <li key={t.date + t.label}>
                       <time dateTime={t.date}>{when(t.date)}</time>
@@ -141,10 +141,10 @@ export default async function ProjectPage({
           <section id="video" className="ch ch-b" aria-labelledby="video-h">
             <div className="wrap">
               <div className="split">
-                <h2 id="video-h" className="t-h2 reveal">
+                <h2 id="video-h" className="t-h2">
                   Video
                 </h2>
-                <div className="reveal-scale">
+                <div >
                   <OneVideo video={p.video} />
                 </div>
               </div>
@@ -154,14 +154,14 @@ export default async function ProjectPage({
 
         <section id="screens" className="ch ch-dark" aria-labelledby="screens-h">
           <div className="wrap-wide">
-            <div className="ch-head reveal">
+            <div className="ch-head">
               <h2 id="screens-h" className="t-h2">
                 Screens
               </h2>
             </div>
             <ul className="shots">
               {shots.map((s, n) => (
-                <li key={s.src} className="reveal" style={{ ["--d" as string]: `${(n % 2) * 80}ms` }}>
+                <li key={s.src} >
                   <figure>
                     <Img src={s.src} alt={s.alt} width={1280} height={800} loading={n < 2 ? "eager" : "lazy"} />
                     <figcaption>{s.alt}</figcaption>
@@ -175,10 +175,10 @@ export default async function ProjectPage({
         <section id="next" className="ch" aria-labelledby="next-h">
           <div className="wrap">
             <div className="split">
-              <h2 id="next-h" className="t-h2 reveal">
+              <h2 id="next-h" className="t-h2">
                 Next
               </h2>
-              <ul className="nextlist reveal">
+              <ul className="nextlist">
                 {p.next.map((t) => (
                   <li key={t}>{t}</li>
                 ))}

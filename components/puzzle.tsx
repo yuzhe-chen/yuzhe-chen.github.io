@@ -113,11 +113,10 @@ export function Puzzle({
             return (
               <li
                 key={cell.photo.base}
-                className="pz-cell pz-photo reveal-scale"
+                className="pz-cell pz-photo"
                 data-c3={cell.photo.show3 ? "1" : "0"}
                 data-c2={cell.photo.show2 ? "1" : "0"}
                 aria-hidden
-                style={{ ["--d" as string]: `${(i % 3) * 80}ms` }}
               >
                 <div className="pz" style={clip}>
                   <Img
@@ -136,8 +135,7 @@ export function Puzzle({
           return (
             <li
               key={a.title + a.org}
-              className="pz-cell reveal"
-              style={{ ["--d" as string]: `${(i % 3) * 80}ms` }}
+              className="pz-cell"
             >
               <div className="pz pz-text" style={clip}>
                 <h3 className="pz-title">{a.title}</h3>
