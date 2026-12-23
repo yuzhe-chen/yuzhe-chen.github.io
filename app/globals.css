@@ -121,6 +121,9 @@ a {
 :focus-visible {
   outline: 2px solid var(--btn);
   outline-offset: 3px;
+  /* The ring is always a rounded box. Anything with its own corners (buttons, cards)
+     keeps them, as their rules come later; plain links and text buttons get these. */
+  border-radius: var(--r-img);
 }
 
 /* ---- type -------------------------------------------------------------- */
@@ -231,7 +234,9 @@ a {
   align-items: baseline;
   column-gap: var(--sp-1);
 }
-.step + .step::before {
+/* The hairline ends each step that has a next one, so a wrapped line ends on the line
+   and the next starts with a word. */
+.step:not(:last-child)::after {
   content: "";
   align-self: center;
   width: var(--sp-3);
@@ -256,7 +261,7 @@ a {
   .trail::after {
     display: none;
   }
-  .step + .step::before {
+  .step:not(:last-child)::after {
     display: none;
   }
 }
@@ -1335,79 +1340,70 @@ video.vid-stream {
 }
 
 /* ---- project cards and pages ------------------------------------------ */
-.pgrid {
+/* The Projects page: one row per project, the words on the left and the picture on the
+   right, a chapter's space between them. */
+.work {
   display: grid;
-  gap: var(--sp-3);
-  grid-template-columns: minmax(0, 1fr);
+  gap: var(--chapter);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-@media (min-width: 760px) {
-  .pgrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1180px) {
-  .pgrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-.pcard {
-  position: relative;
-  display: flex;
-  flex-direction: column;
+.work-row {
+  display: grid;
+  gap: var(--sp-4);
+  align-items: center;
   scroll-margin-top: calc(var(--nav-h) + 80px);
-  border-radius: var(--r-card);
-  background: var(--card);
-  overflow: hidden;
-  transition: transform 0.4s var(--ease);
 }
-.pcard:hover {
-  transform: translateY(-2px);
+@media (min-width: 900px) {
+  .work-row {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--sp-5);
+  }
 }
-.pcard-img {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
+.work-text .t-h2 {
+  margin: 0;
 }
-.pcard-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-}
-.pcard-body {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  padding: 0 var(--sp-4) var(--sp-4);
-  position: relative;
-}
-.pcard-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--sp-2);
-}
-.pcard-top .t-h3 a {
+.work-text .t-h2 a {
   text-decoration: none;
 }
-.pcard-top .t-h3 a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.pcard-body p {
+.work-meta {
   margin: var(--sp-1) 0 0;
   color: var(--muted);
   font-size: var(--t-small);
-  line-height: 1.5;
 }
-.pcard-body .cta-row {
-  position: relative;
-  z-index: 2;
-  margin-top: auto;
-  padding-top: var(--sp-3);
+.work-line {
+  max-width: 30ch;
+  margin: var(--sp-2) 0 var(--sp-3);
+  color: var(--muted);
+  font-size: var(--t-big);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.work-pic {
+  display: block;
+  aspect-ratio: 4 / 3;
+  padding: var(--sp-5) 0 0 var(--sp-5);
+  border-radius: var(--r-card);
+  background: var(--card);
+  overflow: hidden;
+}
+.work-pic img {
+  width: 135%;
+  max-width: none;
+  height: auto;
+  border-radius: var(--r-img) 0 0 0;
+  transition: transform var(--dur) var(--ease-spring);
+}
+@media (hover: hover) {
+  .work-pic:hover img {
+    transform: translate(calc(var(--sp-1) * -1), calc(var(--sp-1) * -1));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-pic img {
+    transition: none;
+  }
 }
 .status {
   color: var(--muted);

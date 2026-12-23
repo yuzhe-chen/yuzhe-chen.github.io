@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { profile } from "@/lib/content";
 import { projects } from "@/lib/projects";
 import { tintsFor } from "@/lib/tints";
-import { ProjectGallery } from "@/components/project-gallery";
-import { ProjectCard } from "@/components/project-parts";
+import { WorkRow } from "@/components/project-parts";
 import { SiteNav } from "@/components/site-nav";
 import { LocalNav } from "@/components/local-nav";
 import { Etym } from "@/components/etym";
@@ -23,10 +22,7 @@ export default async function ProjectsPage() {
       <SiteNav items={navFromElsewhere} name={profile.shortName} current="projects" />
       <LocalNav
         title="Projects"
-        anchors={[
-          { href: "#gallery", label: "Gallery" },
-          { href: "#all", label: "All projects" },
-        ]}
+        anchors={projects.map((p) => ({ href: `#project-${p.slug}`, label: p.title }))}
       />
 
       <main>
@@ -42,20 +38,11 @@ export default async function ProjectsPage() {
           </div>
         </section>
 
-        <section id="gallery" className="ch ch-b" style={{ paddingBlock: "var(--sp-5)" }} aria-label="Project gallery">
-          <ProjectGallery projects={projects} tints={tints} />
-        </section>
-
-        <section id="all" className="ch" aria-labelledby="all-h">
-          <div className="wrap-wide">
-            <div className="ch-head">
-              <h2 id="all-h" className="t-h2">
-                All projects
-              </h2>
-            </div>
-            <ul className="pgrid">
+        <section className="ch" style={{ paddingTop: 0 }} aria-labelledby="projects-title">
+          <div className="wrap">
+            <ul className="work">
               {projects.map((p) => (
-                <ProjectCard key={p.slug} p={p} tint={tints[p.slug]} />
+                <WorkRow key={p.slug} p={p} tint={tints[p.slug]} />
               ))}
             </ul>
           </div>
