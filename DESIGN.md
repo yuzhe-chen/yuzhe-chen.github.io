@@ -90,11 +90,12 @@ Search (components/site-search) looks through what the sections say as well as t
 performance, venue and language, and the biography. It ignores capitals, accents and spaces ("youngarts" finds
 YoungArts) and forgives one wrong letter in a longer word.
 
-Photographs (the owner's own, in `public/photos/`, no captions) sit beside things rather than between them, so
+Photographs (the owner's own, in `public/photos/`, captioned only on hover; see below) sit beside things rather than between them, so
 they add no scrolling (owner, 2026-12-22: no photo bands, no section of their own): four small tiles under the
 portrait in Biography, two in the Activities puzzle, his Kennedy Center beside Venues, a row of four at the end of
-Languages, and a five-photo collage closing the Performances page (the tall river beside two rows of four), and the road as the
-404 page's closing divider; no page has a picture beside its title. The tinted panel behind each
+Languages, and the road as the
+404 page's closing divider. The Performances page has no photographs, only the performances (its collage was
+removed, owner, 2026-12-23); no page has a picture beside its title. The tinted panel behind each
 screenshot on the Projects page leaves only `--sp-4` of colour round it.
 
 The project gallery: the middle card is exactly as wide as every other section's content (`.wrap`), 16:9. Each card
@@ -147,7 +148,7 @@ English, from `trails` in `lib/etymology.ts`, its steps oldest first and joined 
 sign for "became"; never dashes or arrows), and the turning project gallery. Sections no longer fade in on
 scroll (owner, 2026-12-22): everything is there when the page loads.
 
-Photo captions (owner, 2026-12-23): every section picture, collage and tile photo, and the puzzle's photographs, dim on
+Photo captions (owner, 2026-12-23): every section picture, tile photo and the puzzle's photographs, dim on
 hover as the gallery's pictures do (brightness 0.6, saturation 1.7) and show where they were taken in white body type
 at the lower left (`lib/photos.ts`). Places are read from the originals' location data and kept loose: a place a
 visitor would know, never a street or road ("American road trip" for the road at dusk). The portrait has none.

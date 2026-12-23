@@ -927,11 +927,8 @@ a {
     gap: var(--sp-5);
   }
 }
-.venues-pic img {
-  width: 100%;
-  height: auto;
+.venues-pic .ph {
   aspect-ratio: 4 / 3;
-  object-fit: cover;
   border-radius: var(--r-card);
 }
 @media (hover: hover) {
@@ -997,9 +994,9 @@ a {
 }
 .ph-cap {
   position: absolute;
-  left: var(--sp-3);
-  right: var(--sp-3);
-  bottom: var(--sp-2);
+  left: var(--sp-2);
+  right: var(--sp-2);
+  bottom: var(--sp-1);
   color: var(--on-accent);
   font-size: var(--t-body);
   opacity: 0;
@@ -1008,9 +1005,9 @@ a {
 }
 /* inside a puzzle piece the words keep clear of its tabs, as the activities' do */
 .pz .ph-cap {
-  left: 16%;
-  right: 16%;
-  bottom: 15%;
+  left: 14%;
+  right: 14%;
+  bottom: 12%;
 }
 @media (hover: hover) {
   .ph:hover img,
@@ -1071,59 +1068,6 @@ a {
   }
 }
 
-/* The Performances page closes with five photographs in a loose collage: the tall river on the
-   left, the rest in two rows of differing widths beside it. */
-.collage {
-  display: grid;
-  gap: var(--sp-2);
-  margin-top: var(--sp-6);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 160px;
-}
-.collage .ph {
-  height: 100%;
-  border-radius: var(--r-img);
-  transition: transform var(--dur) var(--ease-spring);
-}
-@media (max-width: 759px) {
-  .collage .ph:first-child {
-    grid-column: 1 / -1;
-    grid-row: span 2;
-  }
-}
-@media (min-width: 760px) {
-  .collage {
-    grid-template-columns: 5fr 4fr 3fr;
-    grid-template-rows: 240px 240px;
-    grid-auto-rows: auto;
-    grid-template-areas: "a b c" "a d e";
-  }
-  .collage .ph:first-child {
-    grid-area: a;
-  }
-  .collage .ph:nth-child(2) {
-    grid-area: b;
-  }
-  .collage .ph:nth-child(3) {
-    grid-area: c;
-  }
-  .collage .ph:nth-child(4) {
-    grid-area: d;
-  }
-  .collage .ph:nth-child(5) {
-    grid-area: e;
-  }
-}
-@media (hover: hover) {
-  .collage .ph:hover {
-    transform: scale(1.02);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .collage .ph {
-    transition: none;
-  }
-}
 .divider-road img {
   object-position: 50% 72%;
 }

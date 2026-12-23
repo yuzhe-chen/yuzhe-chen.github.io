@@ -254,13 +254,10 @@ export default async function Home() {
                   </ul>
                 </div>
                 <div className="venues-pic">
-                  <Img
-                    src="/photos/kennedy-1600.webp"
-                    srcSet="/photos/kennedy-800.webp 800w, /photos/kennedy-1600.webp 1600w"
-                    sizes="(min-width: 900px) 420px, 100vw"
+                  <Photo
+                    name="kennedy"
                     alt="The Kennedy Center across the Potomac under a sky of white clouds"
-                    width={1600}
-                    height={1200}
+                    sizes="(min-width: 900px) 420px, 100vw"
                   />
                 </div>
               </div>
