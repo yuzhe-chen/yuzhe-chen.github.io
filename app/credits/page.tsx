@@ -49,7 +49,7 @@ export default function CreditsPage() {
               </dd>
               <dt>Photographs</dt>
               <dd>
-                <p>Every other photograph on this site is {profile.shortName}&rsquo;s own.</p>
+                <p>Every other photograph on this site is my own.</p>
               </dd>
               <dt>Language definitions</dt>
               <dd>
