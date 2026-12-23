@@ -1,3 +1,4 @@
+import { Journey } from "@/components/journey";
 import {
   activities,
   awardRecord,
@@ -153,7 +154,9 @@ export default async function Home() {
               </div>
             </div>
             <div className="wrap">
-              <VideoGrid videos={videos} />
+              <Journey>
+                <VideoGrid videos={videos} />
+              </Journey>
               <div className="divider">
                 <Photo
                   name="coast"

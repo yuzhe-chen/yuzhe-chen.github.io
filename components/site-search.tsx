@@ -43,22 +43,59 @@ export function SearchButton({ className = "" }: { className?: string }) {
   );
 }
 
+/** Lower case, no accents, so "espanol" finds español and "Yuzhe" finds yuzhe. */
+const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+/** The same with every space and mark gone, so "youngarts" finds YoungArts and "young arts". */
+const squash = (s: string) => fold(s).replace(/[^a-z0-9\u0080-\uffff]/g, "");
+/** Whether two words are at most one letter apart (one typo: a letter wrong, missing or extra). */
+function near(a: string, b: string) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  let j = 0;
+  let edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      i++;
+      j++;
+      continue;
+    }
+    if (++edits > 1) return false;
+    if (a.length > b.length) i++;
+    else if (b.length > a.length) j++;
+    else {
+      i++;
+      j++;
+    }
+  }
+  return edits + (a.length - i) + (b.length - j) <= 1;
+}
+
 function matches(query: string) {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const words = fold(query).split(/\s+/).map(squash).filter(Boolean);
   if (words.length === 0) return [];
+  const whole = squash(query);
   return searchEntries
     .map((e) => {
-      const title = e.title.toLowerCase();
-      const rest = `${e.description} ${e.keywords}`.toLowerCase();
+      const title = fold(e.title);
+      const rest = fold(`${e.description} ${e.keywords}`);
+      const titleWords = title.split(/[^a-z0-9\u0080-\uffff]+/).filter(Boolean);
+      const restWords = rest.split(/[^a-z0-9\u0080-\uffff]+/).filter(Boolean);
+      const titleFlat = squash(e.title);
+      const restFlat = squash(rest);
       let score = 0;
       for (const w of words) {
-        // A word counts when it starts a word, so "lat" finds Latin but not translator.
-        const starts = new RegExp(`(^|[^a-z0-9])${w.replace(/[^a-z0-9]/g, "")}`);
-        if (title.startsWith(w)) score += 4;
-        else if (starts.test(title)) score += 3;
-        else if (starts.test(rest)) score += 1;
+        // a word counts when it starts a word, so "lat" finds Latin but not translator; run
+        // together it can span words ("youngarts"); a long word may be one letter off
+        if (titleFlat.startsWith(w)) score += 4;
+        else if (titleWords.some((t) => t.startsWith(w))) score += 3;
+        else if (w.length >= 4 && titleFlat.includes(w)) score += 2;
+        else if (restWords.some((t) => t.startsWith(w)) || (w.length >= 4 && restFlat.includes(w))) score += 1;
+        else if (w.length >= 5 && [...titleWords, ...restWords].some((t) => near(t, w) || near(t.slice(0, w.length), w)))
+          score += 0.5;
         else return { e, score: 0 };
       }
+      // the whole query, spaces ignored, inside the title counts for more
+      if (whole.length >= 4 && titleFlat.includes(whole)) score += 2;
       return { e, score };
     })
     .filter((m) => m.score > 0)
