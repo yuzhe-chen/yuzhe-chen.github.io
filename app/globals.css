@@ -86,6 +86,8 @@
 /* ---- base -------------------------------------------------------------- */
 html {
   scroll-behavior: smooth;
+  /* the top of the page can't be pulled down past the bar on a trackpad */
+  overscroll-behavior-y: none;
   scroll-padding-top: calc(var(--nav-h) + 60px);
   -webkit-text-size-adjust: 100%;
 }
@@ -361,6 +363,53 @@ a {
   font-size: var(--t-body);
   text-decoration: none;
   white-space: nowrap;
+  position: relative;
+}
+.bar-name-text {
+  transition: opacity 0.2s var(--ease);
+}
+.sig {
+  position: absolute;
+  left: -2px;
+  top: 50%;
+  height: 34px;
+  width: auto;
+  aspect-ratio: 8981 / 2422;
+  transform: translateY(-54%);
+  overflow: visible;
+  pointer-events: none;
+}
+.sig path {
+  fill: currentColor;
+  fill-opacity: 0;
+  stroke: currentColor;
+  stroke-width: 0.8px;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  /* going back: quick, all at once */
+  transition: stroke-dashoffset 0.25s var(--ease), fill-opacity 0.2s var(--ease),
+    stroke-opacity 0.2s var(--ease);
+}
+@media (hover: hover) {
+  .bar-name:hover .bar-name-text,
+  .bar-name:focus-visible .bar-name-text {
+    opacity: 0;
+  }
+  .bar-name:hover .sig path,
+  .bar-name:focus-visible .sig path {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+    transition: stroke-dashoffset 0.8s var(--ease) calc(0.1s + var(--k) * 80ms),
+      fill-opacity 0.45s var(--ease) calc(0.6s + var(--k) * 80ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sig path {
+    stroke: none;
+    stroke-dashoffset: 0;
+    transition: fill-opacity 0.2s linear !important;
+  }
 }
 .bar-links {
   position: relative;
@@ -738,12 +787,12 @@ a {
   margin: 0;
   font-family: inherit;
   font-size: var(--t-body);
-  font-weight: 600;
+  font-weight: 400;
 }
 .pz-block + .pz-block {
   margin-top: var(--sp-2);
 }
-.pz-period {
+.pz-grey {
   color: var(--muted);
 }
 /* The photographs are there to finish the rows. Which are needed depends on
@@ -956,8 +1005,29 @@ a {
   object-fit: cover;
   border-radius: var(--r-img);
 }
-.bio-tiles {
-  margin-top: var(--sp-2);
+/* A photograph beside a section's heading, on the right, on wide screens only: it costs
+   almost no height, so the photos spread through the page instead of piling up. */
+.ch-pic {
+  display: none;
+}
+@media (min-width: 900px) {
+  .ch-head-pic {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: var(--sp-5);
+    align-items: end;
+  }
+  .ch-pic {
+    display: block;
+  }
+  .ch-pic img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--r-img);
+  }
 }
 .photo-row {
   margin-top: var(--sp-5);
@@ -981,6 +1051,11 @@ a {
   }
   .page-head-pic {
     display: block;
+  }
+  /* on the Projects page the picture takes the same column as the project pictures under it,
+     so their edges line up */
+  .page-head-work {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
   .page-head-pic img {
     width: 100%;
@@ -1254,30 +1329,46 @@ video.vid-stream {
 }
 
 /* ---- project cards and pages ------------------------------------------ */
-/* The Projects page's list of projects: a small panel floating in the left margin, each
-   project's own icon, its name coming out beside it on hover, the current one under a soft
-   highlight that glides as the page scrolls (components/project-index). It only shows where
-   the margin is wide enough to hold it, so it never covers the rows. */
+/* The Projects page's list of projects, floating in the left margin like Paul Stamatiou's
+   sidebar: the names in grey, no panel behind them, the current one darker under a soft
+   highlight that glides as the page scrolls (components/project-index). It shows only where
+   the margin is wide enough for the names, so it never covers the rows. */
 .work-index {
   display: none;
 }
-@media (min-width: 1240px) {
+@media (min-width: 1360px) {
   .work-index {
     display: block;
     position: fixed;
     z-index: 20;
-    top: calc(var(--nav-h) + var(--sp-5));
-    /* centred in the margin left of the content */
-    left: calc(((100vw - 1080px) / 2 + var(--sp-3) - 48px) / 2);
-    padding: 4px;
-    border-radius: var(--r-card);
-    background: var(--bg2);
+    top: calc(var(--nav-h) + 104px);
+    left: max(12px, min(3vw, calc((100vw - 1080px) / 2 - 128px)));
+    width: 128px;
+  }
+  /* it pops in when the page opens, the names one after another */
+  .work-index li:not(.idx-hl) {
+    animation: idx-in 0.5s var(--ease-spring) both;
+    animation-delay: calc(0.15s + var(--i, 0) * 45ms);
+  }
+  .work-index .idx-hl {
+    animation: idx-fade 0.3s var(--ease) 0.45s both;
+  }
+}
+@keyframes idx-in {
+  from {
+    opacity: 0;
+    transform: translateX(-14px) scale(0.94);
+  }
+}
+@keyframes idx-fade {
+  from {
+    opacity: 0;
   }
 }
 .work-index ul {
   position: relative;
   display: grid;
-  gap: 4px;
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1285,41 +1376,17 @@ video.vid-stream {
 .work-index a {
   position: relative;
   z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-img);
-  text-decoration: none;
-}
-.work-index img {
-  width: 24px;
-  height: 24px;
-  transition: transform var(--dur) var(--ease-spring);
-}
-.work-index a:hover img {
-  transform: scale(1.12);
-}
-/* the name, beside the icon on hover or focus: plain text on the panel's grey, not a tooltip */
-.idx-name {
-  position: absolute;
-  left: calc(100% + var(--sp-1) + 4px);
-  top: 50%;
+  display: block;
   padding: 6px var(--sp-2);
-  border-radius: var(--r-pill);
-  background: var(--bg2);
-  color: var(--fg);
+  color: var(--muted);
   font-size: var(--t-small);
   white-space: nowrap;
-  opacity: 0;
-  transform: translate(-6px, -50%);
-  transition: opacity 0.2s var(--ease), transform var(--dur) var(--ease-spring);
-  pointer-events: none;
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
 }
-.work-index a:hover .idx-name,
-.work-index a:focus-visible .idx-name {
-  opacity: 1;
-  transform: translate(0, -50%);
+.work-index a:hover,
+.work-index a[aria-current="true"] {
+  color: var(--fg);
 }
 .idx-hl {
   position: absolute;
@@ -1327,16 +1394,16 @@ video.vid-stream {
   right: 0;
   top: 0;
   height: 0;
-  border-radius: var(--r-img);
-  background: var(--bg);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
   transition: top var(--dur) var(--ease-spring), height var(--dur) var(--ease-spring);
   pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .idx-hl,
-  .idx-name,
-  .work-index img {
+  .work-index li {
     transition: none;
+    animation: none !important;
   }
 }
 /* The Projects page: one row per project, the words on the left and the picture on the
@@ -1414,8 +1481,8 @@ video.vid-stream {
 .pp-hero .muted {
   margin: var(--sp-2) 0 0;
 }
-.pp-hero .cta-row {
-  margin-top: var(--sp-4);
+.pp-hero .ch-row .t-title {
+  margin: 0;
 }
 .pp-shot {
   width: 100%;
@@ -1626,6 +1693,10 @@ video.vid-stream {
   max-height: 50vh;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+/* with nothing typed the list is empty and must add no height, or the field sits above the box's middle */
+.search-list:empty {
+  display: none;
 }
 .search-item {
   display: flex;

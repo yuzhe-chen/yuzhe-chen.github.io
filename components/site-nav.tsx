@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SIG_PATHS, SIG_VIEWBOX } from "@/lib/signature";
 import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { links } from "@/lib/content";
 import type { NavItem } from "@/lib/nav";
@@ -234,7 +235,14 @@ export function SiteNav({
       <header className="bar no-print">
         <div className="bar-in">
           <Link href="/" className="bar-name" onClick={() => setOpen(false)}>
-            {name}
+            <span className="bar-name-text">{name}</span>
+            {/* on hover the name gives way to the same name in calligraphy, its strokes
+                drawn in one letter after another, then inked */}
+            <svg className="sig" viewBox={SIG_VIEWBOX} aria-hidden focusable="false">
+              {SIG_PATHS.map((d, k) => (
+                <path key={k} d={d} pathLength={1} style={{ ["--k" as string]: k }} />
+              ))}
+            </svg>
           </Link>
           <nav aria-label="Sections">
             <ul className="bar-links" ref={linksRef}>

@@ -24,7 +24,7 @@ export default async function ProjectsPage() {
 
       <main>
         <section className="page-head" aria-labelledby="projects-title">
-          <div className="wrap page-head-in">
+          <div className="wrap page-head-in page-head-work">
             <div>
             <h1 id="projects-title" className="t-title">
               Projects
@@ -39,7 +39,7 @@ export default async function ProjectsPage() {
 
         <section className="ch" style={{ paddingTop: 0 }} aria-labelledby="projects-title">
           <div className="wrap">
-            <ProjectIndex items={projects.map((p) => ({ slug: p.slug, title: p.title, icon: p.icon }))} />
+            <ProjectIndex items={projects.map((p) => ({ slug: p.slug, title: p.title }))} />
             <ul className="work">
               {projects.map((p) => (
                 <WorkRow key={p.slug} p={p} tint={tints[p.slug]} />

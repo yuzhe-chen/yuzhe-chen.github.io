@@ -96,14 +96,25 @@ is the screenshot, darkened with its colour turned up to make up for it (brightn
 name in white in the title style resting on the lower left edge; on hover it rises and the project's line unfolds
 under it. One Read more button under the wheel. No fades.
 
-The Projects page's list of projects is a small panel floating in the left margin (fixed, from 1240px, where the
-margin can hold it without touching the rows), like Paul Stamatiou's sidebar: each project's own icon, as its site
-uses it (`public/projects/icons`), its name coming out beside it on hover, the current one under a highlight that
-glides as the page scrolls.
+The Projects page's list of projects floats in the left margin like Paul Stamatiou's sidebar (fixed, about 150px
+down, from 1360px, where the margin holds the names without touching the rows): the names in grey with no panel
+behind them, the current one darker under a highlight that glides as the page scrolls. It pops in, name after name,
+when the page opens. The Projects page's title photo takes the same column as the project pictures under it.
 
-Activities pieces: two blocks, each one paragraph with its lines run together: the title in bold (600) over the
-organisation, then the dates in grey over the description, one line's space between the blocks. All in the body
-size. Photographs fill the short rows, mirrored about the middle of the grid.
+Activities pieces: two blocks, each one paragraph with its lines run together: the title over the organisation in
+grey, then the dates in grey over the description, one line's space between the blocks. All in the body size and
+weight. Photographs fill the short rows and never share a row or a column: two sit in opposite corners, top right
+and bottom left.
+
+Section photographs: one beside the heading of Activities, Performances, Selected Honors and Projects, on the right,
+16:9 at 320px (wide screens only), so the photos spread through the page instead of piling up in one place.
+
+Project pages: the Open button sits on the title's line at the right, as every section's one action does. Screens
+stay inside the page's margins (`.wrap`).
+
+The name in the bar: on hover it gives way to the same name in calligraphy (Pinyon Script, OFL,
+`lib/signature-OFL.txt`), drawn as outlines baked into `lib/signature.ts` so no third font loads: each letter's
+outline is traced in turn, then inked. Under reduced motion it only fades.
 
 The greeting above the biography, the etymology line under each heading (pressing it opens the word's journey to
 English, from `trails` in `lib/etymology.ts`), and the turning project gallery. Sections no longer fade in on

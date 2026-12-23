@@ -3,12 +3,11 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 
 /**
- * The Projects page's list of projects: a panel floating in the left margin on a wide
- * screen, each project's own icon with its name beside it on hover. The one being read is
- * marked by a soft highlight that glides to it, as the top bar's does; an icon scrolls to
- * its project, every time it is pressed.
+ * The Projects page's list of projects, floating in the left margin on a wide screen. The
+ * one being read is marked by a soft highlight that glides to it, as the top bar's does; a
+ * name scrolls to its project, every time it is pressed.
  */
-export function ProjectIndex({ items }: { items: { slug: string; title: string; icon: string }[] }) {
+export function ProjectIndex({ items }: { items: { slug: string; title: string }[] }) {
   const [current, setCurrent] = useState(items[0]?.slug ?? "");
   const listRef = useRef<HTMLUListElement>(null);
   const placed = useRef(false);
@@ -56,17 +55,15 @@ export function ProjectIndex({ items }: { items: { slug: string; title: string; 
     <nav className="work-index" aria-label="Projects on this page">
       <ul ref={listRef}>
         <li className="idx-hl" aria-hidden />
-        {items.map((i) => (
-          <li key={i.slug}>
+        {items.map((i, k) => (
+          <li key={i.slug} style={{ ["--i" as string]: k }}>
             <a
               href={`#project-${i.slug}`}
               data-slug={i.slug}
               aria-current={current === i.slug ? "true" : undefined}
               onClick={(e) => jump(e, i.slug)}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={i.icon} alt="" width={24} height={24} />
-              <span className="idx-name">{i.title}</span>
+              {i.title}
             </a>
           </li>
         ))}

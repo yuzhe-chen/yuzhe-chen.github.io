@@ -91,12 +91,6 @@ export default async function Home() {
                       />
                     </figure>
                   )}
-                  <div className="photo-tiles bio-tiles">
-                    <Photo name="peak" alt="A snow-covered peak catching the light above dark hills and spruce forest" />
-                    <Photo name="coast" alt="Green clifftops above a turquoise cove and the open ocean" />
-                    <Photo name="cliffs" alt="A town on green clifftops high above the sea" />
-                    <Photo name="clouds" alt="A grassy ridge above a sea of clouds" />
-                  </div>
                 </div>
                 <div className="bio-copy">
                   {bio.map((p, i) => (
@@ -117,11 +111,16 @@ export default async function Home() {
             {/* The same width as every other section, not the wider one the
                 cards used. */}
             <div className="wrap">
-              <div className="ch-head">
-                <h2 id="activities-h" className="t-title">
-                  Activities
-                </h2>
-                <Etym k="activities" />
+              <div className="ch-head ch-head-pic">
+                <div>
+                  <h2 id="activities-h" className="t-title">
+                    Activities
+                  </h2>
+                  <Etym k="activities" />
+                </div>
+              <div className="ch-pic">
+                <Photo name="clouds" alt="A grassy ridge above a sea of clouds" sizes="(min-width: 900px) 320px, 0px" />
+              </div>
               </div>
               <Puzzle
                 activities={activities}
@@ -138,17 +137,22 @@ export default async function Home() {
             aria-labelledby="performances-h"
           >
             <div className="wrap">
-              <div className="ch-head">
-                <div className="ch-row">
-                  <h2 id="performances-h" className="t-title">
-                    Performances
-                  </h2>
-                  <Link className="btn" href="/performances/">
-                    See all
-                    <span className="sr-only"> performances</span>
-                  </Link>
+              <div className="ch-head ch-head-pic">
+                <div>
+                  <div className="ch-row">
+                    <h2 id="performances-h" className="t-title">
+                      Performances
+                    </h2>
+                    <Link className="btn" href="/performances/">
+                      See all
+                      <span className="sr-only"> performances</span>
+                    </Link>
+                  </div>
+                  <Etym k="performances" />
                 </div>
-                <Etym k="performances" />
+              <div className="ch-pic">
+                <Photo name="coast" alt="Green clifftops above a turquoise cove and the open ocean" sizes="(min-width: 900px) 320px, 0px" />
+              </div>
               </div>
             </div>
             <div className="wrap">
@@ -160,11 +164,16 @@ export default async function Home() {
         {awardRecord.length > 0 && (
           <section id="honors" className="ch" aria-labelledby="honors-h">
             <div className="wrap">
-              <div className="ch-head">
-                <h2 id="honors-h" className="t-title">
-                  Selected Honors
-                </h2>
-                <Etym k="honors" />
+              <div className="ch-head ch-head-pic">
+                <div>
+                  <h2 id="honors-h" className="t-title">
+                    Selected Honors
+                  </h2>
+                  <Etym k="honors" />
+                </div>
+              <div className="ch-pic">
+                <Photo name="peak" alt="A snow-covered peak catching the light above dark hills and spruce forest" sizes="(min-width: 900px) 320px, 0px" />
+              </div>
               </div>
               <ol className="years">
                 {awardRecord.map((g) => (
@@ -194,16 +203,21 @@ export default async function Home() {
 
         <section id="projects" className="ch ch-b" aria-labelledby="projects-h">
           <div className="wrap">
-            <div className="ch-head">
-              <div className="ch-row">
-                <h2 id="projects-h" className="t-title">
-                  Projects
-                </h2>
-                <Link className="btn" href="/projects/">
-                  All projects
-                </Link>
+            <div className="ch-head ch-head-pic">
+              <div>
+                <div className="ch-row">
+                  <h2 id="projects-h" className="t-title">
+                    Projects
+                  </h2>
+                  <Link className="btn" href="/projects/">
+                    All projects
+                  </Link>
+                </div>
+                <Etym k="projects" />
               </div>
-              <Etym k="projects" />
+            <div className="ch-pic">
+                <Photo name="cliffs" alt="A town on green clifftops high above the sea" sizes="(min-width: 900px) 320px, 0px" />
+            </div>
             </div>
           </div>
           <ProjectGallery projects={projects} />

@@ -53,14 +53,21 @@ export function Puzzle({
     show2: k + 1 <= need2,
   }));
 
-  // Spread the photographs evenly, mirrored about the middle of the grid: two of
-  // them three across sit either side of the middle piece.
+  // Place the photographs three across so that no two share a row or a column, and so that
+  // they balance about the middle of the grid: two of them sit in opposite corners, top
+  // right and bottom left, never in the first place, which is the first activity's.
   const cells: Cell[] = activities.map((a) => ({ kind: "text", a }));
   const total = n + extra.length;
-  extra.forEach((photo, k) => {
-    const at = Math.round(((k + 1) * (total - 1)) / (extra.length + 1));
-    cells.splice(at, 0, { kind: "photo", photo });
+  const rows = Math.ceil(total / 3);
+  const m = extra.length;
+  const at = extra.map((_, k) => {
+    // rows top to bottom and columns right to left, spread evenly; one alone takes the middle
+    const step = (span: number) => (m === 1 ? Math.floor(span / 2) : Math.round((k * (span - 1)) / (m - 1)));
+    return Math.min(step(rows) * 3 + (2 - step(3)), total - 1);
   });
+  [...extra.keys()]
+    .sort((a, b) => at[a] - at[b])
+    .forEach((k) => cells.splice(at[k], 0, { kind: "photo", photo: extra[k] }));
 
   // Who is shown at each layout, in order, and the outlines cut for just them.
   const shown = {
@@ -141,10 +148,10 @@ export function Puzzle({
                     and what it is. */}
                 <div className="pz-block">
                   <h3 className="pz-title">{a.title}</h3>
-                  <p>{a.org}</p>
+                  <p className="pz-grey">{a.org}</p>
                 </div>
                 <div className="pz-block">
-                  <p className="pz-period">{a.period}</p>
+                  <p className="pz-grey">{a.period}</p>
                   {a.description && <p>{a.description}</p>}
                 </div>
               </div>

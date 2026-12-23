@@ -57,14 +57,11 @@ export default async function ProjectPage({
       <main>
         <section className="pp-hero" aria-labelledby="pp-title">
           <div className="wrap">
-            <h1 id="pp-title" className="t-title">
-              {p.title}
-            </h1>
-            <p className="t-body">
-              {p.tagline}
-            </p>
-            {p.status !== "Live" && <p className="muted">{p.status}</p>}
-            <div className="cta-row">
+            {/* the title with its one action on the right of its line, as every section's is */}
+            <div className="ch-row">
+              <h1 id="pp-title" className="t-title">
+                {p.title}
+              </h1>
               {site && (
                 <a className="btn" href={site.href} target="_blank" rel="noopener noreferrer">
                   {site.label}
@@ -72,6 +69,10 @@ export default async function ProjectPage({
                 </a>
               )}
             </div>
+            <p className="t-body">
+              {p.tagline}
+            </p>
+            {p.status !== "Live" && <p className="muted">{p.status}</p>}
             <div className="pp-shot">
               <Img
                 src={p.shots[0].src}
@@ -142,7 +143,7 @@ export default async function ProjectPage({
         )}
 
         <section id="screens" className="ch" aria-labelledby="screens-h">
-          <div className="wrap-wide">
+          <div className="wrap">
             <div className="ch-head">
               <h2 id="screens-h" className="t-title">
                 Screens

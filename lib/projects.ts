@@ -35,8 +35,6 @@ export type Project = {
   timeline: { date: string; label: string }[];
   /** The live site. */
   links: ProjectLink[];
-  /** The project's own icon, as its site uses it (public/projects/icons). */
-  icon: string;
   shots: Shot[];
   /** A video about the project: the 11-character YouTube id and its title. */
   video?: { id: string; title: string };
@@ -52,7 +50,6 @@ const shot = (slug: string, n: number, alt: string): Shot => ({
 export const projects: Project[] = [
   {
     slug: "interpres",
-    icon: "/projects/icons/interpres.svg",
     title: "Canere",
     status: "Live",
     tint: "#e3f3f2", // Canere's --sea-wash; its opening screen ends in a fresco, whose average is beige
@@ -89,7 +86,6 @@ export const projects: Project[] = [
   },
   {
     slug: "trajans-column",
-    icon: "/projects/icons/trajans-column.svg",
     title: "Trajan's Column",
     status: "Live",
     tagline: "The carvings on Trajan's Column, scene by scene, with the Latin explained.",
@@ -126,7 +122,6 @@ export const projects: Project[] = [
   },
   {
     slug: "profe",
-    icon: "/projects/icons/profe.svg",
     title: "Profe",
     status: "Live",
     tagline: "A translator, conjugations, a dictionary and a tutor in seven languages.",
@@ -167,7 +162,6 @@ export const projects: Project[] = [
   },
   {
     slug: "mazurka",
-    icon: "/projects/icons/mazurka.svg",
     title: "Mazurka",
     status: "Live",
     tagline: "Three piano tools: write music and hear harmonies for it, turn playing into a score, and practise with feedback.",
@@ -202,7 +196,6 @@ export const projects: Project[] = [
   },
   {
     slug: "departed",
-    icon: "/projects/icons/departed.svg",
     title: "Departed",
     status: "Live",
     tagline: "A daily history puzzle on a train through time.",
@@ -236,7 +229,6 @@ export const projects: Project[] = [
   },
   {
     slug: "saxon-planner",
-    icon: "/projects/icons/saxon-planner.png",
     title: "Due Process",
     status: "Live",
     tagline: "A free planner for middle and high school students, set to each school's own calendar.",
