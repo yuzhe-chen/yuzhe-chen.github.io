@@ -166,19 +166,6 @@ export default async function ProjectPage({
                 </li>
               ))}
             </ul>
-            {p.feature.credits && (
-              <p className="credits t-small">
-                {p.feature.credits.length > 1 ? "Photographs in the gallery picture: " : "Gallery picture: "}
-                {p.feature.credits.map((c, k) => (
-                  <span key={c.source}>
-                    {k > 0 && "; "}
-                    <a href={c.source}>{c.what}</a> by {c.author},{" "}
-                    {c.licenceUrl ? <a href={c.licenceUrl}>{c.licence}</a> : c.licence}
-                  </span>
-                ))}
-                .
-              </p>
-            )}
           </div>
         </section>
 

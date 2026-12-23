@@ -1065,9 +1065,16 @@ a {
 .photo-row {
   margin-top: var(--sp-5);
 }
+/* five photographs: two across on a phone with the first across the top, five across wider */
+@media (max-width: 759px) {
+  .photo-row .ph:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 8 / 3;
+  }
+}
 @media (min-width: 760px) {
   .photo-row {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
@@ -1689,12 +1696,47 @@ video.vid-stream {
   width: 100%;
   height: auto;
 }
-.credits {
-  margin: var(--sp-4) 0 0;
+/* The Credits page: who made what, grouped; a group's name on the left on a wide screen. */
+.credit-list {
+  display: grid;
+  gap: var(--sp-2) var(--sp-4);
+  margin: var(--sp-5) 0 0;
+  font-size: var(--t-body);
+}
+.credit-list dt {
+  color: var(--fg);
+}
+.credit-list dd {
+  margin: 0 0 var(--sp-3);
   color: var(--muted);
 }
-.credits a {
+.credit-list dd p {
+  margin: 0 0 var(--sp-1);
+}
+.credit-list a {
   color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+}
+.credit-list a:hover {
+  color: var(--fg);
+}
+@media (min-width: 760px) {
+  .credit-list {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+  .credit-list dd {
+    margin: 0;
+  }
+}
+/* the way to the Credits page: small, on the right under the home page's last photographs */
+.credits-link {
+  margin: var(--sp-3) 0 0;
+  text-align: right;
+}
+.credits-link .tlink {
+  font-size: var(--t-small);
 }
 .split {
   display: grid;

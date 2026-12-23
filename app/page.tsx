@@ -145,7 +145,7 @@ export default async function Home() {
                     Performances
                   </h2>
                   <Link className="btn" href="/performances/">
-                    See all
+                    See more
                     <span className="sr-only"> performances</span>
                   </Link>
                 </div>
@@ -287,10 +287,19 @@ export default async function Home() {
                   alt="A gull spreading its wings on a wooden railing at a marina"
                 />
                 <Photo
+                  name="river"
+                  alt="A river at sunset, with trees and buildings in silhouette"
+                />
+                <Photo
                   name="wires"
                   alt="Power lines against a clear evening sky, trees in silhouette"
                 />
               </div>
+              <p className="credits-link t-small">
+                <Link className="tlink" href="/credits/">
+                  Credits
+                </Link>
+              </p>
             </div>
           </section>
         )}

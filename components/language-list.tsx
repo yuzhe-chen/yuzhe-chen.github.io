@@ -42,10 +42,6 @@ export function LanguageList() {
           </li>
         ))}
       </ul>
-      <p className="credits t-small">
-        Definitions from <a href="https://www.merriam-webster.com/">Merriam-Webster</a>
-        {english ? "." : ", translated."}
-      </p>
     </>
   );
 }

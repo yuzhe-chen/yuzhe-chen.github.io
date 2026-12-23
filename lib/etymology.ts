@@ -50,6 +50,9 @@ export const etymologies: Record<string, Etymology[]> = {
   languages: [
     ["Latin ", { t: "lingua, linguae, f." }, ", “tongue”"],
   ],
+  credits: [
+    ["Latin ", { t: "crēdō, crēdere, crēdidī, crēditum" }, ", “to believe, to entrust”"],
+  ],
 };
 
 /**
@@ -137,6 +140,15 @@ export const trails: Record<keyof typeof etymologies, Step[][]> = {
       { lang: "Old French", word: "language" },
       { lang: "Middle English", word: "langage" },
       { lang: "English", word: "language" },
+    ],
+  ],
+  credits: [
+    [
+      { lang: "Latin", word: "crēdō", gloss: "to believe" },
+      { lang: "Latin", word: "crēditum", gloss: "a loan" },
+      { lang: "Italian", word: "credito" },
+      { lang: "Middle French", word: "crédit" },
+      { lang: "English", word: "credit" },
     ],
   ],
 };

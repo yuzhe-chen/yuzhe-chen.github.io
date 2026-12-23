@@ -92,8 +92,8 @@ YoungArts) and forgives one wrong letter in a longer word.
 
 Photographs (the owner's own, in `public/photos/`, captioned only on hover; see below) sit beside things rather than between them, so
 they add no scrolling (owner, 2026-12-22: no photo bands, no section of their own): four small tiles under the
-portrait in Biography, two in the Activities puzzle, his Kennedy Center beside Venues, a row of four at the end of
-Languages, and the road as the
+portrait in Biography, two in the Activities puzzle, his Kennedy Center beside Venues, a row of five at the end of
+Languages (the first across the top on a phone), and the road as the
 404 page's closing divider. The Performances page has no photographs, only the performances (its collage was
 removed, owner, 2026-12-23); no page has a picture beside its title. The tinted panel behind each
 screenshot on the Projects page leaves only `--sp-4` of colour round it.
@@ -104,7 +104,7 @@ is the project's most characteristic picture as its own site shows it (`feature`
 Plaza de España behind Profe's Spanish translator, the inside of a piano for Mazurka, Departed's timeline, the
 Great Falls for Due Process. On hover the current screenshot comes up over it. The Projects page's rows show only the screenshot in its tinted panel, with no
 swap as it scrolls (owner, 2026-12-23: too much motion). Rows are `--sp-5` apart (`--sp-6` when stacked on a phone). The top of a project's own page shows only its
-screenshot. Credits for other people's photos sit under its Screens ("Gallery picture: ...").
+screenshot. Credits for other people's photos are on the Credits page, not the project pages.
 
 Project names: wherever a project is named as a heading (gallery cards, Projects page rows, the project's own page),
 it is its site's own wordmark (`public/projects/wordmarks`, components/wordmark, `markFor` in lib/projects.ts), not
@@ -150,3 +150,8 @@ Photo captions (owner, 2026-12-23): every section picture, tile photo and the pu
 hover as the gallery's pictures do (brightness 0.6, saturation 1.7) and show where they were taken in white body type
 at the lower left (`lib/photos.ts`). Places are read from the originals' location data and kept loose: a place a
 visitor would know, never a street or road ("American road trip" for the road at dusk). The portrait has none.
+
+Credits (owner, 2026-12-23): every credit lives on one page, /credits/ (`app/credits/page.tsx`): the gallery
+pictures' photographers and licences (from each project's `feature.credits`), the owner's own photographs, the
+Merriam-Webster definitions, Wiktionary for the etymologies, and the type. No other page carries a credit line; the
+way there is a small "Credits" text link on the right under the home page's last row of photographs.
