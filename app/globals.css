@@ -992,11 +992,14 @@ a {
 .pz-photo img {
   transition: filter 0.4s var(--ease);
 }
+/* set so the letters stand --sp-2 from both edges as the eye measures them: from the left
+   edge to the first letter's ink (less its side bearing, about 0.09em) and from the bottom
+   edge to the baseline (less the line box's part under the baseline, about 0.41em) */
 .ph-cap {
   position: absolute;
-  left: var(--sp-2);
+  left: calc(var(--sp-2) - 0.09em);
   right: var(--sp-2);
-  bottom: var(--sp-1);
+  bottom: calc(var(--sp-2) - 0.41em);
   color: var(--on-accent);
   font-size: var(--t-body);
   opacity: 0;
