@@ -61,46 +61,52 @@ export default async function Home() {
 
       <main>
         {bio.length > 0 && (
-          <section id="biography" className="ch ch-b ch-first" aria-labelledby="biography-h">
+          <section
+            id="biography"
+            className="ch ch-b ch-first"
+            aria-labelledby="biography-h"
+          >
             <div className="wrap">
               {/* The title: a greeting that turns over, then the name. Above the
                   heading and the text, which are level with each other. */}
               <Greeting name="Julian" label={profile.name} />
               <div className="bio-grid">
-              {/* The left column holds the heading and the portrait, and sticks
+                {/* The left column holds the heading and the portrait, and sticks
                   as one while the biography scrolls past. The portrait takes
                   the width of the column and no more; it does not have to
                   match the height of the text. */}
-              <div className="bio-side">
-                <h2 id="biography-h" className="t-title">
-                  Biography
-                </h2>
-                <Etym k="biography" />
-                {profile.photoLight && (
-                  <figure className="bio-photo">
-                    <Img
-                      src={profile.photoLight}
-                      alt={profile.name}
-                      width={640}
-                      height={640}
-                    />
-                  </figure>
-                )}
-              </div>
-              <div className="bio-copy">
-                {bio.map((p, i) => (
-                  <p key={i} >
-                    {p}
-                  </p>
-                ))}
-              </div>
+                <div className="bio-side">
+                  <h2 id="biography-h" className="t-title">
+                    Biography
+                  </h2>
+                  <Etym k="biography" />
+                  {profile.photoLight && (
+                    <figure className="bio-photo">
+                      <Img
+                        src={profile.photoLight}
+                        alt={profile.name}
+                        width={640}
+                        height={640}
+                      />
+                    </figure>
+                  )}
+                </div>
+                <div className="bio-copy">
+                  {bio.map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
         )}
 
         {activities.length > 0 && (
-          <section id="activities" className="ch" aria-labelledby="activities-h">
+          <section
+            id="activities"
+            className="ch"
+            aria-labelledby="activities-h"
+          >
             {/* The same width as every other section, not the wider one the
                 cards used. */}
             <div className="wrap">
@@ -110,16 +116,26 @@ export default async function Home() {
                 </h2>
                 <Etym k="activities" />
               </div>
-              <Puzzle activities={activities} photos={["/hero-bridge", "/hero-houses"]} />
+              <Puzzle
+                activities={activities}
+                photos={["/hero-bridge", "/hero-houses"]}
+              />
               <div className="photo-break">
-                <Photo name="peak" alt="A snow-covered peak catching the light above dark hills and spruce forest" />
+                <Photo
+                  name="peak"
+                  alt="A snow-covered peak catching the light above dark hills and spruce forest"
+                />
               </div>
             </div>
           </section>
         )}
 
         {videos.length > 0 && (
-          <section id="performances" className="ch ch-b" aria-labelledby="performances-h">
+          <section
+            id="performances"
+            className="ch ch-b"
+            aria-labelledby="performances-h"
+          >
             <div className="wrap">
               <div className="ch-head">
                 <div className="ch-row">
@@ -137,8 +153,16 @@ export default async function Home() {
             <div className="wrap">
               <VideoGrid videos={videos} />
               <div className="photo-break photo-pair">
-                <Photo name="river" alt="A river at sunset, with trees and buildings in silhouette" tall />
-                <Photo name="road" alt="A road at dusk under a pale sky, bare trees along one side" tall />
+                <Photo
+                  name="river"
+                  alt="A river at sunset, with trees and buildings in silhouette"
+                  tall
+                />
+                <Photo
+                  name="road"
+                  alt="A road at dusk under a pale sky, bare trees along one side"
+                  tall
+                />
               </div>
             </div>
           </section>
@@ -162,7 +186,10 @@ export default async function Home() {
                         <li
                           key={item.title}
                           className={`award${
-                            item.kind === "academic" && g.items[i - 1]?.kind === "music" ? " sep" : ""
+                            item.kind === "academic" &&
+                            g.items[i - 1]?.kind === "music"
+                              ? " sep"
+                              : ""
                           }`}
                         >
                           {item.title}
@@ -173,7 +200,10 @@ export default async function Home() {
                 ))}
               </ol>
               <div className="photo-break">
-                <Photo name="rooftops" alt="Red-roofed houses climbing a hill above a wide river" />
+                <Photo
+                  name="rooftops"
+                  alt="Red-roofed houses climbing a hill above a wide river"
+                />
               </div>
             </div>
           </section>
@@ -196,7 +226,10 @@ export default async function Home() {
           <ProjectGallery projects={projects} />
           <div className="wrap">
             <div className="photo-break">
-              <Photo name="coast" alt="Green clifftops above a turquoise cove and the open ocean" />
+              <Photo
+                name="coast"
+                alt="Green clifftops above a turquoise cove and the open ocean"
+              />
             </div>
           </div>
         </section>
@@ -204,21 +237,23 @@ export default async function Home() {
         {venues.length > 0 && (
           <section id="venues" className="ch" aria-labelledby="venues-h">
             <div className="wrap">
-              <div className="ch-head">
-                <h2 id="venues-h" className="t-title">
-                  Venues
-                </h2>
-                <Etym k="venues" />
-              </div>
               <div className="venues">
-                <ul className="rows vrows">
-                  {venues.map((v) => (
-                    <li key={v.name} className="row vrow">
-                      <span className="row-n">{v.name}</span>
-                      <span className="row-m">{v.city}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div>
+                  <div className="ch-head">
+                    <h2 id="venues-h" className="t-title">
+                      Venues
+                    </h2>
+                    <Etym k="venues" />
+                  </div>
+                  <ul className="rows vrows">
+                    {venues.map((v) => (
+                      <li key={v.name} className="row vrow">
+                        <span className="row-n">{v.name}</span>
+                        <span className="row-m">{v.city}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
                 <div className="venues-pic">
                   <Img
                     src="/photos/kennedy-1600.webp"
@@ -234,7 +269,11 @@ export default async function Home() {
           </section>
         )}
 
-        <section id="photographs" className="ch" aria-labelledby="photographs-h">
+        <section
+          id="photographs"
+          className="ch"
+          aria-labelledby="photographs-h"
+        >
           <div className="wrap">
             <div className="ch-head">
               <h2 id="photographs-h" className="t-title">
@@ -243,17 +282,34 @@ export default async function Home() {
               <Etym k="photographs" />
             </div>
             <div className="shots-grid">
-              <Photo name="cliffs" alt="A town on green clifftops high above the sea" wide />
+              <Photo
+                name="cliffs"
+                alt="A town on green clifftops high above the sea"
+                wide
+              />
               <Photo name="clouds" alt="A grassy ridge above a sea of clouds" />
-              <Photo name="rotunda" alt="A domed rotunda and colonnade reflected in a lagoon, with geese on the water" />
-              <Photo name="wires" alt="Power lines against a clear evening sky, trees in silhouette" />
-              <Photo name="gull" alt="A gull spreading its wings on a wooden railing at a marina" />
+              <Photo
+                name="rotunda"
+                alt="A domed rotunda and colonnade reflected in a lagoon, with geese on the water"
+              />
+              <Photo
+                name="wires"
+                alt="Power lines against a clear evening sky, trees in silhouette"
+              />
+              <Photo
+                name="gull"
+                alt="A gull spreading its wings on a wooden railing at a marina"
+              />
             </div>
           </div>
         </section>
 
         {languages.length > 0 && (
-          <section id="languages" className="ch ch-b" aria-labelledby="languages-h">
+          <section
+            id="languages"
+            className="ch ch-b"
+            aria-labelledby="languages-h"
+          >
             <div className="wrap">
               <LanguageList />
               <div className="photo-break">
@@ -278,7 +334,6 @@ export default async function Home() {
           </section>
         )}
       </main>
-
     </>
   );
 }
@@ -287,13 +342,32 @@ export default async function Home() {
  * One of his photographs. Between chapters a wide one spans the column and a tall pair sits
  * side by side; in Photographs they are 4:3 tiles, the first (`wide`) across two columns.
  */
-function Photo({ name, alt, tall, wide }: { name: string; alt: string; tall?: boolean; wide?: boolean }) {
-  const tile = !tall && (wide !== undefined || ["clouds", "rotunda", "wires", "gull"].includes(name));
+function Photo({
+  name,
+  alt,
+  tall,
+  wide,
+}: {
+  name: string;
+  alt: string;
+  tall?: boolean;
+  wide?: boolean;
+}) {
+  const tile =
+    !tall &&
+    (wide !== undefined ||
+      ["clouds", "rotunda", "wires", "gull"].includes(name));
   return (
     <Img
       src={`/photos/${name}-1600.webp`}
       srcSet={`/photos/${name}-800.webp 800w, /photos/${name}-1600.webp 1600w`}
-      sizes={tall ? "(min-width: 1180px) 530px, 50vw" : tile && !wide ? "(min-width: 1180px) 360px, 50vw" : "(min-width: 1180px) 1080px, 100vw"}
+      sizes={
+        tall
+          ? "(min-width: 1180px) 530px, 50vw"
+          : tile && !wide
+            ? "(min-width: 1180px) 360px, 50vw"
+            : "(min-width: 1180px) 1080px, 100vw"
+      }
       alt={alt}
       width={tall ? 1200 : tile ? 1600 : 1600}
       height={tall ? 1600 : tile ? 1200 : 700}
