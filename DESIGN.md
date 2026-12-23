@@ -95,10 +95,15 @@ screenshot on the Projects page leaves only `--sp-4` of colour round it.
 The project gallery: the middle card is exactly as wide as every other section's content (`.wrap`), 16:9. Each card
 is the project's most characteristic picture as its own site shows it (`feature` in lib/projects.ts, files in
 `public/projects/feature`; owner's choice, 2026-12-22): Trajan's Column's hero photo, Canere's Tiber at dusk, the
-Plaza de España behind Profe's Spanish translator with Profe's own wordmark in place of the name, the inside of a
-piano for Mazurka, Departed's timeline, the Great Falls for Due Process. On hover the current screenshot comes up
-over it; the top of each project's page does the same. Credits for other people's photos sit under its Screens.
-Every card is darkened with its colour turned up to make up for it (brightness 0.4, saturation 1.8), with the
+Plaza de España behind Profe's Spanish translator, the inside of a piano for Mazurka, Departed's timeline, the
+Great Falls for Due Process. On hover the current screenshot comes up over it, and the Projects page's rows do the
+same (picture first, the screenshot in its tinted panel on hover). The top of a project's own page shows only its
+screenshot. Credits for other people's photos sit under its Screens ("Gallery picture: ...").
+
+Project names: wherever a project is named as a heading (gallery cards, Projects page rows, the project's own page),
+it is its site's own wordmark (`public/projects/wordmarks`, components/wordmark, `markFor` in lib/projects.ts), not
+our title type: in its own colours on light pages, white on dark pages and over photographs, sizes evened by eye.
+Every card is darkened with its colour turned up to make up for it (brightness 0.5, saturation 1.7), with the
 name in white in the title style resting on the lower left edge; on hover it rises and the project's line unfolds
 under it. One Read more button under the wheel. No fades.
 
@@ -118,9 +123,11 @@ page's title has no picture beside it), so the photos spread through the page (o
 pictures beside the headings).
 
 Project pages: the Open button sits on the title's line at the right, as every section's one action does. Screens
-stay inside the page's margins (`.wrap`), two across, always an even number. A project's own video is served from
-this site (components/demo-video, `public/video`), poster first (Due Process: its logo on white), with no browser or
-YouTube controls: a pause button and a thin progress line show only while the pointer moves over it.
+stay inside the page's margins (`.wrap`), two across, always an even number. A project's video plays from
+YouTube, so plays count as views (components/demo-video), poster first (Due Process: its logo on white) until it is
+actually playing. A clear layer over the player takes the pointer, so YouTube's own bars never show, and the player
+is taller than its box so YouTube's title strip is clipped off; our pause button and a thin progress line show only
+while the pointer moves over it.
 
 The name in the bar: on hover it gives way to the same name in calligraphy (Pinyon Script, OFL,
 `lib/signature-OFL.txt`), drawn as outlines baked into `lib/signature.ts` so no third font loads: each letter's

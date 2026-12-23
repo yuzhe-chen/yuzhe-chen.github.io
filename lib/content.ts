@@ -212,12 +212,12 @@ export const languages = [
     en: "A Sino-Tibetan language, the common language of China, with more native speakers than any other language in the world.",
   },
   {
-    name: "French", level: "Bilingual", lang: "fr", word: "français",
+    name: "French", level: "Bilingual", lang: "fr", word: "Français",
     def: "Langue romane issue du latin, parlée en France, en Belgique, en Suisse, au Canada et dans une grande partie de l’Afrique.",
     en: "A Romance language descended from Latin, spoken in France, Belgium, Switzerland, Canada and much of Africa.",
   },
   {
-    name: "Spanish", level: "Fluent", lang: "es", word: "español",
+    name: "Spanish", level: "Fluent", lang: "es", word: "Español",
     def: "Lengua romance procedente del latín, hablada en España y en gran parte de América.",
     en: "A Romance language that comes from Latin, spoken in Spain and much of the Americas.",
   },
@@ -227,7 +227,7 @@ export const languages = [
     en: "A West Germanic language spoken in Germany, Austria, Switzerland and Liechtenstein.",
   },
   {
-    name: "Italian", level: "Functional", lang: "it", word: "italiano",
+    name: "Italian", level: "Functional", lang: "it", word: "Italiano",
     def: "Lingua romanza derivata dal latino, parlata in Italia, in Svizzera, a San Marino e nella Città del Vaticano.",
     en: "A Romance language derived from Latin, spoken in Italy, Switzerland, San Marino and Vatican City.",
   },

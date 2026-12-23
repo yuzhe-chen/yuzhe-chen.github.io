@@ -45,12 +45,10 @@ export type Project = {
    * project's page show it, and the current screenshot (shots[0]) on hover.
    */
   feature: { name: string; alt: string; credits?: Credit[] };
-  /** The project's own wordmark, shown in place of its name on the gallery card. */
-  wordmark?: string;
   /** A video about the project: the 11-character YouTube id and its title. */
   video?: { id: string; title: string };
-  /** The project's own video, served from this site: the file, its poster and its title. */
-  demo?: { src: string; poster: string; title: string };
+  /** A video about the project on YouTube, played without YouTube's controls: its id, poster and title. */
+  demo?: { id: string; poster: string; title: string };
   /** Words the search also matches. */
   keywords: string;
 };
@@ -149,7 +147,6 @@ export const projects: Project[] = [
       alt: "The Plaza de España in Seville under a blue sky",
       credits: [{ what: "The Plaza de España, Seville", author: "kallerna", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", source: "https://commons.wikimedia.org/wiki/File:Plaza_de_Espa%C3%B1a,_Seville_4.jpg" }],
     },
-    wordmark: "/projects/feature/profe-wordmark-white.svg",
     title: "Profe",
     status: "Live",
     tagline: "A translator, conjugations, a dictionary and a tutor for learners of seven languages.",
@@ -306,7 +303,7 @@ export const projects: Project[] = [
       { date: "2026-12-21", label: "Open to 111 schools, each in its own colours, with Google sign-in" },
     ],
     links: [{ label: "Open Due Process", href: "https://dueprocess.web.app" }],
-    demo: { src: "/video/due-process.mp4", poster: "/video/due-process-poster.webp", title: "Due Process in a minute" },
+    demo: { id: "oINFwMPB888", poster: "/video/due-process-poster.webp", title: "Due Process in a minute" },
     shots: [
       shot("planner", 2, "The Courses page at Langley, with a card for each class and its upcoming assignments and exams"),
       shot("planner", 3, "The Calendar page in month view, with Langley's Green and Gold days marked"),
@@ -316,5 +313,21 @@ export const projects: Project[] = [
     keywords: "due process saxon planner forum school assignments calendar to-do homework study langley fairfax montgomery fcps mcps google docs sheets",
   },
 ];
+
+/**
+ * The project's name as its own site writes it (public/projects/wordmarks), used instead of our
+ * title type wherever the project is named as a heading: on a light page, on a dark page, and
+ * in white over a photograph. Trajan's Column and Departed letter their names in white or
+ * cream, so on a light page they take their dark versions.
+ */
+export const markFor = (slug: string) => {
+  const dir = "/projects/wordmarks";
+  const lightSuffix = slug === "trajans-column" || slug === "departed" ? "-dark" : "";
+  return {
+    light: `${dir}/${slug}${lightSuffix}.svg`,
+    dark: `${dir}/${slug}-white.svg`,
+    photo: `${dir}/${slug}-white.svg`,
+  };
+};
 
 export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);

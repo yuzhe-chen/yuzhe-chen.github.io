@@ -7,6 +7,7 @@ import { SiteNav } from "@/components/site-nav";
 import { Img } from "@/components/img";
 import { OneVideo } from "@/components/video-grid";
 import { DemoVideo } from "@/components/demo-video";
+import { Wordmark } from "@/components/wordmark";
 import { navFromElsewhere } from "@/lib/nav";
 
 export const dynamicParams = false;
@@ -63,7 +64,7 @@ export default async function ProjectPage({
             {/* the title with its one action on the right of its line, as every section's is */}
             <div className="ch-row">
               <h1 id="pp-title" className="t-title">
-                {p.title}
+                <Wordmark slug={p.slug} title={p.title} />
               </h1>
               {site && (
                 <a className="btn" href={site.href} target="_blank" rel="noopener noreferrer">
@@ -76,19 +77,15 @@ export default async function ProjectPage({
               {p.tagline}
             </p>
             {p.status !== "Live" && <p className="muted">{p.status}</p>}
-            {/* the project's own picture, and its current screenshot over it on hover */}
             <div className="pp-shot">
               <Img
-                src={`/projects/feature/${p.feature.name}-1600.webp`}
-                srcSet={`/projects/feature/${p.feature.name}-800.webp 800w, /projects/feature/${p.feature.name}-1600.webp 1600w`}
-                sizes="(min-width: 1080px) 1032px, 100vw"
-                alt={p.feature.alt}
-                width={1600}
-                height={900}
+                src={p.shots[0].src}
+                alt={p.shots[0].alt}
+                width={1280}
+                height={800}
                 loading="eager"
                 fetchPriority="high"
               />
-              <Img className="pp-shot-over" src={p.shots[0].src} alt="" width={1280} height={800} />
             </div>
           </div>
         </section>
@@ -143,7 +140,7 @@ export default async function ProjectPage({
                 </h2>
                 <div >
                   {p.demo ? (
-                    <DemoVideo src={p.demo.src} poster={p.demo.poster} title={p.demo.title} />
+                    <DemoVideo id={p.demo.id} poster={p.demo.poster} title={p.demo.title} />
                   ) : (
                     p.video && <OneVideo video={p.video} />
                   )}
@@ -171,6 +168,7 @@ export default async function ProjectPage({
             </ul>
             {p.feature.credits && (
               <p className="credits t-small">
+                {p.feature.credits.length > 1 ? "Photographs in the gallery picture: " : "Gallery picture: "}
                 {p.feature.credits.map((c, k) => (
                   <span key={c.source}>
                     {k > 0 && "; "}

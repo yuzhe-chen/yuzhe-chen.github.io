@@ -121,7 +121,7 @@ export default async function Home() {
                 activities={activities}
                 photos={["/hero-bridge", "/hero-houses"]}
               />
-              <div className="divider">
+              <div className="divider divider-clouds">
                 <Photo
                   name="clouds"
                   alt="A grassy ridge above a sea of clouds"

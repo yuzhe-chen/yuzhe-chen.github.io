@@ -183,7 +183,6 @@ a {
   width: max-content;
   max-width: min(720px, calc(100vw - 2 * var(--sp-3)));
   padding: var(--sp-2) var(--sp-3);
-  border: 1px solid var(--rule);
   border-radius: var(--r-img);
   background: var(--bg);
   transform-origin: 24px 0;
@@ -1018,7 +1017,14 @@ a {
   object-fit: cover;
   border-radius: var(--r-card);
 }
+/* the clouds, cropped above the hillside on the left so no stray strip of land shows */
+.divider-clouds img {
+  object-position: 50% 40%;
+}
 @media (max-width: 639px) {
+  .divider-clouds img {
+    object-position: 50% 22%;
+  }
   .divider img {
     aspect-ratio: 5 / 2;
     border-radius: var(--r-img);
@@ -1104,14 +1110,30 @@ video.vid-stream {
   overflow: hidden;
   background: var(--card);
 }
-.demo video {
-  display: block;
+.demo-player,
+.demo-player iframe,
+.demo-cover,
+.demo-poster {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  border: 0;
+}
+.demo-poster {
   object-fit: cover;
+}
+/* the player is taller than its box, so YouTube letterboxes the video into exactly the box and
+   its own title strip and corner marks fall outside it, where the box clips them */
+.demo .demo-player {
+  top: -80px;
+  bottom: -80px;
+  height: auto;
+}
+.demo-cover {
   cursor: pointer;
 }
-.demo:not([data-controls]) video {
+.demo:not([data-controls]) .demo-cover {
   cursor: none;
 }
 .demo-start {
@@ -1313,7 +1335,7 @@ video.vid-stream {
 /* Darker, not greyer: the picture itself is dimmed and its colour turned up a little, so
    it keeps its hues under the white name. */
 .wheel-img img {
-  filter: brightness(0.4) saturate(1.8);
+  filter: brightness(0.5) saturate(1.7);
 }
 /* the screenshot lies over the picture and comes up when the card is pointed at */
 .wheel-img .wheel-shot {
@@ -1325,10 +1347,32 @@ video.vid-stream {
 .wheel-card[data-pos="0"]:hover .wheel-shot {
   opacity: 1;
 }
-.wheel-mark {
+/* A project's own wordmark in place of its name (components/wordmark): about as tall as the
+   title type's capitals, its own colours on light pages, white on dark ones. */
+.wm {
   display: block;
-  height: 0.9em;
+  height: 0.8em;
   width: auto;
+  max-width: 100%;
+}
+/* evened out by eye, so every name's letters stand about as tall as the others' */
+.wm[src*="/profe"] {
+  height: 1.1em;
+}
+.wm[src*="/saxon-planner"] {
+  height: 1.1em;
+}
+.wm[src*="/interpres"] {
+  height: 0.72em;
+}
+.wm-dark {
+  display: none;
+}
+:root[data-theme="dark"] .wm-light {
+  display: none;
+}
+:root[data-theme="dark"] .wm-dark {
+  display: block;
 }
 /* The name sits in the lower left corner; the project's line comes in under it on hover. */
 .wheel-name {
@@ -1578,8 +1622,25 @@ video.vid-stream {
   border-radius: var(--r-img);
   transition: transform var(--dur) var(--ease-spring);
 }
+.work-pic {
+  position: relative;
+  overflow: hidden;
+}
+.work-pic .work-feature {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  transition: opacity 0.4s var(--ease);
+}
 @media (hover: hover) {
-  .work-pic:hover img {
+  .work-pic:hover .work-feature {
+    opacity: 0;
+  }
+}
+@media (hover: hover) {
+  .work-pic:hover img:not(.work-feature) {
     transform: scale(1.02);
   }
 }
@@ -1618,28 +1679,10 @@ video.vid-stream {
   border: 1px solid var(--rule);
   border-bottom: 0;
 }
-.pp-shot {
-  position: relative;
-}
 .pp-shot img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-.pp-shot .pp-shot-over {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  object-position: top;
-  opacity: 0;
-  transition: opacity 0.4s var(--ease);
-}
-@media (hover: hover) {
-  .pp-shot:hover .pp-shot-over {
-    opacity: 1;
-  }
 }
 .credits {
   margin: var(--sp-4) 0 0;

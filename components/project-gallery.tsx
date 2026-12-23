@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Wordmark } from "@/components/wordmark";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Project } from "@/lib/projects";
@@ -144,12 +145,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
               </div>
               <div className="wheel-name">
                 <h3 className="t-title">
-                  {p.wordmark ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- the project's own wordmark
-                    <img className="wheel-mark" src={p.wordmark} alt={p.title} />
-                  ) : (
-                    p.title
-                  )}
+                  <Wordmark slug={p.slug} title={p.title} onPhoto />
                 </h3>
                 {/* folded away until the card is pointed at, so the name sits on the bottom edge
                     and rises to make room for the line */}
