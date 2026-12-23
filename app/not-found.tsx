@@ -18,23 +18,26 @@ export default function NotFound() {
       <SiteNav items={navFromElsewhere} name={profile.shortName} />
       <main>
         <section className="page-head" aria-labelledby="nf-title">
-          <div className="wrap page-head-in">
-            <div>
+          <div className="wrap">
             <h1 id="nf-title" className="t-title">
               Error 404
             </h1>
             <Etym k="error" />
             <p className="t-body">
-              There&rsquo;s no page at this address. In Latin, an error is a wandering, so you&rsquo;ve only strayed a little.
+              There&rsquo;s no page at this address. In Latin, an error is a
+              wandering, so you&rsquo;ve only strayed a little.
             </p>
-            <p  style={{ marginTop: "var(--sp-4)" }}>
+            <p style={{ marginTop: "var(--sp-4)" }}>
               <Link className="btn" href="/">
                 Go to the home page
               </Link>
             </p>
-            </div>
-            <div className="page-head-pic">
-              <Photo name="road" alt="A road at dusk under a pale sky, bare trees along one side" sizes="(min-width: 900px) 420px, 0px" />
+            <div className="divider divider-road">
+              <Photo
+                name="road"
+                alt="A road at dusk under a pale sky, bare trees along one side"
+                sizes="(min-width: 1080px) 1032px, 100vw"
+              />
             </div>
           </div>
         </section>

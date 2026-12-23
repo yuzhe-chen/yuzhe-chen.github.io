@@ -89,7 +89,8 @@ The status of a project is shown only when it is not yet open to everyone.
 Photographs (the owner's own, in `public/photos/`, no captions) sit beside things rather than between them, so
 they add no scrolling (owner, 2026-12-22: no photo bands, no section of their own): four small tiles under the
 portrait in Biography, two in the Activities puzzle, his Kennedy Center beside Venues, a row of four at the end of
-Languages, and one beside the title of the Performances and 404 pages (wide screens only). The tinted panel behind each
+Languages, and a five-photo collage closing the Performances page (the tall river beside two rows of four), and the road as the
+404 page's closing divider; no page has a picture beside its title. The tinted panel behind each
 screenshot on the Projects page leaves only `--sp-4` of colour round it.
 
 The project gallery: the middle card is exactly as wide as every other section's content (`.wrap`), 16:9. Each card
@@ -131,7 +132,8 @@ while the pointer moves over it.
 
 The name in the bar: on hover it gives way to the same name in calligraphy (Pinyon Script, OFL,
 `lib/signature-OFL.txt`), drawn as outlines baked into `lib/signature.ts` so no third font loads: it is written
-once, left to right (a clip that opens over a second), centred on the bar, and gone the instant the pointer leaves.
+once, left to right (a clip that opens over a second), and un-written right to left when the pointer leaves, then
+the typed name returns. Centred on the bar, 3px lower, so its n sits on the typed n's line.
 Under reduced motion it appears at once.
 
 The greeting above the biography, the etymology line under each heading (pressing it opens the word's journey to
