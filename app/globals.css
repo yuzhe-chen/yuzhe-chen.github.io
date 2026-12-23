@@ -978,6 +978,57 @@ a {
     justify-self: end;
   }
 }
+/* One of his photographs (components/photo): the frame crops it. Pointed at, it dims as
+   the gallery's pictures do and says, in white body type, where it was taken. */
+.ph {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+}
+.ph img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ph img,
+.pz-photo img {
+  transition: filter 0.4s var(--ease);
+}
+.ph-cap {
+  position: absolute;
+  left: var(--sp-3);
+  right: var(--sp-3);
+  bottom: var(--sp-2);
+  color: var(--on-accent);
+  font-size: var(--t-body);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+}
+/* inside a puzzle piece the words keep clear of its tabs, as the activities' do */
+.pz .ph-cap {
+  left: 16%;
+  right: 16%;
+  bottom: 15%;
+}
+@media (hover: hover) {
+  .ph:hover img,
+  .pz-photo:hover img {
+    filter: brightness(0.6) saturate(1.7);
+  }
+  .ph:hover .ph-cap,
+  .pz-photo:hover .ph-cap {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph img,
+  .pz-photo img,
+  .ph-cap {
+    transition: none;
+  }
+}
 /* His photographs as small 4:3 tiles: two across under the portrait, a row of four at
    the end of the page (two across on a phone). */
 .photo-tiles {
@@ -985,11 +1036,8 @@ a {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--sp-2);
 }
-.photo-tiles img {
-  width: 100%;
-  height: auto;
+.photo-tiles .ph {
   aspect-ratio: 4 / 3;
-  object-fit: cover;
   border-radius: var(--r-img);
 }
 /* A photograph as a divider at the end of a section, inside the page's margins: a wide,
@@ -997,12 +1045,8 @@ a {
 .divider {
   margin-top: var(--sp-6);
 }
-.divider img {
-  display: block;
-  width: 100%;
-  height: auto;
+.divider .ph {
   aspect-ratio: 4 / 1;
-  object-fit: cover;
   border-radius: var(--r-card);
 }
 /* the clouds, cropped above the hillside on the left so no stray strip of land shows */
@@ -1013,7 +1057,7 @@ a {
   .divider-clouds img {
     object-position: 50% 22%;
   }
-  .divider img {
+  .divider .ph {
     aspect-ratio: 5 / 2;
     border-radius: var(--r-img);
   }
@@ -1036,16 +1080,13 @@ a {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-rows: 160px;
 }
-.collage img {
-  display: block;
-  width: 100%;
+.collage .ph {
   height: 100%;
-  object-fit: cover;
   border-radius: var(--r-img);
   transition: transform var(--dur) var(--ease-spring);
 }
 @media (max-width: 759px) {
-  .collage img:first-child {
+  .collage .ph:first-child {
     grid-column: 1 / -1;
     grid-row: span 2;
   }
@@ -1057,29 +1098,29 @@ a {
     grid-auto-rows: auto;
     grid-template-areas: "a b c" "a d e";
   }
-  .collage img:first-child {
+  .collage .ph:first-child {
     grid-area: a;
   }
-  .collage img:nth-child(2) {
+  .collage .ph:nth-child(2) {
     grid-area: b;
   }
-  .collage img:nth-child(3) {
+  .collage .ph:nth-child(3) {
     grid-area: c;
   }
-  .collage img:nth-child(4) {
+  .collage .ph:nth-child(4) {
     grid-area: d;
   }
-  .collage img:nth-child(5) {
+  .collage .ph:nth-child(5) {
     grid-area: e;
   }
 }
 @media (hover: hover) {
-  .collage img:hover {
+  .collage .ph:hover {
     transform: scale(1.02);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .collage img {
+  .collage .ph {
     transition: none;
   }
 }

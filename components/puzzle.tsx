@@ -1,3 +1,4 @@
+import { places } from "@/lib/photos";
 import { Img } from "@/components/img";
 import { PIECE_OUT, PIECE_PULL, puzzleLayout } from "@/lib/puzzle";
 
@@ -133,6 +134,9 @@ export function Puzzle({
                     width={1400}
                     height={1050}
                   />
+                  {places[cell.photo.base.replace(/^\//, "")] && (
+                    <span className="ph-cap">{places[cell.photo.base.replace(/^\//, "")]}</span>
+                  )}
                 </div>
               </li>
             );

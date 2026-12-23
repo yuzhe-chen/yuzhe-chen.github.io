@@ -146,3 +146,8 @@ The greeting above the biography, the etymology line under each heading (pressin
 English, from `trails` in `lib/etymology.ts`, its steps oldest first and joined by ">", the historical linguists'
 sign for "became"; never dashes or arrows), and the turning project gallery. Sections no longer fade in on
 scroll (owner, 2026-12-22): everything is there when the page loads.
+
+Photo captions (owner, 2026-12-23): every section picture, collage and tile photo, and the puzzle's photographs, dim on
+hover as the gallery's pictures do (brightness 0.6, saturation 1.7) and show where they were taken in white body type
+at the lower left (`lib/photos.ts`). Places are read from the originals' location data and kept loose: a place a
+visitor would know, never a street or road ("American road trip" for the road at dusk). The portrait has none.
