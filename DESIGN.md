@@ -149,7 +149,7 @@ scroll (owner, 2026-12-22): everything is there when the page loads.
 Photo captions (owner, 2026-12-23): every section picture, tile photo and the puzzle's photographs, dim on
 hover as the gallery's pictures do (brightness 0.6, saturation 1.7) and show where they were taken in white body type
 at the lower left (`lib/photos.ts`). Places are read from the originals' location data and kept loose: a place a
-visitor would know, never a street or road ("American road trip" for the road at dusk). The portrait has none.
+visitor would know, never a street or road ("American Road Trip" for the road at dusk). The portrait has none.
 
 Credits (owner, 2026-12-23): every credit lives on one page, /credits/ (`app/credits/page.tsx`): the gallery
 pictures' photographers and licences (from each project's `feature.credits`), the owner's own photographs, the

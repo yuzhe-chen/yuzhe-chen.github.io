@@ -17,5 +17,5 @@ export const places: Record<string, string> = {
   kennedy: "The Kennedy Center, Washington, D.C.",
   river: "The Charles River, Boston",
   wires: "Northern Virginia",
-  road: "American road trip",
+  road: "American Road Trip",
 };
