@@ -197,39 +197,40 @@ export const activities = [
 ];
 
 /**
- * Each language as its own dictionary would define it: the headword and the line in that
- * language, with an English version for the Translate button.
+ * Each language with Merriam-Webster's definition of it (the noun sense for the language,
+ * word for word, as merriam-webster.com gave it on 2026-12-23): `en` is that definition and
+ * `def` is a translation of it into the language itself, so Translate swaps between the two.
  */
 export const languages = [
   {
     name: "English", level: "Native", lang: "en", word: "English",
-    def: "A West Germanic language that began in England and is now spoken around the world.",
-    en: "A West Germanic language that began in England and is now spoken around the world.",
+    def: "The language of the people of England and the U.S. and many areas now or formerly under British control.",
+    en: "The language of the people of England and the U.S. and many areas now or formerly under British control.",
   },
   {
     name: "Chinese", level: "Native", lang: "zh-Hans", word: "中文",
-    def: "汉藏语系的一种语言，是中国的通用语言，母语使用者人数居世界首位。",
-    en: "A Sino-Tibetan language, the common language of China, with more native speakers than any other language in the world.",
+    def: "中国人使用的一组相关语言，口语往往彼此听不懂，却共用同一套文字，构成汉藏语系的一个语族，尤指普通话。",
+    en: "A group of related languages used by the people of China that are often mutually unintelligible in their spoken form but share a single system of writing and that constitute a branch of the Sino-Tibetan language family, especially Mandarin.",
   },
   {
     name: "French", level: "Bilingual", lang: "fr", word: "Français",
-    def: "Langue romane issue du latin, parlée en France, en Belgique, en Suisse, au Canada et dans une grande partie de l’Afrique.",
-    en: "A Romance language descended from Latin, spoken in France, Belgium, Switzerland, Canada and much of Africa.",
+    def: "Langue romane issue du latin vulgaire parlé dans le nord et le centre de la Gaule transalpine, devenue la langue littéraire et officielle de la France.",
+    en: "A Romance language that developed out of the Vulgar Latin spoken in northern and central Transalpine Gaul and that became the literary and official language of France.",
   },
   {
     name: "Spanish", level: "Fluent", lang: "es", word: "Español",
-    def: "Lengua romance procedente del latín, hablada en España y en gran parte de América.",
-    en: "A Romance language that comes from Latin, spoken in Spain and much of the Americas.",
+    def: "La lengua romance de la mayor parte de España y de los países colonizados por los españoles.",
+    en: "The Romance language of the largest part of Spain and of the countries colonized by Spaniards.",
   },
   {
     name: "German", level: "Functional", lang: "de", word: "Deutsch",
-    def: "Westgermanische Sprache, die in Deutschland, Österreich, der Schweiz und Liechtenstein gesprochen wird.",
-    en: "A West Germanic language spoken in Germany, Austria, Switzerland and Liechtenstein.",
+    def: "Die germanische Sprache, die hauptsächlich in Deutschland, Österreich und Teilen der Schweiz gesprochen wird.",
+    en: "The Germanic language spoken mainly in Germany, Austria, and parts of Switzerland.",
   },
   {
     name: "Italian", level: "Functional", lang: "it", word: "Italiano",
-    def: "Lingua romanza derivata dal latino, parlata in Italia, in Svizzera, a San Marino e nella Città del Vaticano.",
-    en: "A Romance language derived from Latin, spoken in Italy, Switzerland, San Marino and Vatican City.",
+    def: "La lingua romanza degli italiani.",
+    en: "The Romance language of the Italians.",
   },
 ];
 

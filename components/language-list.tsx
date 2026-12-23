@@ -5,8 +5,8 @@ import { Etym } from "@/components/etym";
 import { languages } from "@/lib/content";
 
 /**
- * The Languages heading and list. Each language is defined in itself, as its own
- * dictionary would; Translate swaps every line for its English version.
+ * The Languages heading and list. Each language is given Merriam-Webster's definition,
+ * translated into the language itself; Translate swaps every line for the English original.
  */
 export function LanguageList() {
   const [english, setEnglish] = useState(false);
@@ -42,6 +42,10 @@ export function LanguageList() {
           </li>
         ))}
       </ul>
+      <p className="credits t-small">
+        Definitions from <a href="https://www.merriam-webster.com/">Merriam-Webster</a>
+        {english ? "." : ", translated."}
+      </p>
     </>
   );
 }
