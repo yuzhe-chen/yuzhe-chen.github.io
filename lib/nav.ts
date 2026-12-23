@@ -21,3 +21,8 @@ export const navFromElsewhere: NavItem[] = nav.map((i) => ({
   ...i,
   href: i.href ?? `/#${i.id}`,
 }));
+
+/** From a project's own page: Projects goes to the page of all projects, the rest go home. */
+export const navFromProject: NavItem[] = navFromElsewhere.map((i) =>
+  i.id === "projects" ? { ...i, href: "/projects/" } : i,
+);

@@ -8,7 +8,7 @@ import { Img } from "@/components/img";
 import { OneVideo } from "@/components/video-grid";
 import { DemoVideo } from "@/components/demo-video";
 import { Wordmark } from "@/components/wordmark";
-import { navFromElsewhere } from "@/lib/nav";
+import { navFromProject } from "@/lib/nav";
 
 export const dynamicParams = false;
 
@@ -56,7 +56,7 @@ export default async function ProjectPage({
   return (
     <>
       <div id="top" aria-hidden />
-      <SiteNav items={navFromElsewhere} name={profile.shortName} current="projects" />
+      <SiteNav items={navFromProject} name={profile.shortName} current="projects" />
 
       <main>
         <section className="pp-hero" aria-labelledby="pp-title">
