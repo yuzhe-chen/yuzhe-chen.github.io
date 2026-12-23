@@ -1359,6 +1359,10 @@ video.vid-stream {
 /* Darker, not greyer: the picture itself is dimmed and its colour turned up a little, so
    it keeps its hues under the white name. */
 .wheel-img img {
+  filter: brightness(0.6) saturate(1.7);
+}
+/* the screenshot keeps the deeper dim */
+.wheel-img .wheel-shot {
   filter: brightness(0.5) saturate(1.7);
 }
 /* the screenshot lies over the picture and comes up when the card is pointed at */

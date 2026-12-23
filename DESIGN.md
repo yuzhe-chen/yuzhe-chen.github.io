@@ -108,7 +108,7 @@ screenshot. Credits for other people's photos sit under its Screens ("Gallery pi
 Project names: wherever a project is named as a heading (gallery cards, Projects page rows, the project's own page),
 it is its site's own wordmark (`public/projects/wordmarks`, components/wordmark, `markFor` in lib/projects.ts), not
 our title type: in its own colours on light pages, white on dark pages and over photographs, sizes evened by eye.
-Every card is darkened with its colour turned up to make up for it (brightness 0.5, saturation 1.7), with the
+Every card is darkened with its colour turned up to make up for it (the picture at brightness 0.6, the screenshot at 0.5, both at saturation 1.7), with the
 name in white in the title style resting on the lower left edge; on hover it rises and the project's line unfolds
 under it. One Read more button under the wheel. No fades.
 
