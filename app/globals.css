@@ -1097,30 +1097,6 @@ a {
 }
 
 /* ---- performances: two across ------------------------------------------ */
-/* The home page's performances as a journey (components/journey): one thin line behind the
-   videos, showing in the gaps and in the curves outside them. */
-.journey {
-  position: relative;
-}
-.journey > .vgrid {
-  position: relative;
-  z-index: 1;
-}
-.journey-line {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.journey-line path {
-  fill: none;
-  stroke: var(--btn);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 .vgrid {
   display: grid;
   gap: var(--sp-5) var(--sp-4);

@@ -86,11 +86,6 @@ The status of a project is shown only when it is not yet open to everyone.
 
 ## Kept on purpose (owner's choices)
 
-The home page's Performances section is a journey (components/journey): one thin green line runs from the first
-video to the one beside it, curves down the outside to the one underneath, runs back across, and so on; it lies
-behind the videos (showing only in the gaps and the outer curves, never across a title) and draws itself as the
-section scrolls into view. The full Performances page stays plain.
-
 Search (components/site-search) looks through what the sections say as well as the pages: every award, activity,
 performance, venue and language, and the biography. It ignores capitals, accents and spaces ("youngarts" finds
 YoungArts) and forgives one wrong letter in a longer word.
