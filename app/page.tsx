@@ -198,11 +198,17 @@ export default async function Home() {
                 </h2>
                 <Etym k="venues" />
               </div>
-              <ul className="rows">
+              <ul className="rows vrows">
                 {venues.map((v) => (
-                  <li key={v.name} className="row">
+                  <li key={v.name} className="row vrow">
                     <span className="row-n">{v.name}</span>
                     <span className="row-m">{v.city}</span>
+                    {v.photo && (
+                      <figure className="vrow-pic" aria-hidden>
+                        <Img src={v.photo.src} alt="" width={960} height={640} loading="lazy" />
+                        <figcaption>{v.photo.credit}</figcaption>
+                      </figure>
+                    )}
                   </li>
                 ))}
               </ul>

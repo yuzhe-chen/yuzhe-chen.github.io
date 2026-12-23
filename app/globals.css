@@ -476,7 +476,8 @@ a {
   opacity: 0;
   visibility: hidden;
   transform: translate(-50%, -4px);
-  transition: opacity 0.2s var(--ease), transform var(--dur) var(--ease-spring), visibility 0.2s;
+  /* Leaving: gone at once, so nothing lingers over the page. Arriving: see :hover. */
+  transition: none;
   pointer-events: none;
 }
 @media (hover: hover) {
@@ -487,6 +488,7 @@ a {
     opacity: 1;
     visibility: visible;
     transform: translate(-50%, 0);
+    transition: opacity 0.2s var(--ease), transform var(--dur) var(--ease-spring);
   }
 }
 /* Pressing a button gives a little and springs back. */
@@ -1003,6 +1005,64 @@ a {
 .row-m {
   color: var(--muted);
   font-size: var(--t-body);
+}
+/* Venues: on a wide screen with a pointer, the row under it takes a soft tint and its
+   hall's photo comes in on the right. The list keeps the left two thirds for this. */
+.vrow-pic {
+  display: none;
+}
+@media (hover: hover) and (min-width: 900px) {
+  .vrows {
+    position: relative;
+  }
+  .vrow {
+    position: relative;
+    width: 62%;
+    margin-inline: calc(var(--sp-2) * -1);
+    padding-inline: var(--sp-2);
+    border-radius: var(--r-img);
+    transition: background-color 0.2s var(--ease);
+  }
+  .vrow:hover {
+    background: color-mix(in srgb, var(--fg) 5%, transparent);
+  }
+  .vrow-pic {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: calc(100% + var(--sp-5));
+    width: calc((100% / 0.62) * 0.38 - var(--sp-5) + var(--sp-2));
+    margin: 0;
+    opacity: 0;
+    transform: translateY(-50%) scale(0.96);
+    transition: none;
+    pointer-events: none;
+  }
+  .vrow:hover .vrow-pic {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+    transition: opacity 0.2s var(--ease), transform var(--dur) var(--ease-spring);
+  }
+  .vrow-pic img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--r-img);
+  }
+  .vrow-pic figcaption {
+    margin-top: var(--sp-1);
+    color: var(--muted);
+    font-size: var(--t-cap);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vrow-pic,
+  .vrow:hover .vrow-pic {
+    transform: translateY(-50%);
+    transition: none;
+  }
 }
 /* A language: its name and level on one line, its dictionary line under them. On a wide
    screen the line sits between them, the name on the Awards years' column and the level on
