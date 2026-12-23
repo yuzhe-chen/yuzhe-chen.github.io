@@ -185,17 +185,20 @@ export function SiteNav({
 
   useEffect(() => {
     if (current) return;
-    const ids = items.filter((i) => !i.href).map((i) => i.id);
+    // each tab's own section and any it also stands for, in page order
+    const tabs = items.filter((i) => !i.href);
+    const owner = new Map<string, string>();
+    for (const t of tabs) for (const id of [t.id, ...(t.also ?? [])]) owner.set(id, t.id);
     const seen = new Map<string, boolean>();
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) seen.set(e.target.id, e.isIntersecting);
-        const first = ids.find((id) => seen.get(id));
-        setActive(first ?? null);
+        const first = [...owner.keys()].find((id) => seen.get(id));
+        setActive(first ? owner.get(first)! : null);
       },
       { rootMargin: "-30% 0px -60% 0px" },
     );
-    ids.forEach((id) => {
+    owner.forEach((_, id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });
