@@ -169,8 +169,6 @@ export const activities = [
     period: "2026",
     title: "Featured Artist, Daily Joy",
     org: "NPR",
-    description:
-      "Featured as a performing artist on NPR's short daily music program.",
   },
   {
     period: "Summer 2024-present",
@@ -190,13 +188,11 @@ export const activities = [
     period: "2025-present",
     title: "Runner",
     org: "Cross Country, Langley High School",
-    description: "Two seasons of cross country.",
   },
   {
     period: "2024-present",
     title: "Member",
     org: "Latin Club, Langley High School",
-    description: "Member since freshman year.",
   },
 ];
 

@@ -115,6 +115,9 @@ export function SiteNav({
   const [active, setActive] = useState<string | null>(current ?? null);
   const [open, setOpen] = useState(false);
   const linksRef = useRef<HTMLUListElement>(null);
+  // Where the highlight is, kept across changes of the current section, so a change made
+  // by scrolling glides like one made by pointing.
+  const hlAt = useRef<{ shown: boolean; l: number }>({ shown: false, l: 0 });
 
   /* The highlight: one soft shape that follows the pointer along the tabs and goes back
      to the current tab when the pointer leaves. It moves edge by edge: the edge in front
@@ -125,23 +128,22 @@ export function SiteNav({
     const hl = ul?.querySelector<HTMLElement>(".bar-hl");
     if (!ul || !hl) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let shown = false;
-    let lastL = 0;
+    const at = hlAt.current;
     let settle = 0;
     const tab = (id: string | null) =>
       id ? ul.querySelector<HTMLElement>(`a[data-id="${id}"]`) : null;
     const moveTo = (a: HTMLElement | null) => {
       if (!a || ul.offsetParent === null) {
         hl.style.opacity = "0";
-        shown = false;
+        at.shown = false;
         return;
       }
       const l = a.offsetLeft;
       const r = ul.clientWidth - (l + a.offsetWidth);
-      if (!shown || still) {
+      if (!at.shown || still) {
         hl.style.transition = "none";
-      } else if (l !== lastL) {
-        const right = l > lastL;
+      } else if (l !== at.l) {
+        const right = l > at.l;
         const lead = "0.22s", lag = "0.4s";
         hl.style.transition = [
           `left ${right ? lag : lead} var(--ease-spring)`,
@@ -156,8 +158,8 @@ export function SiteNav({
       hl.style.left = `${l}px`;
       hl.style.right = `${r}px`;
       hl.style.opacity = "1";
-      lastL = l;
-      shown = true;
+      at.l = l;
+      at.shown = true;
     };
     moveTo(tab(active));
     const over = (e: PointerEvent) => {
@@ -166,7 +168,7 @@ export function SiteNav({
     };
     const leave = () => moveTo(tab(active));
     const resize = () => {
-      shown = false;
+      at.shown = false;
       moveTo(tab(active));
     };
     ul.addEventListener("pointerover", over);

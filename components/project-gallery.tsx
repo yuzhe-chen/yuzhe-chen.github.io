@@ -4,9 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Project } from "@/lib/projects";
-import type { Tint } from "@/lib/tints";
 import { Img } from "@/components/img";
-import { tintProps } from "@/components/project-parts";
 
 const AUTOPLAY_MS = 5200;
 
@@ -34,7 +32,7 @@ function Chevron({ dir }: { dir: "l" | "r" }) {
  * paused, hovered or focused. Clicking a side card brings it to the middle;
  * the whole middle card opens its project's page.
  */
-export function ProjectGallery({ projects, tints = {} }: { projects: Project[]; tints?: Record<string, Tint | null> }) {
+export function ProjectGallery({ projects }: { projects: Project[] }) {
   const n = projects.length;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -111,7 +109,6 @@ export function ProjectGallery({ projects, tints = {} }: { projects: Project[]; 
               key={p.slug}
               className="wheel-card"
               data-pos={pos}
-              {...tintProps(tints[p.slug])}
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${n}: ${p.title}`}
@@ -125,7 +122,7 @@ export function ProjectGallery({ projects, tints = {} }: { projects: Project[]; 
                 else if (pos !== "far") setActive(i);
               }}
             >
-              <div className="wheel-img fade-img">
+              <div className="wheel-img">
                 <Img
                   src={p.shots[0].src}
                   alt={here ? p.shots[0].alt : ""}
@@ -134,21 +131,16 @@ export function ProjectGallery({ projects, tints = {} }: { projects: Project[]; 
                   loading={i < 3 ? "eager" : "lazy"}
                 />
               </div>
-              <div className="wheel-copy">
-                <h3 className="t-h3">{p.title}</h3>
-                <p>{p.tagline}</p>
-                <Link
-                  className="btn btn-sm"
-                  href={`/projects/${p.slug}/`}
-                  tabIndex={here ? 0 : -1}
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  Read more
-                </Link>
-              </div>
+              <h3 className="wheel-name t-title">{p.title}</h3>
             </article>
           );
         })}
+      </div>
+
+      <div className="wheel-go">
+        <Link className="btn" href={`/projects/${projects[active].slug}/`}>
+          Read more<span className="sr-only"> about {projects[active].title}</span>
+        </Link>
       </div>
 
       <div className="wheel-ctl no-print">

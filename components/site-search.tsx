@@ -155,7 +155,7 @@ export function SearchOverlay() {
               setActive(0);
             }}
           />
-          <button type="button" className="t-cap muted" onClick={close} aria-label="Close search">
+          <button type="button" className="t-small muted" onClick={close} aria-label="Close search">
             Esc
           </button>
         </div>

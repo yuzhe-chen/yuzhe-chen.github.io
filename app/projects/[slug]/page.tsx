@@ -68,10 +68,10 @@ export default async function ProjectPage({
       <main>
         <section className="pp-hero" aria-labelledby="pp-title">
           <div className="wrap">
-            <h1 id="pp-title" className="t-hero">
+            <h1 id="pp-title" className="t-title">
               {p.title}
             </h1>
-            <p className="t-lead">
+            <p className="t-body">
               {p.tagline}
             </p>
             {p.status !== "Live" && <p className="muted">{p.status}</p>}
@@ -99,7 +99,7 @@ export default async function ProjectPage({
         <section id="overview" className="ch ch-b" aria-label="Overview">
           <div className="wrap" style={{ display: "grid", gap: "var(--chapter)" }}>
             <div className="split">
-              <h2 className="t-h2">Why</h2>
+              <h2 className="t-title">Why</h2>
               <div className="big-p">
                 {p.story.map((t) => (
                   <p key={t}>{t}</p>
@@ -107,7 +107,7 @@ export default async function ProjectPage({
               </div>
             </div>
             <div className="split">
-              <h2 className="t-h2">What it does</h2>
+              <h2 className="t-title">What it does</h2>
               <div >
                 {p.features.map((t) => (
                   <p key={t}>{t}</p>
@@ -121,7 +121,7 @@ export default async function ProjectPage({
           <section id="history" className="ch" aria-labelledby="history-h">
             <div className="wrap">
               <div className="split">
-                <h2 id="history-h" className="t-h2">
+                <h2 id="history-h" className="t-title">
                   History
                 </h2>
                 <ol className="tl">
@@ -141,7 +141,7 @@ export default async function ProjectPage({
           <section id="video" className="ch ch-b" aria-labelledby="video-h">
             <div className="wrap">
               <div className="split">
-                <h2 id="video-h" className="t-h2">
+                <h2 id="video-h" className="t-title">
                   Video
                 </h2>
                 <div >
@@ -152,10 +152,10 @@ export default async function ProjectPage({
           </section>
         )}
 
-        <section id="screens" className="ch ch-dark" aria-labelledby="screens-h">
+        <section id="screens" className="ch" aria-labelledby="screens-h">
           <div className="wrap-wide">
             <div className="ch-head">
-              <h2 id="screens-h" className="t-h2">
+              <h2 id="screens-h" className="t-title">
                 Screens
               </h2>
             </div>
@@ -164,7 +164,6 @@ export default async function ProjectPage({
                 <li key={s.src} >
                   <figure>
                     <Img src={s.src} alt={s.alt} width={1280} height={800} loading={n < 2 ? "eager" : "lazy"} />
-                    <figcaption>{s.alt}</figcaption>
                   </figure>
                 </li>
               ))}
@@ -175,7 +174,7 @@ export default async function ProjectPage({
         <section id="next" className="ch" aria-labelledby="next-h">
           <div className="wrap">
             <div className="split">
-              <h2 id="next-h" className="t-h2">
+              <h2 id="next-h" className="t-title">
                 Next
               </h2>
               <ul className="nextlist">
@@ -190,14 +189,14 @@ export default async function ProjectPage({
         <section className="ch ch-b" style={{ paddingBlock: "var(--sp-6)" }} aria-label="More projects">
           <div className="wrap pager">
             <Link href={`/projects/${prev.slug}/`}>
-              <span className="t-cap muted">Previous</span>
-              <span className="t-h3" style={{ display: "block", marginTop: 4 }}>
+              <span className="t-small muted">Previous</span>
+              <span className="t-title" style={{ display: "block", marginTop: 4 }}>
                 {prev.title}
               </span>
             </Link>
             <Link href={`/projects/${next.slug}/`}>
-              <span className="t-cap muted">Next</span>
-              <span className="t-h3" style={{ display: "block", marginTop: 4 }}>
+              <span className="t-small muted">Next</span>
+              <span className="t-title" style={{ display: "block", marginTop: 4 }}>
                 {next.title}
               </span>
             </Link>

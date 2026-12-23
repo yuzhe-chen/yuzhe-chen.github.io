@@ -1,39 +1,36 @@
 @import "tailwindcss";
 
 /*
- * The site, set in the manner of Apple's own pages. One type scale, one
- * spacing scale, one green (Langley's). Chapters alternate between a white ground and a
- * light gray one; the performances chapter is always dark. The tokens and the
+ * The site. Three text styles, one spacing scale, one green (Langley's). Chapters
+ * alternate between a white ground and a light gray one. The tokens and the
  * rules they follow are written down in DESIGN.md.
  */
 
 /* ---- tokens ------------------------------------------------------------ */
 :root {
   --bg: #ffffff;
-  --bg2: #f3f6f2;
-  --card: #f3f6f2;
-  --fg: #1c1f1c;
-  --muted: #6b7069;
-  --rule: #d2d8d0;
+  --bg2: #f5f5f7;
+  --card: #f5f5f7;
+  --fg: #1d1d1f;
+  --muted: #6e6e73;
+  --rule: #d2d2d7;
   --link: #275e1c;
   --btn: #275e1c;
   --btn-hover: #2f6f22;
   --bar-rule: rgba(0, 0, 0, 0.1);
   --scrim: rgba(0, 0, 0, 0.4);
+  /* the flat shade over a gallery screenshot, so its white name reads */
+  --shade: rgba(0, 0, 0, 0.55);
   /* text on a project card's own colour (lib/tints.ts), and on the green button */
   --ink-dark: #1d1d1f;
   --ink-light: #f5f5f7;
   --on-accent: #ffffff;
 
   /* type scale, from the page title down */
-  --t-hero: clamp(3.25rem, 9.2vw, 6.5rem);
-  --t-h2: clamp(2.25rem, 5.4vw, 4rem);
-  --t-h3: clamp(1.5rem, 2.4vw, 1.75rem);
-  --t-lead: clamp(1.3125rem, 2.1vw, 1.75rem);
-  --t-big: 1.3125rem; /* long paragraphs set large: the biography, a project's Why */
+  /* Three text styles only: a title, the body and small text. */
+  --t-title: clamp(2rem, 4.4vw, 3.25rem);
   --t-body: 1.0625rem;
-  --t-small: 0.9375rem;
-  --t-cap: 0.8125rem;
+  --t-small: 0.875rem;
 
   /* spacing scale */
   --sp-1: 0.5rem;
@@ -57,11 +54,11 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #000000;
-    --bg2: #141814;
-    --card: #1b201b;
-    --fg: #f3f6f2;
-    --muted: #9fa69d;
-    --rule: #3f463e;
+    --bg2: #161617;
+    --card: #1d1d1f;
+    --fg: #f5f5f7;
+    --muted: #a1a1a6;
+    --rule: #424245;
     --link: #7cc26a;
   --btn: #2f7023;
   --btn-hover: #377f29;
@@ -71,11 +68,11 @@
 }
 :root[data-theme="dark"] {
   --bg: #000000;
-  --bg2: #141814;
-  --card: #1b201b;
-  --fg: #f3f6f2;
-  --muted: #9fa69d;
-  --rule: #3f463e;
+  --bg2: #161617;
+  --card: #1d1d1f;
+  --fg: #f5f5f7;
+  --muted: #a1a1a6;
+  --rule: #424245;
   --link: #7cc26a;
   --btn: #2f7023;
   --btn-hover: #377f29;
@@ -127,53 +124,25 @@ a {
 }
 
 /* ---- type -------------------------------------------------------------- */
-.t-lead {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter),
-    "Helvetica Neue", Arial, sans-serif;
-  margin: 0;
-}
-/* Headings are set in the serif (Newsreader, self-hosted at build time); everything
-   else stays in the sans. */
-.t-hero,
-.t-h2,
-.t-h3,
-.year-n,
-.row-n {
+/* The three text styles. Title: the serif. Body and small: the sans, at two sizes. */
+.t-title,
+.bio-name,
+.sheet a {
   font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-size: var(--t-title);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.t-title {
   margin: 0;
 }
-.t-hero {
-  font-size: var(--t-hero);
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.025em;
-}
-.t-h2 {
-  font-size: var(--t-h2);
-  font-weight: 500;
-  line-height: 1.06;
-  letter-spacing: -0.02em;
-}
-.t-h3 {
-  font-size: var(--t-h3);
-  font-weight: 500;
-  line-height: 1.14;
-  letter-spacing: -0.01em;
-}
-.t-lead {
-  font-size: var(--t-lead);
-  font-weight: 600;
-  line-height: 1.26;
-  letter-spacing: -0.028em;
+.t-body {
+  margin: 0;
+  font-size: var(--t-body);
 }
 .t-small {
   font-size: var(--t-small);
-  line-height: 1.45;
-}
-.t-cap {
-  font-size: var(--t-cap);
-  line-height: 1.4;
-  letter-spacing: -0.01em;
 }
 .etym-line {
   display: block;
@@ -182,7 +151,6 @@ a {
   margin: var(--sp-1) 0 0;
   color: var(--muted);
   font-size: var(--t-small);
-  letter-spacing: -0.01em;
 }
 /* The line is a button: pressing it opens the word's journey. A dotted underline says so. */
 .etym-btn {
@@ -343,7 +311,7 @@ a {
 }
 :root[data-theme="dark"] .ch-b,
 :root:not([data-theme="light"]) .ch-b {
-  --card: #1b201b;
+  --card: #1d1d1f;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) .ch-b {
@@ -352,20 +320,6 @@ a {
 }
 :root[data-theme="light"] .ch-b {
   --card: #ffffff;
-}
-/* Always dark, whichever theme is chosen. */
-.ch-dark {
-  --bg: #000000;
-  --bg2: #000000;
-  --card: #1b201b;
-  --fg: #f3f6f2;
-  --muted: #9fa69d;
-  --rule: #3f463e;
-  --link: #7cc26a;
-  --btn: #2f7023;
-  --btn-hover: #377f29;
-  background: var(--bg);
-  color: var(--fg);
 }
 .ch-head {
   margin-bottom: var(--sp-5);
@@ -381,7 +335,7 @@ a {
 .ch-row .btn {
   margin-left: auto; /* stays on the right when a narrow screen puts it under the heading */
 }
-.ch-head .t-lead {
+.ch-head .t-body {
   max-width: 40ch;
   margin-top: var(--sp-2);
 }
@@ -407,8 +361,6 @@ a {
 }
 .bar-name {
   font-size: var(--t-body);
-  font-weight: 600;
-  letter-spacing: -0.03em;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -426,8 +378,7 @@ a {
   z-index: 1;
   display: block;
   padding: var(--sp-1) var(--sp-2);
-  font-size: var(--t-cap);
-  letter-spacing: -0.01em;
+  font-size: var(--t-small);
   text-decoration: none;
   color: var(--muted);
   transition: color 0.2s var(--ease);
@@ -564,9 +515,6 @@ a {
   display: block;
   padding: 14px 0;
   border-bottom: 1px solid var(--rule);
-  font-size: var(--t-h3);
-  font-weight: 600;
-  letter-spacing: -0.03em;
   text-decoration: none;
 }
 
@@ -590,9 +538,7 @@ a {
 }
 .local-title {
   margin: 0;
-  font-size: var(--t-big);
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-size: var(--t-body);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -607,7 +553,7 @@ a {
   gap: var(--sp-3);
 }
 .local-links a {
-  font-size: var(--t-cap);
+  font-size: var(--t-small);
   text-decoration: none;
   color: var(--muted);
 }
@@ -630,8 +576,6 @@ a {
   padding: 0 22px;
   border-radius: var(--r-pill);
   font-size: var(--t-body);
-  font-weight: 400;
-  letter-spacing: -0.022em;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.25s var(--ease), color 0.25s var(--ease),
@@ -691,11 +635,10 @@ a {
   padding-block: clamp(3.5rem, 8vw, 6.5rem) var(--sp-5);
   background: var(--bg);
 }
-.page-head .t-lead {
+.page-head .t-body {
   max-width: 36ch;
   margin: var(--sp-3) 0 0;
   color: var(--muted);
-  font-weight: 500;
 }
 /* ---- prose -------------------------------------------------------------- */
 .bio-grid {
@@ -710,9 +653,7 @@ a {
   display: grid;
   gap: var(--sp-3);
   max-width: 62ch;
-  font-size: var(--t-big);
-  line-height: 1.38;
-  letter-spacing: -0.02em;
+  font-size: var(--t-body);
 }
 .bio-copy p {
   margin: 0;
@@ -722,11 +663,6 @@ a {
 }
 .bio-name {
   margin: 0 0 var(--sp-2);
-  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
-  font-size: var(--t-h2);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.06;
   /* very slightly softer than the body black */
   color: color-mix(in srgb, var(--fg) 86%, var(--bg));
 }
@@ -770,7 +706,7 @@ a {
      the o rises 0.371em of the heading from its box top; a capital in the
      body rises 0.366em of the body from its. */
   .bio-copy {
-    padding-top: calc(var(--t-h2) * 0.371 - var(--t-big) * 0.366);
+    padding-top: calc(var(--t-title) * 0.371 - var(--t-body) * 0.366);
   }
   .bio-grid > :first-child {
     position: sticky;
@@ -848,21 +784,16 @@ a {
 .pz-title {
   margin: 0;
   font-family: inherit;
-  font-size: var(--t-big);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-size: var(--t-body);
 }
 .pz-meta {
   margin: 0.4rem 0 0;
   color: var(--muted);
-  font-size: var(--t-cap);
-  line-height: 1.35;
+  font-size: var(--t-small);
 }
 .pz-body {
   margin: 0.6rem 0 0;
   font-size: var(--t-small);
-  line-height: 1.45;
 }
 /* The photographs are there to finish the rows. Which are needed depends on
    how many columns there are, and the page says so (data-c3, data-c2): three
@@ -918,7 +849,7 @@ a {
   border-radius: var(--r-card);
   background: var(--card);
 }
-.card .t-h3 {
+.card .t-title {
   margin-bottom: var(--sp-1);
 }
 .card-meta {
@@ -930,7 +861,6 @@ a {
   margin: 0;
   color: var(--fg);
   font-size: var(--t-small);
-  line-height: 1.5;
 }
 
 /* ---- honors ------------------------------------------------------------ */
@@ -949,9 +879,7 @@ a {
 }
 .year-n {
   margin: 0;
-  font-size: var(--t-h3);
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-size: var(--t-body);
   font-variant-numeric: tabular-nums;
 }
 .year ul {
@@ -963,7 +891,6 @@ a {
 }
 .award {
   font-size: var(--t-body);
-  line-height: 1.4;
 }
 /* A hairline where the music awards end and the academic ones begin. */
 .award + .award.sep {
@@ -993,9 +920,7 @@ a {
   padding: var(--sp-2) 0;
 }
 .row-n {
-  font-size: var(--t-lead);
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-size: var(--t-body);
 }
 .row-m {
   color: var(--muted);
@@ -1054,7 +979,6 @@ a {
   max-width: 60ch;
   margin: 0;
   font-size: var(--t-body);
-  line-height: 1.5;
 }
 @media (min-width: 900px) {
   .lrow {
@@ -1077,6 +1001,29 @@ a {
   height: auto;
   aspect-ratio: 16 / 7;
   object-fit: cover;
+}
+/* Photographs: 4:3 tiles, three across (two on a phone), the first across two. */
+.shots-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+@media (min-width: 760px) {
+  .shots-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.shots-grid img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--r-img);
+}
+/* Two tiles wide and one high, so its row stays even. */
+.shots-grid .shot-wide {
+  grid-column: span 2;
+  aspect-ratio: 8 / 3;
 }
 /* Two upright photographs side by side, each with its own corners. */
 .photo-pair {
@@ -1156,8 +1103,6 @@ video.vid-stream {
 .vid-title {
   margin: var(--sp-2) 0 0;
   font-size: var(--t-body);
-  font-weight: 600;
-  line-height: 1.3;
 }
 .vid-detail {
   margin: 2px 0 0;
@@ -1172,7 +1117,8 @@ video.vid-stream {
 }
 .wheel-stage {
   position: relative;
-  height: clamp(380px, 52vw, 600px);
+  /* the card is a screenshot's own shape, 16:10 */
+  height: calc(min(78vw, 760px) * 0.625);
   perspective: 1600px;
 }
 .wheel-card {
@@ -1182,10 +1128,8 @@ video.vid-stream {
   width: min(78vw, 760px);
   height: 100%;
   margin-left: calc(min(78vw, 760px) / -2);
-  display: flex;
-  flex-direction: column;
   border-radius: var(--r-card);
-  background: var(--card);
+  background: var(--ink-dark);
   overflow: hidden;
   cursor: pointer;
   transition: transform 0.8s var(--ease), opacity 0.8s var(--ease),
@@ -1213,24 +1157,38 @@ video.vid-stream {
   z-index: 1;
   pointer-events: none;
 }
+/* A card is the screenshot, centred, under a flat shade, with the project's name on it. */
 .wheel-img {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
+  position: absolute;
+  inset: 0;
 }
 .wheel-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
+  object-position: center;
 }
-.fade-img {
-  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+.wheel-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--shade);
 }
-/* A card with its screenshot's own colour (lib/tints.ts): the picture fades into
-   the average of its own lower part, and the text takes the ink that reads on it. */
+.wheel-name {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--sp-4);
+  color: var(--on-accent);
+  text-align: center;
+}
+.wheel-go {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--sp-3);
+}
+/* A panel in its screenshot's own colour (lib/tints.ts), with the ink that reads on it. */
 [data-ink] {
   --card: var(--tint);
   background: var(--tint);
@@ -1243,20 +1201,6 @@ video.vid-stream {
 [data-ink="light"] {
   --fg: var(--ink-light);
   --muted: color-mix(in srgb, var(--ink-light) 78%, var(--tint));
-}
-.wheel-copy {
-  position: relative;
-  flex: none;
-  padding: 0 var(--sp-4) var(--sp-4);
-}
-.wheel-copy p {
-  margin: var(--sp-1) 0 var(--sp-2);
-  color: var(--muted);
-  font-size: var(--t-body);
-}
-.wheel-card:not([data-pos="0"]) .wheel-copy a,
-.wheel-card:not([data-pos="0"]) .wheel-copy button {
-  visibility: hidden;
 }
 .wheel-ctl {
   display: flex;
@@ -1336,43 +1280,35 @@ video.vid-stream {
     gap: var(--sp-5);
   }
 }
-.work-text .t-h2 {
+.work-text .t-title {
   margin: 0;
 }
-.work-text .t-h2 a {
+.work-text .t-title a {
   text-decoration: none;
-}
-.work-meta {
-  margin: var(--sp-1) 0 0;
-  color: var(--muted);
-  font-size: var(--t-small);
 }
 .work-line {
   max-width: 30ch;
   margin: var(--sp-2) 0 var(--sp-3);
   color: var(--muted);
-  font-size: var(--t-big);
-  font-weight: 500;
-  line-height: 1.4;
+  font-size: var(--t-body);
 }
 .work-pic {
-  display: block;
+  display: grid;
+  place-items: center;
   aspect-ratio: 4 / 3;
-  padding: var(--sp-5) 0 0 var(--sp-5);
+  padding: var(--sp-5);
   border-radius: var(--r-card);
   background: var(--card);
-  overflow: hidden;
 }
 .work-pic img {
-  width: 135%;
-  max-width: none;
+  width: 100%;
   height: auto;
-  border-radius: var(--r-img) 0 0 0;
+  border-radius: var(--r-img);
   transition: transform var(--dur) var(--ease-spring);
 }
 @media (hover: hover) {
   .work-pic:hover img {
-    transform: translate(calc(var(--sp-1) * -1), calc(var(--sp-1) * -1));
+    transform: scale(1.02);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1382,7 +1318,7 @@ video.vid-stream {
 }
 .status {
   color: var(--muted);
-  font-size: var(--t-cap);
+  font-size: var(--t-small);
   white-space: nowrap;
 }
 
@@ -1390,11 +1326,10 @@ video.vid-stream {
   padding-top: clamp(3rem, 7vw, 5.5rem);
   background: var(--bg);
 }
-.pp-hero .t-lead {
+.pp-hero .t-body {
   max-width: 36ch;
   margin: var(--sp-3) 0 0;
   color: var(--muted);
-  font-weight: 500;
 }
 .pp-hero .muted {
   margin: var(--sp-2) 0 0;
@@ -1433,9 +1368,7 @@ video.vid-stream {
   }
 }
 .big-p {
-  font-size: var(--t-big);
-  line-height: 1.38;
-  letter-spacing: -0.02em;
+  font-size: var(--t-body);
 }
 .nextlist {
   margin: 0;
@@ -1494,13 +1427,11 @@ video.vid-stream {
   display: block;
   color: var(--muted);
   font-size: var(--t-small);
-  line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
 .tl p {
   margin: var(--sp-1) 0 0;
   font-size: var(--t-body);
-  line-height: 1.45;
 }
 .shots {
   display: grid;
@@ -1524,11 +1455,6 @@ video.vid-stream {
   border-radius: var(--r-img);
   border: 1px solid var(--rule);
 }
-.shots figcaption {
-  margin-top: var(--sp-1);
-  color: var(--muted);
-  font-size: var(--t-small);
-}
 .pager {
   display: grid;
   gap: var(--sp-3);
@@ -1548,7 +1474,7 @@ video.vid-stream {
   background: var(--card);
   text-decoration: none;
 }
-.pager a:hover .t-h3 {
+.pager a:hover .t-title {
   color: var(--link);
 }
 
@@ -1561,12 +1487,11 @@ video.vid-stream {
 .idea .area {
   margin: 0 0 var(--sp-1);
   color: var(--muted);
-  font-size: var(--t-cap);
+  font-size: var(--t-small);
 }
 .idea p {
   margin: var(--sp-2) 0 0;
   font-size: var(--t-small);
-  line-height: 1.5;
 }
 .idea p.method {
   color: var(--muted);
@@ -1606,8 +1531,7 @@ video.vid-stream {
   background: transparent;
   color: var(--fg);
   font: inherit;
-  font-size: var(--t-big);
-  letter-spacing: -0.02em;
+  font-size: var(--t-body);
 }
 .search-top input:focus {
   outline: none;
@@ -1638,7 +1562,7 @@ video.vid-stream {
 }
 .search-item small {
   color: var(--muted);
-  font-size: var(--t-cap);
+  font-size: var(--t-small);
 }
 .search-item[aria-selected="true"] small,
 .search-item[aria-selected="true"] .search-d {
@@ -1646,7 +1570,6 @@ video.vid-stream {
 }
 .search-t {
   display: block;
-  font-weight: 600;
 }
 .search-d {
   display: block;

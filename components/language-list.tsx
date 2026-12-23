@@ -17,7 +17,7 @@ export function LanguageList() {
     <>
       <div className="ch-head">
         <div className="ch-row">
-          <h2 id="languages-h" className="t-h2">
+          <h2 id="languages-h" className="t-title">
             Languages
           </h2>
           <button type="button" className="btn" aria-pressed={english} onClick={() => {

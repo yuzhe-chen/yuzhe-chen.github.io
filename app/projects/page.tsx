@@ -4,7 +4,6 @@ import { projects } from "@/lib/projects";
 import { tintsFor } from "@/lib/tints";
 import { WorkRow } from "@/components/project-parts";
 import { SiteNav } from "@/components/site-nav";
-import { LocalNav } from "@/components/local-nav";
 import { Etym } from "@/components/etym";
 import { navFromElsewhere } from "@/lib/nav";
 
@@ -20,21 +19,14 @@ export default async function ProjectsPage() {
     <>
       <div id="top" aria-hidden />
       <SiteNav items={navFromElsewhere} name={profile.shortName} current="projects" />
-      <LocalNav
-        title="Projects"
-        anchors={projects.map((p) => ({ href: `#project-${p.slug}`, label: p.title }))}
-      />
 
       <main>
         <section className="page-head" aria-labelledby="projects-title">
           <div className="wrap">
-            <h1 id="projects-title" className="t-hero">
+            <h1 id="projects-title" className="t-title">
               Projects
             </h1>
             <Etym k="projects" />
-            <p className="t-lead">
-              Sites for reading Latin, learning seven modern languages, exploring Roman history, writing music and planning the school week.
-            </p>
           </div>
         </section>
 

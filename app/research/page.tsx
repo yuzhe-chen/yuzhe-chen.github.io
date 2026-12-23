@@ -19,10 +19,10 @@ export default function ResearchPage() {
       <main>
         <section className="page-head" aria-labelledby="research-title">
           <div className="wrap">
-            <h1 id="research-title" className="t-hero">
+            <h1 id="research-title" className="t-title">
               Research
             </h1>
-            <p className="t-lead">
+            <p className="t-body">
               These are draft ideas: only the Mother Tongue map is underway, and none has a result yet.
             </p>
           </div>
@@ -34,7 +34,7 @@ export default function ResearchPage() {
                 <li key={r.title} className="card">
                   <div className="idea">
                     <p className="area">{r.area}</p>
-                    <h2 className="t-h3">{r.title}</h2>
+                    <h2 className="t-title">{r.title}</h2>
                     <p>{r.question}</p>
                     <p className="method">{r.method}</p>
                   </div>

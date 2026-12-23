@@ -18,7 +18,6 @@ import { Greeting } from "@/components/greeting";
 import { Puzzle } from "@/components/puzzle";
 import { nav } from "@/lib/nav";
 import { projects } from "@/lib/projects";
-import { tintsFor } from "@/lib/tints";
 import { ProjectGallery } from "@/components/project-gallery";
 import Link from "next/link";
 
@@ -51,7 +50,6 @@ const personJsonLd = {
 };
 
 export default async function Home() {
-  const tints = await tintsFor(projects);
   return (
     <>
       <div id="top" aria-hidden />
@@ -74,7 +72,7 @@ export default async function Home() {
                   the width of the column and no more; it does not have to
                   match the height of the text. */}
               <div className="bio-side">
-                <h2 id="biography-h" className="t-h2">
+                <h2 id="biography-h" className="t-title">
                   Biography
                 </h2>
                 <Etym k="biography" />
@@ -107,7 +105,7 @@ export default async function Home() {
                 cards used. */}
             <div className="wrap">
               <div className="ch-head">
-                <h2 id="activities-h" className="t-h2">
+                <h2 id="activities-h" className="t-title">
                   Activities
                 </h2>
                 <Etym k="activities" />
@@ -125,7 +123,7 @@ export default async function Home() {
             <div className="wrap">
               <div className="ch-head">
                 <div className="ch-row">
-                  <h2 id="performances-h" className="t-h2">
+                  <h2 id="performances-h" className="t-title">
                     Performances
                   </h2>
                   <Link className="btn" href="/performances/">
@@ -150,7 +148,7 @@ export default async function Home() {
           <section id="honors" className="ch" aria-labelledby="honors-h">
             <div className="wrap">
               <div className="ch-head">
-                <h2 id="honors-h" className="t-h2">
+                <h2 id="honors-h" className="t-title">
                   Selected Honors
                 </h2>
                 <Etym k="honors" />
@@ -185,7 +183,7 @@ export default async function Home() {
           <div className="wrap">
             <div className="ch-head">
               <div className="ch-row">
-                <h2 id="projects-h" className="t-h2">
+                <h2 id="projects-h" className="t-title">
                   Projects
                 </h2>
                 <Link className="btn" href="/projects/">
@@ -193,10 +191,9 @@ export default async function Home() {
                 </Link>
               </div>
               <Etym k="projects" />
-              <p className="t-lead muted">Sites for reading Latin, learning modern languages, exploring Roman history, writing music and planning the school week.</p>
             </div>
           </div>
-          <ProjectGallery projects={projects} tints={tints} />
+          <ProjectGallery projects={projects} />
           <div className="wrap">
             <div className="photo-break">
               <Photo name="coast" alt="Green clifftops above a turquoise cove and the open ocean" />
@@ -208,7 +205,7 @@ export default async function Home() {
           <section id="venues" className="ch" aria-labelledby="venues-h">
             <div className="wrap">
               <div className="ch-head">
-                <h2 id="venues-h" className="t-h2">
+                <h2 id="venues-h" className="t-title">
                   Venues
                 </h2>
                 <Etym k="venues" />
@@ -237,6 +234,24 @@ export default async function Home() {
           </section>
         )}
 
+        <section id="photographs" className="ch" aria-labelledby="photographs-h">
+          <div className="wrap">
+            <div className="ch-head">
+              <h2 id="photographs-h" className="t-title">
+                Photographs
+              </h2>
+              <Etym k="photographs" />
+            </div>
+            <div className="shots-grid">
+              <Photo name="cliffs" alt="A town on green clifftops high above the sea" wide />
+              <Photo name="clouds" alt="A grassy ridge above a sea of clouds" />
+              <Photo name="rotunda" alt="A domed rotunda and colonnade reflected in a lagoon, with geese on the water" />
+              <Photo name="wires" alt="Power lines against a clear evening sky, trees in silhouette" />
+              <Photo name="gull" alt="A gull spreading its wings on a wooden railing at a marina" />
+            </div>
+          </div>
+        </section>
+
         {languages.length > 0 && (
           <section id="languages" className="ch ch-b" aria-labelledby="languages-h">
             <div className="wrap">
@@ -256,7 +271,7 @@ export default async function Home() {
         {writing.length > 0 && (
           <section id="writing" className="ch ch-b" aria-labelledby="writing-h">
             <div className="wrap">
-              <h2 id="writing-h" className="t-h2">
+              <h2 id="writing-h" className="t-title">
                 Writing
               </h2>
             </div>
@@ -268,16 +283,21 @@ export default async function Home() {
   );
 }
 
-/** One of his photographs between chapters: wide ones span the column, a pair sits side by side. */
-function Photo({ name, alt, tall }: { name: string; alt: string; tall?: boolean }) {
+/**
+ * One of his photographs. Between chapters a wide one spans the column and a tall pair sits
+ * side by side; in Photographs they are 4:3 tiles, the first (`wide`) across two columns.
+ */
+function Photo({ name, alt, tall, wide }: { name: string; alt: string; tall?: boolean; wide?: boolean }) {
+  const tile = !tall && (wide !== undefined || ["clouds", "rotunda", "wires", "gull"].includes(name));
   return (
     <Img
       src={`/photos/${name}-1600.webp`}
       srcSet={`/photos/${name}-800.webp 800w, /photos/${name}-1600.webp 1600w`}
-      sizes={tall ? "(min-width: 1180px) 530px, 50vw" : "(min-width: 1180px) 1080px, 100vw"}
+      sizes={tall ? "(min-width: 1180px) 530px, 50vw" : tile && !wide ? "(min-width: 1180px) 360px, 50vw" : "(min-width: 1180px) 1080px, 100vw"}
       alt={alt}
-      width={tall ? 1200 : 1600}
-      height={tall ? 1600 : 700}
+      width={tall ? 1200 : tile ? 1600 : 1600}
+      height={tall ? 1600 : tile ? 1200 : 700}
+      className={wide ? "shot-wide" : undefined}
     />
   );
 }
