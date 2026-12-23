@@ -133,7 +133,11 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
               </div>
               <div className="wheel-name">
                 <h3 className="t-title">{p.title}</h3>
-                <p className="wheel-blurb">{p.tagline}</p>
+                {/* folded away until the card is pointed at, so the name sits on the bottom edge
+                    and rises to make room for the line */}
+                <div className="wheel-more">
+                  <p className="wheel-blurb">{p.tagline}</p>
+                </div>
               </div>
             </article>
           );

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Canere's mark: the C of the name, open to the east, and a ship under sail coming out of it on a swell -->
+  <path d="M49 14.5A24 24 0 1 0 55 40" fill="none" stroke="#0f7c80" stroke-width="6" stroke-linecap="round"/>
+  <path d="M35 15.5Q46 24 49 35L35 35Z" fill="#0b5f62"/>
+  <path d="M33 21Q27 28 27 35L33 35Z" fill="#0f7c80"/>
+  <path d="M22 38Q38 44 59 35Q52 47 37 48Q27 48 22 38Z" fill="#0b5f62"/>
+</svg>

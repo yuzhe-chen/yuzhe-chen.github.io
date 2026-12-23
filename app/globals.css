@@ -722,7 +722,7 @@ a {
   transform: scale(1.02);
 }
 .pz-text {
-  padding: 21% 21% 19%;
+  padding: 17% 16% 15%;
 }
 .pz img {
   position: absolute;
@@ -731,19 +731,20 @@ a {
   height: 100%;
   object-fit: cover;
 }
+.pz-text p {
+  margin: 0;
+}
 .pz-title {
   margin: 0;
   font-family: inherit;
   font-size: var(--t-body);
+  font-weight: 600;
 }
-.pz-meta {
-  margin: 0.4rem 0 0;
+.pz-block + .pz-block {
+  margin-top: var(--sp-2);
+}
+.pz-period {
   color: var(--muted);
-  font-size: var(--t-small);
-}
-.pz-body {
-  margin: 0.6rem 0 0;
-  font-size: var(--t-small);
 }
 /* The photographs are there to finish the rows. Which are needed depends on
    how many columns there are, and the page says so (data-c3, data-c2): three
@@ -1067,19 +1068,23 @@ video.vid-stream {
   overflow: hidden;
   padding-block: var(--sp-2) var(--sp-3);
 }
+.wheel {
+  /* the middle card is exactly as wide as every other section's content (.wrap) */
+  --card-w: min(calc(100vw - 2 * var(--sp-3)), calc(1080px - 2 * var(--sp-3)));
+}
 .wheel-stage {
   position: relative;
-  /* the card is a screenshot's own shape, 16:10 */
-  height: calc(min(78vw, 760px) * 0.625);
+  /* 16:9: the screenshot, a little cropped top and bottom */
+  height: calc(var(--card-w) * 0.5625);
   perspective: 1600px;
 }
 .wheel-card {
   position: absolute;
   left: 50%;
   top: 0;
-  width: min(78vw, 760px);
+  width: var(--card-w);
   height: 100%;
-  margin-left: calc(min(78vw, 760px) / -2);
+  margin-left: calc(var(--card-w) / -2);
   border-radius: var(--r-card);
   background: var(--ink-dark);
   overflow: hidden;
@@ -1123,7 +1128,7 @@ video.vid-stream {
 /* Darker, not greyer: the picture itself is dimmed and its colour turned up a little, so
    it keeps its hues under the white name. */
 .wheel-img img {
-  filter: brightness(0.4) saturate(1.4);
+  filter: brightness(0.4) saturate(1.8);
 }
 /* The name sits in the lower left corner; the project's line comes in under it on hover. */
 .wheel-name {
@@ -1134,25 +1139,41 @@ video.vid-stream {
   padding: var(--sp-4);
   color: var(--on-accent);
 }
+.wheel-name h3 {
+  margin: 0;
+}
+.wheel-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur) var(--ease);
+}
 .wheel-blurb {
+  min-height: 0;
+  overflow: hidden;
   max-width: 36ch;
-  margin: var(--sp-1) 0 0;
+  margin: 0;
+  padding-top: var(--sp-1);
   opacity: 0;
-  transform: translateY(var(--sp-1));
-  transition: opacity 0.25s var(--ease), transform var(--dur) var(--ease-spring);
+  transition: opacity 0.25s var(--ease);
+}
+.wheel-card[data-pos="0"]:hover .wheel-more,
+.wheel-card[data-pos="0"]:focus-within .wheel-more {
+  grid-template-rows: 1fr;
 }
 .wheel-card[data-pos="0"]:hover .wheel-blurb,
 .wheel-card[data-pos="0"]:focus-within .wheel-blurb {
   opacity: 1;
-  transform: none;
 }
 @media (hover: none) {
+  .wheel-card[data-pos="0"] .wheel-more {
+    grid-template-rows: 1fr;
+  }
   .wheel-card[data-pos="0"] .wheel-blurb {
     opacity: 1;
-    transform: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .wheel-more,
   .wheel-blurb {
     transition: none;
   }
@@ -1233,26 +1254,30 @@ video.vid-stream {
 }
 
 /* ---- project cards and pages ------------------------------------------ */
-/* The Projects page's list of projects: beside the rows on a wide screen, in view as the
-   page scrolls, the current one under a soft highlight that glides (components/project-index). */
+/* The Projects page's list of projects: a small panel floating in the left margin, each
+   project's own icon, its name coming out beside it on hover, the current one under a soft
+   highlight that glides as the page scrolls (components/project-index). It only shows where
+   the margin is wide enough to hold it, so it never covers the rows. */
 .work-index {
   display: none;
 }
-@media (min-width: 1150px) {
-  .work-layout {
-    display: grid;
-    grid-template-columns: 160px minmax(0, 1fr);
-    gap: var(--sp-5);
-  }
+@media (min-width: 1240px) {
   .work-index {
     display: block;
-    position: sticky;
+    position: fixed;
+    z-index: 20;
     top: calc(var(--nav-h) + var(--sp-5));
-    align-self: start;
+    /* centred in the margin left of the content */
+    left: calc(((100vw - 1080px) / 2 + var(--sp-3) - 48px) / 2);
+    padding: 4px;
+    border-radius: var(--r-card);
+    background: var(--bg2);
   }
 }
 .work-index ul {
   position: relative;
+  display: grid;
+  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1260,16 +1285,41 @@ video.vid-stream {
 .work-index a {
   position: relative;
   z-index: 1;
-  display: block;
-  padding: var(--sp-1) var(--sp-2);
-  color: var(--muted);
-  font-size: var(--t-small);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-img);
   text-decoration: none;
-  transition: color 0.2s var(--ease);
 }
-.work-index a:hover,
-.work-index a[aria-current="true"] {
+.work-index img {
+  width: 24px;
+  height: 24px;
+  transition: transform var(--dur) var(--ease-spring);
+}
+.work-index a:hover img {
+  transform: scale(1.12);
+}
+/* the name, beside the icon on hover or focus: plain text on the panel's grey, not a tooltip */
+.idx-name {
+  position: absolute;
+  left: calc(100% + var(--sp-1) + 4px);
+  top: 50%;
+  padding: 6px var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--bg2);
   color: var(--fg);
+  font-size: var(--t-small);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-6px, -50%);
+  transition: opacity 0.2s var(--ease), transform var(--dur) var(--ease-spring);
+  pointer-events: none;
+}
+.work-index a:hover .idx-name,
+.work-index a:focus-visible .idx-name {
+  opacity: 1;
+  transform: translate(0, -50%);
 }
 .idx-hl {
   position: absolute;
@@ -1277,13 +1327,15 @@ video.vid-stream {
   right: 0;
   top: 0;
   height: 0;
-  border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  border-radius: var(--r-img);
+  background: var(--bg);
   transition: top var(--dur) var(--ease-spring), height var(--dur) var(--ease-spring);
   pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .idx-hl {
+  .idx-hl,
+  .idx-name,
+  .work-index img {
     transition: none;
   }
 }
@@ -1618,10 +1670,6 @@ video.vid-stream {
   }
   .dot[aria-current="true"]::before {
     width: 16px;
-  }
-  .wheel-card {
-    width: 84vw;
-    margin-left: -42vw;
   }
   .wheel-card[data-pos="-1"] {
     transform: translateX(-88%) translateZ(-120px) scale(0.8) rotateY(8deg);

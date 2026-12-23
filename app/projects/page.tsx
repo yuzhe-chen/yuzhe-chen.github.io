@@ -38,8 +38,8 @@ export default async function ProjectsPage() {
         </section>
 
         <section className="ch" style={{ paddingTop: 0 }} aria-labelledby="projects-title">
-          <div className="wrap work-layout">
-            <ProjectIndex items={projects.map((p) => ({ slug: p.slug, title: p.title }))} />
+          <div className="wrap">
+            <ProjectIndex items={projects.map((p) => ({ slug: p.slug, title: p.title, icon: p.icon }))} />
             <ul className="work">
               {projects.map((p) => (
                 <WorkRow key={p.slug} p={p} tint={tints[p.slug]} />

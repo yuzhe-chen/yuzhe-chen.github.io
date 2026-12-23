@@ -91,9 +91,19 @@ they add no scrolling (owner, 2026-12-22: no photo bands, no section of their ow
 portrait in Biography, two in the Activities puzzle, his Kennedy Center beside Venues, a row of four at the end of
 Languages, and one beside the title of the Projects, Performances and 404 pages (wide screens only).
 
-The project gallery: each card is the screenshot, darkened without losing its colour (brightness 0.4, saturation
-1.4), with the name in white in the title style in the lower left corner; the project's line comes in under it on
-hover. One Read more button under the wheel. No fades.
+The project gallery: the middle card is exactly as wide as every other section's content (`.wrap`), 16:9. Each card
+is the screenshot, darkened with its colour turned up to make up for it (brightness 0.4, saturation 1.8), with the
+name in white in the title style resting on the lower left edge; on hover it rises and the project's line unfolds
+under it. One Read more button under the wheel. No fades.
+
+The Projects page's list of projects is a small panel floating in the left margin (fixed, from 1240px, where the
+margin can hold it without touching the rows), like Paul Stamatiou's sidebar: each project's own icon, as its site
+uses it (`public/projects/icons`), its name coming out beside it on hover, the current one under a highlight that
+glides as the page scrolls.
+
+Activities pieces: two blocks, each one paragraph with its lines run together: the title in bold (600) over the
+organisation, then the dates in grey over the description, one line's space between the blocks. All in the body
+size. Photographs fill the short rows, mirrored about the middle of the grid.
 
 The greeting above the biography, the etymology line under each heading (pressing it opens the word's journey to
 English, from `trails` in `lib/etymology.ts`), and the turning project gallery. Sections no longer fade in on

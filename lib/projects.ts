@@ -35,6 +35,8 @@ export type Project = {
   timeline: { date: string; label: string }[];
   /** The live site. */
   links: ProjectLink[];
+  /** The project's own icon, as its site uses it (public/projects/icons). */
+  icon: string;
   shots: Shot[];
   /** A video about the project: the 11-character YouTube id and its title. */
   video?: { id: string; title: string };
@@ -50,6 +52,7 @@ const shot = (slug: string, n: number, alt: string): Shot => ({
 export const projects: Project[] = [
   {
     slug: "interpres",
+    icon: "/projects/icons/interpres.svg",
     title: "Canere",
     status: "Live",
     tint: "#e3f3f2", // Canere's --sea-wash; its opening screen ends in a fresco, whose average is beige
@@ -86,6 +89,7 @@ export const projects: Project[] = [
   },
   {
     slug: "trajans-column",
+    icon: "/projects/icons/trajans-column.svg",
     title: "Trajan's Column",
     status: "Live",
     tagline: "The carvings on Trajan's Column, scene by scene, with the Latin explained.",
@@ -122,6 +126,7 @@ export const projects: Project[] = [
   },
   {
     slug: "profe",
+    icon: "/projects/icons/profe.svg",
     title: "Profe",
     status: "Live",
     tagline: "A translator, conjugations, a dictionary and a tutor in seven languages.",
@@ -162,6 +167,7 @@ export const projects: Project[] = [
   },
   {
     slug: "mazurka",
+    icon: "/projects/icons/mazurka.svg",
     title: "Mazurka",
     status: "Live",
     tagline: "Three piano tools: write music and hear harmonies for it, turn playing into a score, and practise with feedback.",
@@ -172,7 +178,7 @@ export const projects: Project[] = [
       "Mazurka offers harmonies as suggestions beside the melody, so a student hears what each choice does and keeps the ones they like. Transcribe and Practice followed, for writing down what was played and for practising it.",
     ],
     features: [
-      "Write: a melody on the staff, played back on a sampled piano, with harmonies in a Romantic or Late Romantic style. Each one can be accepted or rejected, and your own notes do not change. Scores export as MIDI, MusicXML and PDF.",
+      "Write: a melody on the staff, played back on a sampled piano, with harmonies in a Romantic, Late Romantic or Impressionist style. Each one can be accepted or rejected, and your own notes do not change. Scores export as MIDI, MusicXML and PDF.",
       "Transcribe: playing, from the microphone or a recording, written out as a score that opens in Write or Practice.",
       "Practice: Mazurka listens as you play through a piece, follows along and marks mistakes.",
     ],
@@ -196,6 +202,7 @@ export const projects: Project[] = [
   },
   {
     slug: "departed",
+    icon: "/projects/icons/departed.svg",
     title: "Departed",
     status: "Live",
     tagline: "A daily history puzzle on a train through time.",
@@ -206,7 +213,7 @@ export const projects: Project[] = [
       "Each case draws on events from many centuries. The result shows how far each guess was from the true date and what the clue was about.",
     ],
     features: [
-      "Four trains run: the Disorient Express (seven cars, four suspects and one murderer), the Trans-Rushin' (seven cars, 25 seconds each), the Flying Shotsman (one car and one photograph) and the Orange Pip Special, played live by five to nine people. A rule book explains the scoring.",
+      "Four trains run: the Disorient Express (seven cars, four suspects and one murderer), the Trans-Rushin' (seven cars, 25 seconds each), the Flying Shotsman (one car and one photograph) and the Orange Pip Special, played live by five to nine people. A rule book explains the scoring, and a lifetime score earns a rank from Passenger to Chairman.",
     ],
     next: [
       "More cases and more trains.",
@@ -229,28 +236,30 @@ export const projects: Project[] = [
   },
   {
     slug: "saxon-planner",
+    icon: "/projects/icons/saxon-planner.png",
     title: "Due Process",
     status: "Live",
     tagline: "A free planner for middle and high school students, set to each school's own calendar.",
     summary: "Due Process is for students at 111 middle and high schools in Fairfax County and Montgomery County. Each school sees its own name, colours and day schedule.",
-    does: "Students add their classes and get a calendar for their school's days, with assignments, tests, to-dos and resources for each class, school news, chat and study sessions with classmates.",
+    does: "Students add their classes and get a calendar for their school's days, with assignments, tests, to-dos and resources for each class, school news, a forum, chat and study sessions with classmates.",
     story: [
       "Assignments, tests and notes lived in different places, and none of them knew which kind of school day it was.",
       "Due Process shows what is due and what comes next on one page. It began at Langley High School as Saxon Planner, the name Langley students still see, and now follows the schedules of 111 schools. More than 800 accounts have been made.",
     ],
     features: [
-      "Classes, a calendar with the school's own day schedule, assignments, tests, to-dos and resources for each class, a shared library of study resources, chat and study sessions with classmates, and school news.",
+      "Classes, a calendar with the school's own day schedule, assignments, tests, to-dos and resources for each class, a shared library of study resources, chat and study sessions with classmates, a forum with a board for each school subject, and school news.",
       "Students choose their school when they sign up, and can sign in with a personal Google account. The planner also opens inside a Google Doc or Sheet.",
     ],
     next: [
       "Keep it fast as more students join.",
-      "A Google Docs and Sheets add-on, once Google has reviewed it.",
+      "A Google Docs, Sheets and Slides add-on, once Google has reviewed it.",
     ],
     timeline: [
       { date: "2026-11-11", label: "Chat with classmates" },
       { date: "2026-11-13", label: "Study sessions with classmates and shared classes" },
       { date: "2026-11-18", label: "A new home page and school news" },
       { date: "2026-12-07", label: "More than 500 accounts" },
+      { date: "2026-12-18", label: "A forum with a board for each school subject" },
       { date: "2026-12-19", label: "Renamed Due Process, at dueprocess.web.app" },
       { date: "2026-12-21", label: "Open to 111 schools, each in its own colours, with Google sign-in" },
     ],
@@ -262,7 +271,7 @@ export const projects: Project[] = [
       shot("planner", 4, "The Assignments page listing upcoming work, coloured by class"),
       shot("planner", 5, "The Resources page with timelines, guides and reference sheets under each class"),
     ],
-    keywords: "due process saxon planner school assignments calendar to-do homework study langley fairfax montgomery fcps mcps google docs sheets",
+    keywords: "due process saxon planner forum school assignments calendar to-do homework study langley fairfax montgomery fcps mcps google docs sheets",
   },
 ];
 

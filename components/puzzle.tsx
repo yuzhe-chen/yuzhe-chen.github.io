@@ -53,13 +53,12 @@ export function Puzzle({
     show2: k + 1 <= need2,
   }));
 
-  // Spread the photographs through the list rather than piling them at the end.
+  // Spread the photographs evenly, mirrored about the middle of the grid: two of
+  // them three across sit either side of the middle piece.
   const cells: Cell[] = activities.map((a) => ({ kind: "text", a }));
   const total = n + extra.length;
-  // Each one a place further along than an even spread would put it, so that
-  // three across they land in different columns rather than stacking in one.
   extra.forEach((photo, k) => {
-    const at = Math.min(Math.round(((k + 1) * total) / (extra.length + 1)) + k, total - 1);
+    const at = Math.round(((k + 1) * (total - 1)) / (extra.length + 1));
     cells.splice(at, 0, { kind: "photo", photo });
   });
 
@@ -138,11 +137,16 @@ export function Puzzle({
               className="pz-cell"
             >
               <div className="pz pz-text" style={clip}>
-                <h3 className="pz-title">{a.title}</h3>
-                <p className="pz-meta">
-                  {a.org} - {a.period}
-                </p>
-                {a.description && <p className="pz-body">{a.description}</p>}
+                {/* Two blocks, each its lines run together: what and where, then when
+                    and what it is. */}
+                <div className="pz-block">
+                  <h3 className="pz-title">{a.title}</h3>
+                  <p>{a.org}</p>
+                </div>
+                <div className="pz-block">
+                  <p className="pz-period">{a.period}</p>
+                  {a.description && <p>{a.description}</p>}
+                </div>
               </div>
             </li>
           );

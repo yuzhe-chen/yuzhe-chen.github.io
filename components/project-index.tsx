@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 
 /**
- * The Projects page's list of projects, beside the rows on a wide screen and staying in
- * view. The one being read is marked by a soft highlight that glides to it, as the top
- * bar's does; a name scrolls to its project, every time it is pressed.
+ * The Projects page's list of projects: a panel floating in the left margin on a wide
+ * screen, each project's own icon with its name beside it on hover. The one being read is
+ * marked by a soft highlight that glides to it, as the top bar's does; an icon scrolls to
+ * its project, every time it is pressed.
  */
-export function ProjectIndex({ items }: { items: { slug: string; title: string }[] }) {
+export function ProjectIndex({ items }: { items: { slug: string; title: string; icon: string }[] }) {
   const [current, setCurrent] = useState(items[0]?.slug ?? "");
   const listRef = useRef<HTMLUListElement>(null);
   const placed = useRef(false);
@@ -63,7 +64,9 @@ export function ProjectIndex({ items }: { items: { slug: string; title: string }
               aria-current={current === i.slug ? "true" : undefined}
               onClick={(e) => jump(e, i.slug)}
             >
-              {i.title}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={i.icon} alt="" width={24} height={24} />
+              <span className="idx-name">{i.title}</span>
             </a>
           </li>
         ))}
